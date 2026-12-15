@@ -135,6 +135,21 @@ The overall portfolio feels a little too busy for my taste. I like some individu
 
 ---
 
+### 9. Y. Sameed Erol
+
+**Reference:** [Y. Sameed Erol](https://yasarsamederol.com/en)
+
+![Selected Work](./images/y-sameed-erol-selected-work.png)
+
+**Ideas to explore:**
+
+- Lots of whitespaces
+- 3d Mac Element
+- Project slideshow with scroll
+- No dark mode but this looks cool
+
+---
+
 ## Cool Ideas – Maybe Later
 
 ### 1. Zade
