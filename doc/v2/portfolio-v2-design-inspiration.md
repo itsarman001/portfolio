@@ -150,6 +150,47 @@ The overall portfolio feels a little too busy for my taste. I like some individu
 
 ---
 
+### 10. Palak
+
+**Reference:** [Palak](palakonweb.in)
+
+![palak-project-section](./images/palak-project-image.png)
+![palak-project-section](./images/palak-project-image-2.png)
+
+**Ideas to explore:**
+
+- Single-Page Project Documentation: Present the entire project as one structured, document-style case study.
+- Project Overview: Introduce the project, explain the problem, outline the goals, and describe the overall process.
+- What I Made: Showcase the final product, design decisions, and key features.
+- Implementation: Explain the approach, technologies, and development process.
+- Outcome & Learnings: Highlight the final results, project impact, challenges, and key takeaways.
+
+**Layout inspiration:**
+
+- A clean, editorial-style reading experience.
+- Clear section headings and well-organized content.
+- Visuals, screenshots, and illustrations integrated between sections.
+- A continuous vertical scrolling experience with a clear content hierarchy.
+
+The entire case study should feel like reading a well-designed project document, with all information available on one page.
+
+---
+
+### 11. Eren Can
+
+**Reference:** [Erencan](https://erencanarica.com/)
+
+![erencan hero section](./images/erencan-hero-image.png)
+
+**Ideas to explore:**
+
+- Hero Section: A unique and engaging hero section with a personal introduction, professional background, current projects, and availability.
+- Navigation: A minimal header inspired by macOS Dynamic Island, combining the name, navigation menu, and theme toggle into a compact floating element.
+- Visual Design: Explore a clean, dark aesthetic with subtle animations, interactive elements, and creative use of emojis and icons.
+- Social Links: Include easily accessible links to Twitter/X, LinkedIn, and GitHub.
+
+---
+
 ## Cool Ideas – Maybe Later
 
 ### 1. Zade
