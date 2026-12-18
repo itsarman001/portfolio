@@ -88,9 +88,15 @@ References and ideas collected while exploring the visual direction, interaction
 
 ### 6. Ashutoshx7
 
-**Reference:** [ashutoshx7.me](https://www.ashutoshx7.me/)
+**Reference:**
 
-**Source:** [GitHub – Portfolio V2](https://github.com/Ashutoshx11/Portfolio-v2)
+- [ashutoshx7.me](https://www.ashutoshx7.me/)
+- [Piyush.social](https://www.Piyush.social/)
+
+**Source:**
+
+- [GitHub – Portfolio V2](https://github.com/Ashutoshx11/Portfolio-v2)
+- [GitHub – Portfolio V2](https://github.com/Piyushrathoree/Portfolio-v2.git)
 
 ![Homepage inspiration](./images/ashutoshx7-homepage.png)
 
