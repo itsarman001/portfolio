@@ -24,3 +24,10 @@ export async function getCurrentAge(birthDate: string) {
 
   return getAge(birthDate);
 }
+
+export async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+
+  return new Date().getFullYear();
+}

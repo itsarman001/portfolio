@@ -53,3 +53,12 @@ Log of non-obvious architectural, design, and tooling decisions.
 - **Decision:** Updated Hero to Option 2 with "Frontend Developer" (no experience-length claims anywhere in UI or `/data`), omitted age from Hero (kept `lib/age.ts` for About, `/llms.txt`, and `/index.md`), and set `data/projects.ts` to feature `9xm-morning`, `Commitopia`, and `Krafon` (removing `Crewbase`, `Quick Links`, `linkfolio` until provided).
 - **Why:** Matches user's resume/job search ("Frontend Developer"), avoids unverified experience-length phrasing, and keeps project copy strictly limited to public/verified facts.
 - **Alternatives rejected:** Option 1, "Software Developer", and keeping unfeatured/placeholder projects in `data/projects.ts`.
+
+## 2026-12-19 — Phase 5 Copy, Dynamic Age Strategy, Connect Cards, Tech Stack & Footer
+- **Decision:**
+  - **About:** Used Option B structure; replaced "English Literature" with "English Honours"; removed unbacked claims ("full product lifecycle", "secure backend design", "performance tuning", "relational databases", "authentication workflows", "modern web protocols", "Stack-agnostic problem solver...") from `data/about.ts`. Computed age via `getCurrentAge` (`"use cache"` + `cacheLife("days")` in `lib/age.ts`) so it revalidates daily on the server without freezing at build time and without hydration mismatch.
+  - **Connect with me:** Option A structure using handles/URLs derived strictly from `data/about.ts` (`itsarman001`, `@mdarman_dev`, `in/mdarman-dev`), `about.location`, and plain CTAs (`Follow on GitHub`, `Follow on X`, `Connect on LinkedIn`) with no invented bios or stats.
+  - **Tech Stack:** Grouped icon chips; moved backend/database items (`SQL`, `Node.js`, `PostgreSQL`, `Prisma`, `JWT`) into a separate "Learning / familiar with" row.
+  - **Footer:** Computed copyright year via `"use cache"` (`cacheLife("days")`) to satisfy Next.js 16 `cacheComponents` while keeping the year dynamic, derived `@mdarman_dev` from `data/about.ts`, and included ASCII "Thank You", route links, static `Asia/Kolkata`, and Back to top.
+- **Why:** Keeps every claim grounded, avoids build-time age/year staleness and hydration mismatches, and satisfies Next.js 16 `cacheComponents`.
+- **Alternatives rejected:** Client-only age/year rendering (causes hydration flash/null SSR) or uncached `new Date()` in Server Components (blocked by `cacheComponents: true`).

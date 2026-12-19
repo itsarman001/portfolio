@@ -18,10 +18,10 @@ export const about = {
     "Building scalable web applications, intuitive interfaces, and robust end-to-end systems.",
 
   summary:
-    "Frontend Developer shipping live SaaS, project management, and ed-tech applications. I work across the full product lifecycle from API integration and complex state management to secure backend design and performance tuning. With a background in English Literature, I prioritize high-clarity communication, clean code structure, and thoughtful user experience in everything I build.",
+    "Frontend Developer shipping live SaaS, project management, and ed-tech applications. I focus on frontend development, UI implementation, API integration, and state management. With a background in English Honours, I prioritize high-clarity communication, clean code structure, and thoughtful user experience in everything I build.",
 
   expertise:
-    "Experienced in component-driven architecture, state management, relational databases, authentication workflows, and modern web protocols. Stack-agnostic problem solver quick to adapt to any technology, ecosystem, or production requirements.",
+    "Experienced in component-driven UI architecture, state management, and REST API integration.",
 
   resume: "/resume.pdf",
 

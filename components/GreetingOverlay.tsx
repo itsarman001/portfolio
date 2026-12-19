@@ -18,9 +18,15 @@ const STEP_MS = 170;
 const EXIT_DURATION_S = 0.3;
 
 function MultilingualGreeting({ onDone }: { onDone: () => void }) {
+  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (reduceMotion) {
+      const immediate = window.setTimeout(onDone, 0);
+      return () => window.clearTimeout(immediate);
+    }
+
     if (index >= GREETINGS.length - 1) {
       const doneTimer = window.setTimeout(onDone, STEP_MS);
       return () => window.clearTimeout(doneTimer);
@@ -31,7 +37,7 @@ function MultilingualGreeting({ onDone }: { onDone: () => void }) {
     }, STEP_MS);
 
     return () => window.clearTimeout(nextTimer);
-  }, [index, onDone]);
+  }, [index, onDone, reduceMotion]);
 
   return (
     <span className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -41,12 +47,7 @@ function MultilingualGreeting({ onDone }: { onDone: () => void }) {
 }
 
 export function GreetingOverlay() {
-  const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
-
-  if (reduceMotion) {
-    return null;
-  }
 
   return (
     <>
