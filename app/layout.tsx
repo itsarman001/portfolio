@@ -53,6 +53,9 @@ export const metadata: Metadata = {
   creator: "Md Arman",
   alternates: {
     canonical: "/",
+    types: {
+      "text/markdown": "/index.md",
+    },
   },
   openGraph: {
     type: "website",

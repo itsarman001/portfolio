@@ -23,7 +23,7 @@ export interface ProjectItem {
     live: string;
     source: string;
   };
-  caseStudy: ProjectCaseStudy;
+  caseStudy?: ProjectCaseStudy;
 }
 
 export const projects: ProjectItem[] = [
@@ -32,7 +32,7 @@ export const projects: ProjectItem[] = [
     show: true,
     name: "9xm-morning",
     year: "2026",
-    role: "Creator (Placeholder)",
+    role: "Creator",
     type: "Ambient Web Experience",
     stars: null,
     description:
@@ -49,16 +49,6 @@ export const projects: ProjectItem[] = [
       live: "https://9xm-morning.vercel.app/",
       source: "https://github.com/itsarman001/9xm-morning",
     },
-    caseStudy: {
-      overview:
-        "[Placeholder — awaiting final notes] Nostalgic single-page ambient experience of Indian household mornings in the 9XM era (about 2008–2015).",
-      whatIMade:
-        "[Placeholder — awaiting final notes] Cozy illustrated living room, functional retro remote UI, and curated Bollywood playlist (designed without TV/CRT elements or religious imagery).",
-      implementation:
-        "[Placeholder — awaiting final notes] Add implementation notes once provided.",
-      outcome:
-        "[Placeholder — awaiting final notes] Add outcome and learnings once provided.",
-    },
   },
   {
     id: "commitopia",
@@ -66,7 +56,7 @@ export const projects: ProjectItem[] = [
     name: "Commitopia",
     status: "In Progress",
     year: "2026",
-    role: "Creator (Placeholder)",
+    role: "Creator",
     type: "Interactive Isometric World",
     stars: null,
     description:
@@ -91,16 +81,6 @@ export const projects: ProjectItem[] = [
       live: "",
       source: "https://github.com/itsarman001/commitopia",
     },
-    caseStudy: {
-      overview:
-        "[Placeholder — awaiting final notes] Procedurally generated interactive isometric world driven by a user's GitHub profile.",
-      whatIMade:
-        "[Placeholder — awaiting final notes] Interactive isometric world powered by PixiJS and GitHub GraphQL/REST APIs.",
-      implementation:
-        "[Placeholder — awaiting final notes] Stateless Next.js, TypeScript, Tailwind CSS, and PixiJS application deployed on Vercel.",
-      outcome:
-        "[Placeholder — awaiting final notes] Add outcome and learnings once provided.",
-    },
   },
   {
     id: "krafon",
@@ -123,16 +103,6 @@ export const projects: ProjectItem[] = [
       landing: "https://krafon.com/",
       live: "https://app.krafon.com/",
       source: "",
-    },
-    caseStudy: {
-      overview:
-        "[Placeholder — awaiting final notes] AI social media management SaaS built with Vue 3 and Nuxt 4 at Wiseboxs.",
-      whatIMade:
-        "[Placeholder — awaiting final notes] Responsive UI, feature development, API integration, and UX enhancements for the unified scheduling dashboard.",
-      implementation:
-        "[Placeholder — awaiting final notes] Built with Vue 3 and Nuxt 4.",
-      outcome:
-        "[Placeholder — awaiting final notes] Add outcome and learnings once provided.",
     },
   },
 ];

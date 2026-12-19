@@ -10,6 +10,7 @@ export async function GET() {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+      "X-Robots-Tag": "noindex",
     },
   });
 }

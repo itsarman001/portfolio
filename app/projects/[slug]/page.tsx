@@ -23,6 +23,17 @@ export async function generateMetadata({
   return {
     title: project.name,
     description: project.description,
+    alternates: {
+      canonical: `/projects/${project.id}`,
+    },
+    ...(project.caseStudy
+      ? {}
+      : {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }),
   };
 }
 
@@ -42,12 +53,14 @@ export default async function ProjectDetailPage({
     { label: "Source", href: project.links.source },
   ].filter((item) => item.href);
 
-  const sections = [
-    { heading: "Overview", body: project.caseStudy.overview },
-    { heading: "What I made", body: project.caseStudy.whatIMade },
-    { heading: "Implementation", body: project.caseStudy.implementation },
-    { heading: "Outcome and learnings", body: project.caseStudy.outcome },
-  ];
+  const sections = project.caseStudy
+    ? [
+        { heading: "Overview", body: project.caseStudy.overview },
+        { heading: "What I made", body: project.caseStudy.whatIMade },
+        { heading: "Implementation", body: project.caseStudy.implementation },
+        { heading: "Outcome and learnings", body: project.caseStudy.outcome },
+      ]
+    : [];
 
   return (
     <ViewTransition name={`project-${project.id}`}>
@@ -55,7 +68,7 @@ export default async function ProjectDetailPage({
         <div>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
             Projects
@@ -113,25 +126,16 @@ export default async function ProjectDetailPage({
             ) : null}
           </dl>
 
-          <div className="overflow-hidden rounded-xl border border-border bg-card">
-            {project.images.length > 0 ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
+          {project.images.length > 0 ? (
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={project.images[0]}
                 alt={`${project.name} showcase`}
                 className="aspect-[16/9] w-full object-cover"
               />
-            ) : (
-              <div className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 bg-muted/40 text-center">
-                <span className="font-mono text-sm font-medium text-foreground">
-                  {project.name}
-                </span>
-                <span className="font-mono text-xs text-muted-foreground">
-                  [Placeholder — project screenshots will appear here]
-                </span>
-              </div>
-            )}
-          </div>
+            </div>
+          ) : null}
         </header>
 
         <div className="space-y-8">
@@ -148,6 +152,19 @@ export default async function ProjectDetailPage({
               </p>
             </section>
           ))}
+
+          {project.features.length > 0 ? (
+            <section className="space-y-3 border-t border-border pt-6">
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                Highlights
+              </h2>
+              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+                {project.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           <section className="space-y-3 border-t border-border pt-6">
             <h2 className="text-lg font-semibold tracking-tight text-foreground">

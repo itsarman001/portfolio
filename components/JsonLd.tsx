@@ -1,14 +1,14 @@
 import { about } from "@/data/about";
-import { experiences } from "@/data/experience";
 import { SITE_URL } from "@/data/site";
 
 export function JsonLd() {
-  const currentExp = experiences[0];
   const sameAs = [
     about.social.github,
     about.social.linkedin,
     about.social.twitter,
   ].filter(Boolean);
+
+  const [locality, country] = about.location.split(",").map((s) => s.trim());
 
   const data = {
     "@context": "https://schema.org",
@@ -16,15 +16,11 @@ export function JsonLd() {
     name: about.name,
     url: SITE_URL,
     jobTitle: about.role,
-    ...(currentExp
-      ? {
-          worksFor: {
-            "@type": "Organization",
-            name: currentExp.company.name,
-            url: currentExp.company.website,
-          },
-        }
-      : {}),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: locality,
+      addressCountry: country,
+    },
     sameAs,
   };
 

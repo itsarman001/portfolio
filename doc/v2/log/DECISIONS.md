@@ -67,3 +67,13 @@ Log of non-obvious architectural, design, and tooling decisions.
 - **Decision:** Removed hidden "Currently Learning" items (`Express`, `Docker`, `AWS`) from `data/skills.ts`. For Phase 6, generate `/llms.txt`, `/index.md`, and the client Agent Mode markdown view from a single `lib/agent-markdown.ts` module backed by `/data` (`about`, `experience`, `projects`, `skills`, `site`) and `lib/age.ts`.
 - **Why:** Eliminates hidden/aspirational data and guarantees zero drift between UI, `/llms.txt`, `/index.md`, and Agent Mode.
 - **Alternatives rejected:** Maintaining separate static text files in `public/` or duplicating markdown strings in components.
+
+## 2026-12-19 — Pre-PR Cleanup: Placeholder Hiding, JsonLd, Alternate Markdown Link, and `NEXT_PUBLIC_SITE_URL`
+- **Decision:**
+  - **Placeholder hiding:** Removed all `[Placeholder]` text and empty image frames from `data/projects.ts`, `components/Projects.tsx`, and `app/projects/[slug]/page.tsx`. Project detail pages without a `caseStudy` show only verified `features` and `technologies`, receive `robots: { index: false, follow: true }`, and are excluded from `app/sitemap.ts`.
+  - **JsonLd:** Removed `worksFor` from `components/JsonLd.tsx` (tenure ended 1 Oct 2026); added `address` (`Kolkata`, `IN`) alongside `jobTitle` and `sameAs` from `data/about.ts`.
+  - **Markdown discovery & indexing:** Removed `/llms.txt` and `/index.md` from `app/sitemap.ts`, added `alternates.types: { "text/markdown": "/index.md" }` in `app/layout.tsx` metadata, and added `X-Robots-Tag: noindex` to `app/index.md/route.ts` (prevents search SERP duplication without blocking AI agent fetches).
+  - **SITE_URL env override:** `data/site.ts` reads `process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://mdarman.in"`.
+  - **Cleanup & PR:** Deleted unused `components/ui/tooltip.tsx`; pushing `feat/portfolio-v2` and opening a draft PR against `develop` only (never touching `main`).
+- **Why:** Keeps public pages free of placeholder text/noindex leaks, ensures accurate structured data, and supports Vercel preview testing.
+- **Alternatives rejected:** Leaving `[Placeholder]` strings in public HTML or keeping `/llms.txt` and `/index.md` in `sitemap.xml`.

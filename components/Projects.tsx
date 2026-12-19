@@ -16,7 +16,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { projects, type ProjectItem } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
-const PLACEHOLDER_SLIDES = ["Overview", "Interface", "Architecture"] as const;
+const PREVIEW_BADGES = ["Overview", "Features", "Stack"] as const;
 
 function ProjectPreviewSlide({
   project,
@@ -39,15 +39,15 @@ function ProjectPreviewSlide({
     );
   }
 
-  const label = PLACEHOLDER_SLIDES[slideIndex % PLACEHOLDER_SLIDES.length];
+  const label = PREVIEW_BADGES[slideIndex % PREVIEW_BADGES.length];
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-muted/60 px-4 text-center">
+    <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-muted/60 px-4 text-center">
       <span className="font-mono text-xs font-medium text-foreground">
         {project.name}
       </span>
       <span className="font-mono text-[11px] text-muted-foreground">
-        [Placeholder · {label}]
+        {project.type} · {label}
       </span>
     </div>
   );
@@ -58,7 +58,7 @@ function GridProjectCard({ project }: { project: ProjectItem }) {
   const [hovered, setHovered] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
 
-  const slideCount = Math.max(project.images.length, PLACEHOLDER_SLIDES.length);
+  const slideCount = Math.max(project.images.length, PREVIEW_BADGES.length);
 
   useEffect(() => {
     if (!hovered || reduceMotion || slideCount <= 1) return;
