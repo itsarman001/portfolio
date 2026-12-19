@@ -48,3 +48,8 @@ Log of non-obvious architectural, design, and tooling decisions.
 - **Decision:** Selected Hero Copy Option 1 ("Hi, I'm Md Arman, a Software Developer previously at Wiseboxs Softworks, based in Kolkata, India with nearly two years of production experience. Open to new roles. Currently building Commitopia and open sourcing ...") and omitted age from the Hero.
 - **Why:** User preference for concise, past-tense accurate copy without displaying age (`lib/age.ts` remains consolidated in the codebase).
 - **Alternatives rejected:** Option 2, Option 3, and rendering age in Hero.
+
+## 2026-12-19 — Hero Option 2 ("Frontend Developer"), Age in About Only, and Featured Projects
+- **Decision:** Updated Hero to Option 2 with "Frontend Developer" (no experience-length claims anywhere in UI or `/data`), omitted age from Hero (kept `lib/age.ts` for About, `/llms.txt`, and `/index.md`), and set `data/projects.ts` to feature `9xm-morning`, `Commitopia`, and `Krafon` (removing `Crewbase`, `Quick Links`, `linkfolio` until provided).
+- **Why:** Matches user's resume/job search ("Frontend Developer"), avoids unverified experience-length phrasing, and keeps project copy strictly limited to public/verified facts.
+- **Alternatives rejected:** Option 1, "Software Developer", and keeping unfeatured/placeholder projects in `data/projects.ts`.

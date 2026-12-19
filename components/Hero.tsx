@@ -32,7 +32,15 @@ export const Hero = () => {
             <Code2 className="size-3.5 text-muted-foreground" aria-hidden="true" />
             {about.role}
           </span>{" "}
-          previously at{" "}
+          in{" "}
+          <span className={CHIP_CLASS}>
+            <MapPin
+              className="size-3.5 text-muted-foreground"
+              aria-hidden="true"
+            />
+            {about.location}
+          </span>
+          . Formerly at{" "}
           <a
             href={company?.website ?? "#experience-section"}
             target="_blank"
@@ -44,16 +52,8 @@ export const Hero = () => {
               aria-hidden="true"
             />
             Wiseboxs Softworks
-          </a>
-          , based in{" "}
-          <span className={CHIP_CLASS}>
-            <MapPin
-              className="size-3.5 text-muted-foreground"
-              aria-hidden="true"
-            />
-            {about.location}
-          </span>{" "}
-          with nearly two years of production experience.{" "}
+          </a>{" "}
+          (2025–2026),{" "}
           <span className={CHIP_CLASS}>
             <span
               className="size-2 rounded-full bg-status-open"
@@ -61,7 +61,7 @@ export const Hero = () => {
             />
             Open to new roles
           </span>
-          . Currently building{" "}
+          . Building{" "}
           <span className={CHIP_CLASS}>
             <Hammer
               className="size-3.5 text-muted-foreground"
@@ -84,7 +84,7 @@ export const Hero = () => {
             preview={{
               title: about.name,
               handle: "@mdarman_dev",
-              description: "Software Developer · Building web apps & UI",
+              description: "Frontend Developer · Building web apps & UI",
               domain: "x.com/mdarman_dev",
               icon: <XIcon className="size-4" />,
             }}
@@ -99,7 +99,7 @@ export const Hero = () => {
             preview={{
               title: about.name,
               handle: "in/mdarman-dev",
-              description: `Software Developer · ${about.location}`,
+              description: `Frontend Developer · ${about.location}`,
               domain: "linkedin.com/in/mdarman-dev",
               icon: <LinkedinIcon className="size-4" />,
             }}
