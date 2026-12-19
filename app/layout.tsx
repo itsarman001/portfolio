@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { GreetingOverlay } from "@/components/GreetingOverlay";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { JsonLd } from "@/components/JsonLd";
@@ -101,6 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           <TooltipProvider>
+            <GreetingOverlay />
             <div className="mx-auto w-full px-4 pt-6 sm:pt-12 lg:w-2/3 xl:w-1/2">
               <Header />
               <main className="min-h-lvh">{children}</main>

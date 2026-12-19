@@ -43,3 +43,8 @@ Log of non-obvious architectural, design, and tooling decisions.
 - **Decision:** Adopted explicit rules for: (1) Verification (one Playwright retry, max ~90s, else code-review fallback logged in `ISSUES.md`); (2) Styling (Tailwind utilities only, `app/globals.css` as single stylesheet, no new CSS/Sass files); (3) Commit policy (one conventional commit per passing checkpoint with docs bundled, no `wip` or unverified commits); (4) Flagging (`NEEDS INPUT:` when blocking, `SLOW:` before >60s commands, `No input needed` when unblocked).
 - **Why:** Keeps verification predictable, styling unified in `app/globals.css`, git history clean, and user communication explicit.
 - **Alternatives rejected:** Ad-hoc commits, multiple stylesheets, or silent long-running commands.
+
+## 2026-12-19 — Hero Copy Selection (Option 1, No Age)
+- **Decision:** Selected Hero Copy Option 1 ("Hi, I'm Md Arman, a Software Developer previously at Wiseboxs Softworks, based in Kolkata, India with nearly two years of production experience. Open to new roles. Currently building Commitopia and open sourcing ...") and omitted age from the Hero.
+- **Why:** User preference for concise, past-tense accurate copy without displaying age (`lib/age.ts` remains consolidated in the codebase).
+- **Alternatives rejected:** Option 2, Option 3, and rendering age in Hero.
