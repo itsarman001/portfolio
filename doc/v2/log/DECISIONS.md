@@ -33,3 +33,13 @@ Log of non-obvious architectural, design, and tooling decisions.
 - **Decision:** Selected Option B ("Studio Stone & Sage") for all three themes (`light`: `#fafafa` / `#f2f2f3` / `#18181b` / `#575761` / `#e0e0e4` / `#0f766e`; `dark`: `#0e1012` / `#171a1e` / `#f1f3f5` / `#98a2b3` / `#262b31` / `#2dd4bf`; `warm`: `#f6f1e7` / `#ede5d5` / `#1f1b16` / `#63584a` / `#ddd3c0` / `#3f6212`). Added `--status-open` (`#15803d` in light/warm, `#4ade80` in dark) as a dedicated semantic green for the "open to new roles" indicator, distinct from the teal `--primary` accent. In the light theme, `--primary` (`#0f766e`) is reserved for underlined links, buttons, and large text (not small body text on surface).
 - **Why:** High contrast across all three themes while keeping the "open to new roles" status dot/chip visually distinct from interactive teal accents.
 - **Alternatives rejected:** Option A ("Editorial Paper & Ink" — Light: `#ffffff` / `#f7f7f8` / `#111113` / `#52525b` / `#e4e4e7` / `#1d4ed8`; Dark: `#0a0a0b` / `#141416` / `#fafafa` / `#a1a1aa` / `#27272a` / `#60a5fa`; Warm: `#fbf8f3` / `#f4efe6` / `#241e18` / `#6b5e50` / `#e5ddd0` / `#9a3412`).
+
+## 2026-12-19 — Install Motion for Component-Level Animations
+- **Decision:** Installed `motion` (`pnpm add motion`) and will import exclusively from `motion/react`.
+- **Why:** Required for the 3-state Dynamic Island header, hover chips, carousels, marquee, and initial-load greeting where CSS alone cannot drive spring layout/shared-element transitions.
+- **Alternatives rejected:** `framer-motion` (older package name) or CSS-only transitions for complex morphing states.
+
+## 2026-12-19 — Verification, Styling, Commit Policy, and Flagging Rules
+- **Decision:** Adopted explicit rules for: (1) Verification (one Playwright retry, max ~90s, else code-review fallback logged in `ISSUES.md`); (2) Styling (Tailwind utilities only, `app/globals.css` as single stylesheet, no new CSS/Sass files); (3) Commit policy (one conventional commit per passing checkpoint with docs bundled, no `wip` or unverified commits); (4) Flagging (`NEEDS INPUT:` when blocking, `SLOW:` before >60s commands, `No input needed` when unblocked).
+- **Why:** Keeps verification predictable, styling unified in `app/globals.css`, git history clean, and user communication explicit.
+- **Alternatives rejected:** Ad-hoc commits, multiple stylesheets, or silent long-running commands.

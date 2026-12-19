@@ -1,38 +1,34 @@
 # Handoff
 
 ## 1. Current Phase & Task
-- **Phase:** Phase 1 (Foundation) — implemented and verified (`eslint`, `tsc --noEmit`, `next build` pass). Waiting on user to pick Palette Option A or Option B before finalizing CSS tokens and committing Phase 1.
+- **Phase:** Phase 2 (Header — 3-state Dynamic Island + circular-reveal theme toggle) verified & committed. Starting **Phase 3 (Hero + Initial-Load Greeting)** — paused for user selection on Hero headline & company-chip copy options (`NEEDS INPUT:`).
 
 ## 2. What's Done / Partly Done
-- Branched `feat/portfolio-v2` off `develop`.
-- Logged Step 0 answers in `doc/v2/log/DECISIONS.md`.
-- Created `data/site.ts` (`SITE_URL`, `SITE_NAME`, `SITE_TITLE`, `SITE_DESCRIPTION`, `SITE_TIMEZONE`) and wired it into `app/layout.tsx`, `app/robots.ts`, `app/sitemap.ts`, and `components/JsonLd.tsx`.
-- Consolidated `getAge` and `getCurrentAge` into `lib/age.ts`, trimmed `lib/utils.ts`, and deleted `lib/getCurrentAge.ts`.
-- Applied data corrections in `data/experience.ts` (`Wiseboxs Softworks Pvt Ltd`, `formerName: "Wiseboxs Technologies"`, `20 Jan 2025 – 1 Oct 2026`) and added Hero data (`location`, `currentlyBuilding`, `openSourceRepos`) to `data/about.ts`.
-- Wired 3-theme support (`light`, `dark`, `warm`) in `app/layout.tsx` (`suppressHydrationWarning`, `themes={["light", "dark", "warm"]}`), `components/theme/mode-toggle.tsx`, and `app/globals.css` (provisional Option A tokens; `--font-sans` fixed to `--font-geist-sans`).
-- Scaffolded routes: `/`, `/experience`, `/projects`, `/projects/[slug]`, `/about`, `/skills`, and updated `app/not-found.tsx` and `components/Header.tsx`.
-- Verified `./node_modules/.bin/next typegen`, `./node_modules/.bin/eslint`, `./node_modules/.bin/tsc --noEmit`, and `./node_modules/.bin/next build` all pass with zero errors/warnings.
+- **Phase 1 (`26cda0a`):** 3-theme tokens (Option B: Studio Stone & Sage + `--status-open`), `data/site.ts`, `lib/age.ts`, route scaffolding, `app/not-found.tsx`.
+- **Phase 2 (committed):**
+  - Installed `motion` (`15.0.3`), copied & trimmed `@beui/dynamic-island` to `components/beui/dynamic-island.tsx`.
+  - Built `components/theme/theme-toggle.tsx` with `document.startViewTransition` circular reveal (with `.catch(() => {})` for rapid clicks, `prefers-reduced-motion` fallback, and `Next` theme `aria-label`).
+  - Built 3-state `components/Header.tsx` with hysteresis (`100px`/`60px`), scroll-spy on `/`, route labels on sub-routes, focus-in/focus-return on island open/close, `Escape` + outside-click dismissal, and disabled Agent Mode placeholder button.
+  - Verified with Playwright MCP (`375px`, `768px`, `1280px`, all 3 themes, `prefers-reduced-motion: reduce`), `eslint`, `tsc --noEmit`, and `next build`.
 
 ## 3. Uncommitted / In-Progress Files
-- Modified: `app/globals.css`, `app/layout.tsx`, `app/not-found.tsx`, `app/page.tsx`, `app/robots.ts`, `app/sitemap.ts`, `components/Header.tsx`, `components/Hero.tsx`, `components/JsonLd.tsx`, `components/theme/mode-toggle.tsx`, `data/about.ts`, `data/experience.ts`, `lib/utils.ts`
-- Added: `data/site.ts`, `lib/age.ts`, `app/about/page.tsx`, `app/experience/page.tsx`, `app/projects/page.tsx`, `app/projects/[slug]/page.tsx`, `app/skills/page.tsx`, `doc/v2/log/HANDOFF.md`, `doc/v2/log/DECISIONS.md`, `doc/v2/log/ISSUES.md`
-- Deleted: `lib/getCurrentAge.ts`
+- Clean working tree after Phase 2 commit (starting Phase 3 after user picks Hero copy).
 
 ## 4. Next Steps
-1. User picks **Option A** or **Option B** for the 3-theme palette.
-2. Update `app/globals.css` if Option B is chosen (Option A is already wired), re-run lint/typecheck/build, and commit Phase 1 + logs.
-3. Ask user before installing `motion` for **Phase 2 (Header: 3-state Dynamic Island + View Transition circular theme reveal)**.
+1. User picks Hero headline, company-chip wording, and chip labels from the Phase 3 `NEEDS INPUT:` options.
+2. Log Phase 3 decisions in `doc/v2/log/DECISIONS.md` and build:
+   - Multilingual "Hello" initial-load greeting overlay (`components/GreetingOverlay.tsx` behind a clean boundary, hard-load only, skipped under `prefers-reduced-motion`, `<2s`, server-rendered content visible to crawlers/agents).
+   - Hero (`components/Hero.tsx`) with static link-preview images in `public/previews/`, `Commitopia`, `Kolkata, India`, `lib/age.ts` (`getCurrentAge`), `--status-open` green dot, auto-cycling + dropdown open-source repo pill, and "Ask ChatGPT about me" CTA pointing to `SITE_URL/llms.txt`.
+3. Verify `eslint`, `tsc --noEmit`, `next build`, and stop for Phase 3 review.
 
 ## 5. Restore Context Commands & Branch
-- **Current branch:** `feat/portfolio-v2`
-- **Typegen + Lint + Typecheck (sandboxed):** `./node_modules/.bin/next typegen && ./node_modules/.bin/eslint && ./node_modules/.bin/tsc --noEmit`
-- **Build (needs network for Google Fonts):** `./node_modules/.bin/next build`
-- **Note:** `pnpm` fails inside offline sandbox due to `ERR_PNPM_PNPM_ENGINE_IDENTITY_UNVERIFIABLE` (`packageManager` check). Use `./node_modules/.bin/*` inside sandbox or `BypassSandbox: true` for `pnpm`.
+- **Current branch:** `feat/portfolio-v2` (Phase 1: `26cda0a`)
+- **Lint + Typecheck:** `./node_modules/.bin/eslint && ./node_modules/.bin/tsc --noEmit`
+- **Build:** `./node_modules/.bin/next build`
 
 ## 6. Open Questions Waiting on User
-- **Palette choice:** Option A ("Editorial Paper & Ink") vs Option B ("Studio Stone & Sage") for Light, Dark, and Warm themes.
+- **Phase 3 Hero Copy:** Pick headline option, past-tense company chip wording, and chip labels.
 
 ## 7. Gotchas
-- `next.config.ts` has `cacheComponents: true` and `partialPrefetching: true`.
-- `app/layout.tsx` wraps `<Header />`, `<main>`, and `<Footer />` once for all routes; individual pages should not re-wrap them.
-- `MyAvatar` already renders a `<Link href="/">`, so do not wrap `<MyAvatar />` in another `<Link>`.
+- ChatGPT CTA points to `${SITE_URL}/llms.txt`, which will be created in **Phase 6** (Agent Mode).
+- `app/globals.css` is the single stylesheet; no new `.css`/`.scss`/`.sass` files.
