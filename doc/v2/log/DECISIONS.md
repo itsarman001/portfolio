@@ -1,0 +1,35 @@
+# Decisions
+
+Log of non-obvious architectural, design, and tooling decisions.
+
+<!-- Format:
+## YYYY-MM-DD — Short Title
+- **Decision:** ...
+- **Why:** ...
+- **Alternatives rejected:** ...
+-->
+
+## 2026-12-19 — Routes and Scroll-Spy Architecture
+- **Decision:** Support both dedicated routes (`/experience`, `/projects`, `/projects/[slug]`, `/about`, `/skills`) and a single-page scrollable Home (`/`) that composes the exact same reusable section components.
+- **Why:** Allows direct linking/SEO per section while preserving the single-page scroll experience; the Dynamic Island label shows the route name on dedicated routes and updates via scroll-spy on `/`.
+- **Alternatives rejected:** Single-page-only with hash anchors (breaks route-level navigation) or separate-routes-only (loses continuous scroll flow on Home).
+
+## 2026-12-19 — Hero Content, Open-Sourcing List & Age Consolidation
+- **Decision:** Set Hero "Currently building" to `Commitopia`, city chip to `Kolkata, India`, open-sourcing pill list in `/data` (`portfolio`, `crewbase`, `linkfolio`, `9xm-morning`, `learning-in-public`, `modern-frontend-extension-pack`), and keep `data/about.ts` as placeholder copy. Consolidate `getAge` from `lib/utils.ts` and `lib/getCurrentAge.ts` into `lib/age.ts` and delete the duplicate.
+- **Why:** Single source of truth for age calculation (`lib/age.ts`) and `/data`-driven hero items so copy/repos are easy to update.
+- **Alternatives rejected:** Keeping duplicate age helpers in `lib/utils.ts` and `lib/getCurrentAge.ts`.
+
+## 2026-12-19 — Agent Mode Files & Site URL Constant
+- **Decision:** Serve `/llms.txt` (short index with links) and `/index.md` (full portfolio in markdown), both generated from `/data`. Store `https://mdarman.in` in a single site config constant (`data/site.ts` or `lib/site.ts`). ChatGPT prompt points to `https://mdarman.in/llms.txt`.
+- **Why:** Prevents drift between UI, markdown, and agent index files, and avoids hardcoded URLs across files.
+- **Alternatives rejected:** Hand-maintained static text files or duplicated `SITE_URL` constants.
+
+## 2026-12-19 — 3-Theme System & Palette Selection Gate
+- **Decision:** Support `light`, `dark`, and `warm` (cream/paper tones) themes via CSS variables on `<html>` (`class` attribute) with zero-flash on load. Propose two complete palette options with contrast ratios for all three themes before finalizing tokens.
+- **Why:** Ensures accessible contrast across all three themes and lets the user choose the exact aesthetic direction.
+- **Alternatives rejected:** Hardcoding final warm/light/dark tokens without palette review.
+
+## 2026-12-19 — Finalized Palette (Option B: Studio Stone & Sage) & Status Token
+- **Decision:** Selected Option B ("Studio Stone & Sage") for all three themes (`light`: `#fafafa` / `#f2f2f3` / `#18181b` / `#575761` / `#e0e0e4` / `#0f766e`; `dark`: `#0e1012` / `#171a1e` / `#f1f3f5` / `#98a2b3` / `#262b31` / `#2dd4bf`; `warm`: `#f6f1e7` / `#ede5d5` / `#1f1b16` / `#63584a` / `#ddd3c0` / `#3f6212`). Added `--status-open` (`#15803d` in light/warm, `#4ade80` in dark) as a dedicated semantic green for the "open to new roles" indicator, distinct from the teal `--primary` accent. In the light theme, `--primary` (`#0f766e`) is reserved for underlined links, buttons, and large text (not small body text on surface).
+- **Why:** High contrast across all three themes while keeping the "open to new roles" status dot/chip visually distinct from interactive teal accents.
+- **Alternatives rejected:** Option A ("Editorial Paper & Ink" — Light: `#ffffff` / `#f7f7f8` / `#111113` / `#52525b` / `#e4e4e7` / `#1d4ed8`; Dark: `#0a0a0b` / `#141416` / `#fafafa` / `#a1a1aa` / `#27272a` / `#60a5fa`; Warm: `#fbf8f3` / `#f4efe6` / `#241e18` / `#6b5e50` / `#e5ddd0` / `#9a3412`).

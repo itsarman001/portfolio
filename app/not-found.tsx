@@ -14,17 +14,17 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="mx-auto px-4 w-full lg:w-2/3 xl:w-1/2 pt-6 sm:pt-12">
-      <div className="space-y-2">
-        <p className="text-base font-normal text-muted-foreground">
-          404, page not found
+    <section className="py-12">
+      <div className="space-y-3">
+        <p className="text-sm font-mono text-muted-foreground">
+          404 · Page not found
         </p>
 
-        <h2 className="text-4xl font-bold tracking-tight text-primary/90">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground">
           Nothing here.
-        </h2>
+        </h1>
 
-        <p className="text-base font-normal text-primary/90">
+        <p className="text-base text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist or has moved.
         </p>
 

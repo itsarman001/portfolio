@@ -3,7 +3,8 @@ export const experiences = [
     id: "wiseboxs-softworks",
 
     company: {
-      name: "Wiseboxs Softworks Pvt Ltd (formerly WiseBoxs Technologies)",
+      name: "Wiseboxs Softworks Pvt Ltd",
+      formerName: "Wiseboxs Technologies",
       website: "https://www.linkedin.com/company/wiseboxs/",
     },
 
@@ -12,8 +13,8 @@ export const experiences = [
     employment: {
       type: "Full-time",
       location: "Kolkata, West Bengal",
-      startDate: "Jan 2025",
-      endDate: "Aug 2026",
+      startDate: "20 Jan 2025",
+      endDate: "1 Oct 2026",
     },
 
     responsibilities: [

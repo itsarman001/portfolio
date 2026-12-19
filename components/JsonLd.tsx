@@ -1,5 +1,6 @@
 import { about } from "@/data/about";
 import { experiences } from "@/data/experience";
+import { SITE_URL } from "@/data/site";
 
 export function JsonLd() {
   const currentExp = experiences[0];
@@ -13,7 +14,7 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: about.name,
-    url: "https://mdarman.in",
+    url: SITE_URL,
     jobTitle: about.role,
     ...(currentExp
       ? {

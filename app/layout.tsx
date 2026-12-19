@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { JsonLd } from "@/components/JsonLd";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/data/site";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -15,16 +23,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://mdarman.in";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Md Arman | Frontend Developer",
-    template: "%s | Md Arman",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Md Arman is a frontend developer who builds fast, accessible, and scalable web experiences with a focus on thoughtful design and quality.",
+  description: SITE_DESCRIPTION,
   keywords: [
     "Md Arman",
     "Arman",
@@ -83,17 +88,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         <JsonLd />
         <ThemeProvider
           attribute="class"
+          themes={["light", "dark", "warm"]}
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <TooltipProvider>{children}</TooltipProvider>
+          <TooltipProvider>
+            <div className="mx-auto w-full px-4 pt-6 sm:pt-12 lg:w-2/3 xl:w-1/2">
+              <Header />
+              <main className="min-h-lvh">{children}</main>
+              <Footer />
+            </div>
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>
