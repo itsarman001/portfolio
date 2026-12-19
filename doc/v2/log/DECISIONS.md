@@ -62,3 +62,8 @@ Log of non-obvious architectural, design, and tooling decisions.
   - **Footer:** Computed copyright year via `"use cache"` (`cacheLife("days")`) to satisfy Next.js 16 `cacheComponents` while keeping the year dynamic, derived `@mdarman_dev` from `data/about.ts`, and included ASCII "Thank You", route links, static `Asia/Kolkata`, and Back to top.
 - **Why:** Keeps every claim grounded, avoids build-time age/year staleness and hydration mismatches, and satisfies Next.js 16 `cacheComponents`.
 - **Alternatives rejected:** Client-only age/year rendering (causes hydration flash/null SSR) or uncached `new Date()` in Server Components (blocked by `cacheComponents: true`).
+
+## 2026-12-19 — Remove Hidden Skills & Phase 6 Agent Mode / Markdown Architecture
+- **Decision:** Removed hidden "Currently Learning" items (`Express`, `Docker`, `AWS`) from `data/skills.ts`. For Phase 6, generate `/llms.txt`, `/index.md`, and the client Agent Mode markdown view from a single `lib/agent-markdown.ts` module backed by `/data` (`about`, `experience`, `projects`, `skills`, `site`) and `lib/age.ts`.
+- **Why:** Eliminates hidden/aspirational data and guarantees zero drift between UI, `/llms.txt`, `/index.md`, and Agent Mode.
+- **Alternatives rejected:** Maintaining separate static text files in `public/` or duplicating markdown strings in components.

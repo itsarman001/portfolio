@@ -47,6 +47,7 @@ function MultilingualGreeting({ onDone }: { onDone: () => void }) {
 }
 
 export function GreetingOverlay() {
+  const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
 
   return (
@@ -60,7 +61,10 @@ export function GreetingOverlay() {
             aria-hidden="true"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: EXIT_DURATION_S, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: reduceMotion ? 0 : EXIT_DURATION_S,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="greeting-overlay pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-background motion-reduce:hidden"
           >
             <MultilingualGreeting onDone={() => setVisible(false)} />

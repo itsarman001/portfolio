@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Bot, ChevronsUpDown, Mail } from "lucide-react";
 import { MyAvatar } from "@/components/Avatar";
+import { useAgentMode } from "@/components/AgentModeProvider";
 import {
   DynamicIsland,
   DynamicIslandView,
@@ -52,6 +53,7 @@ function ActionButtons({
 }: {
   vertical?: boolean;
 }) {
+  const { agentMode, toggleAgentMode } = useAgentMode();
   const iconButtonClass =
     "inline-flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
@@ -72,13 +74,13 @@ function ActionButtons({
       </a>
       <button
         type="button"
-        disabled
-        aria-disabled="true"
-        aria-label="Agent mode (coming soon)"
-        title="Agent mode (coming in Phase 6)"
+        onClick={toggleAgentMode}
+        aria-pressed={agentMode}
+        aria-label={agentMode ? "Exit agent mode" : "Switch to agent mode"}
+        title={agentMode ? "Exit agent mode" : "Agent mode (markdown view)"}
         className={cn(
           iconButtonClass,
-          "cursor-not-allowed opacity-45 hover:bg-card/80",
+          agentMode && "border-primary bg-muted text-foreground ring-1 ring-primary",
         )}
       >
         <Bot className="size-4" aria-hidden="true" />

@@ -28,10 +28,4 @@ export const skills = [
     visible: true,
     items: ["SQL", "Node.js", "PostgreSQL", "Prisma", "JWT"],
   },
-
-  {
-    category: "Currently Learning",
-    visible: false,
-    items: ["Express", "Docker", "AWS"],
-  },
 ];

@@ -2,9 +2,15 @@ import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GreetingOverlay } from "@/components/GreetingOverlay";
+import {
+  AgentModeMain,
+  AgentModeProvider,
+} from "@/components/AgentModeProvider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { JsonLd } from "@/components/JsonLd";
+import { about } from "@/data/about";
+import { buildIndexMarkdown } from "@/lib/agent-markdown";
+import { getCurrentAge } from "@/lib/age";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -85,7 +91,10 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const age = await getCurrentAge(about.birthDate);
+  const agentMarkdown = buildIndexMarkdown(age);
+
   return (
     <html
       lang="en"
@@ -101,14 +110,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          <TooltipProvider>
+          <AgentModeProvider markdown={agentMarkdown}>
             <GreetingOverlay />
             <div className="mx-auto w-full px-4 pt-6 sm:pt-12 lg:w-2/3 xl:w-1/2">
               <Header />
-              <main className="min-h-lvh">{children}</main>
+              <main className="min-h-lvh">
+                <AgentModeMain>{children}</AgentModeMain>
+              </main>
               <Footer />
             </div>
-          </TooltipProvider>
+          </AgentModeProvider>
         </ThemeProvider>
       </body>
     </html>
