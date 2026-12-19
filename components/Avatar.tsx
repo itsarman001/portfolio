@@ -1,15 +1,36 @@
 import Link from "next/link";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { about } from "@/data/about";
+import { cn } from "@/lib/utils";
 
-export const MyAvatar = () => {
+interface MyAvatarProps {
+  className?: string;
+  asLink?: boolean;
+}
+
+export const MyAvatar = ({ className, asLink = true }: MyAvatarProps) => {
+  const avatar = (
+    <Avatar
+      className={cn(
+        "size-8 rounded-lg ring-1 ring-border transition-shadow after:rounded-lg",
+        asLink && "hover:ring-2",
+        className,
+      )}
+    >
+      <AvatarImage src="/avatar.png" alt={about.name} className="rounded-lg" />
+      <AvatarFallback className="rounded-lg text-sm font-semibold">
+        MA
+      </AvatarFallback>
+    </Avatar>
+  );
+
+  if (!asLink) {
+    return avatar;
+  }
+
   return (
     <Link href="/" aria-label="Home" className="shrink-0">
-      <Avatar className="size-8 rounded-lg after:rounded-lg ring-1 ring-border transition-shadow hover:ring-2">
-        <AvatarImage src="/avatar.png" alt="Md Arman" className="rounded-lg" />
-        <AvatarFallback className="rounded-lg text-sm font-semibold">
-          MA
-        </AvatarFallback>
-      </Avatar>
+      {avatar}
     </Link>
   );
 };

@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "beui": {
+      "commit": "e1ff55e1efac576c3f4161a55aec5975530353e1",
+      "computedHash": "538ee268271b16127367ac78af76ec79b4c21c3e156327f34f778853785ebb0f",
+      "skillPath": "skills/beui/SKILL.md",
+      "source": "starc007/ui-components",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "vercel-react-view-transitions": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "9fd42b262389ec3bf42be149437823e98263c308323e44cebf33a2fe28c4eeb4",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

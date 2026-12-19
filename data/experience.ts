@@ -1,9 +1,11 @@
 export const experiences = [
   {
     id: "wiseboxs-softworks",
+    year: 2026,
 
     company: {
-      name: "Wiseboxs Softworks Pvt Ltd (formerly WiseBoxs Technologies)",
+      name: "Wiseboxs Softworks Pvt Ltd",
+      formerName: "Wiseboxs Technologies",
       website: "https://www.linkedin.com/company/wiseboxs/",
     },
 
@@ -12,9 +14,12 @@ export const experiences = [
     employment: {
       type: "Full-time",
       location: "Kolkata, West Bengal",
-      startDate: "Jan 2025",
-      endDate: "Aug 2026",
+      startDate: "20 Jan 2025",
+      endDate: "1 Oct 2026",
     },
+
+    summary:
+      "Frontend Developer building live SaaS, project management, and ed-tech web applications across Vue 3, Nuxt 4, and TypeScript.",
 
     responsibilities: [
       "Contributed to multiple live products across different domains: a project management SaaS, a social media platform, and an ed-tech platform with student-facing and admin-facing applications.",

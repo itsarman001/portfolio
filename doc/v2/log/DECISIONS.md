@@ -1,0 +1,79 @@
+# Decisions
+
+Log of non-obvious architectural, design, and tooling decisions.
+
+<!-- Format:
+## YYYY-MM-DD — Short Title
+- **Decision:** ...
+- **Why:** ...
+- **Alternatives rejected:** ...
+-->
+
+## 2026-12-19 — Routes and Scroll-Spy Architecture
+- **Decision:** Support both dedicated routes (`/experience`, `/projects`, `/projects/[slug]`, `/about`, `/skills`) and a single-page scrollable Home (`/`) that composes the exact same reusable section components.
+- **Why:** Allows direct linking/SEO per section while preserving the single-page scroll experience; the Dynamic Island label shows the route name on dedicated routes and updates via scroll-spy on `/`.
+- **Alternatives rejected:** Single-page-only with hash anchors (breaks route-level navigation) or separate-routes-only (loses continuous scroll flow on Home).
+
+## 2026-12-19 — Hero Content, Open-Sourcing List & Age Consolidation
+- **Decision:** Set Hero "Currently building" to `Commitopia`, city chip to `Kolkata, India`, open-sourcing pill list in `/data` (`portfolio`, `crewbase`, `linkfolio`, `9xm-morning`, `learning-in-public`, `modern-frontend-extension-pack`), and keep `data/about.ts` as placeholder copy. Consolidate `getAge` from `lib/utils.ts` and `lib/getCurrentAge.ts` into `lib/age.ts` and delete the duplicate.
+- **Why:** Single source of truth for age calculation (`lib/age.ts`) and `/data`-driven hero items so copy/repos are easy to update.
+- **Alternatives rejected:** Keeping duplicate age helpers in `lib/utils.ts` and `lib/getCurrentAge.ts`.
+
+## 2026-12-19 — Agent Mode Files & Site URL Constant
+- **Decision:** Serve `/llms.txt` (short index with links) and `/index.md` (full portfolio in markdown), both generated from `/data`. Store `https://mdarman.in` in a single site config constant (`data/site.ts` or `lib/site.ts`). ChatGPT prompt points to `https://mdarman.in/llms.txt`.
+- **Why:** Prevents drift between UI, markdown, and agent index files, and avoids hardcoded URLs across files.
+- **Alternatives rejected:** Hand-maintained static text files or duplicated `SITE_URL` constants.
+
+## 2026-12-19 — 3-Theme System & Palette Selection Gate
+- **Decision:** Support `light`, `dark`, and `warm` (cream/paper tones) themes via CSS variables on `<html>` (`class` attribute) with zero-flash on load. Propose two complete palette options with contrast ratios for all three themes before finalizing tokens.
+- **Why:** Ensures accessible contrast across all three themes and lets the user choose the exact aesthetic direction.
+- **Alternatives rejected:** Hardcoding final warm/light/dark tokens without palette review.
+
+## 2026-12-19 — Finalized Palette (Option B: Studio Stone & Sage) & Status Token
+- **Decision:** Selected Option B ("Studio Stone & Sage") for all three themes (`light`: `#fafafa` / `#f2f2f3` / `#18181b` / `#575761` / `#e0e0e4` / `#0f766e`; `dark`: `#0e1012` / `#171a1e` / `#f1f3f5` / `#98a2b3` / `#262b31` / `#2dd4bf`; `warm`: `#f6f1e7` / `#ede5d5` / `#1f1b16` / `#63584a` / `#ddd3c0` / `#3f6212`). Added `--status-open` (`#15803d` in light/warm, `#4ade80` in dark) as a dedicated semantic green for the "open to new roles" indicator, distinct from the teal `--primary` accent. In the light theme, `--primary` (`#0f766e`) is reserved for underlined links, buttons, and large text (not small body text on surface).
+- **Why:** High contrast across all three themes while keeping the "open to new roles" status dot/chip visually distinct from interactive teal accents.
+- **Alternatives rejected:** Option A ("Editorial Paper & Ink" — Light: `#ffffff` / `#f7f7f8` / `#111113` / `#52525b` / `#e4e4e7` / `#1d4ed8`; Dark: `#0a0a0b` / `#141416` / `#fafafa` / `#a1a1aa` / `#27272a` / `#60a5fa`; Warm: `#fbf8f3` / `#f4efe6` / `#241e18` / `#6b5e50` / `#e5ddd0` / `#9a3412`).
+
+## 2026-12-19 — Install Motion for Component-Level Animations
+- **Decision:** Installed `motion` (`pnpm add motion`) and will import exclusively from `motion/react`.
+- **Why:** Required for the 3-state Dynamic Island header, hover chips, carousels, marquee, and initial-load greeting where CSS alone cannot drive spring layout/shared-element transitions.
+- **Alternatives rejected:** `framer-motion` (older package name) or CSS-only transitions for complex morphing states.
+
+## 2026-12-19 — Verification, Styling, Commit Policy, and Flagging Rules
+- **Decision:** Adopted explicit rules for: (1) Verification (one Playwright retry, max ~90s, else code-review fallback logged in `ISSUES.md`); (2) Styling (Tailwind utilities only, `app/globals.css` as single stylesheet, no new CSS/Sass files); (3) Commit policy (one conventional commit per passing checkpoint with docs bundled, no `wip` or unverified commits); (4) Flagging (`NEEDS INPUT:` when blocking, `SLOW:` before >60s commands, `No input needed` when unblocked).
+- **Why:** Keeps verification predictable, styling unified in `app/globals.css`, git history clean, and user communication explicit.
+- **Alternatives rejected:** Ad-hoc commits, multiple stylesheets, or silent long-running commands.
+
+## 2026-12-19 — Hero Copy Selection (Option 1, No Age)
+- **Decision:** Selected Hero Copy Option 1 ("Hi, I'm Md Arman, a Software Developer previously at Wiseboxs Softworks, based in Kolkata, India with nearly two years of production experience. Open to new roles. Currently building Commitopia and open sourcing ...") and omitted age from the Hero.
+- **Why:** User preference for concise, past-tense accurate copy without displaying age (`lib/age.ts` remains consolidated in the codebase).
+- **Alternatives rejected:** Option 2, Option 3, and rendering age in Hero.
+
+## 2026-12-19 — Hero Option 2 ("Frontend Developer"), Age in About Only, and Featured Projects
+- **Decision:** Updated Hero to Option 2 with "Frontend Developer" (no experience-length claims anywhere in UI or `/data`), omitted age from Hero (kept `lib/age.ts` for About, `/llms.txt`, and `/index.md`), and set `data/projects.ts` to feature `9xm-morning`, `Commitopia`, and `Krafon` (removing `Crewbase`, `Quick Links`, `linkfolio` until provided).
+- **Why:** Matches user's resume/job search ("Frontend Developer"), avoids unverified experience-length phrasing, and keeps project copy strictly limited to public/verified facts.
+- **Alternatives rejected:** Option 1, "Software Developer", and keeping unfeatured/placeholder projects in `data/projects.ts`.
+
+## 2026-12-19 — Phase 5 Copy, Dynamic Age Strategy, Connect Cards, Tech Stack & Footer
+- **Decision:**
+  - **About:** Used Option B structure; replaced "English Literature" with "English Honours"; removed unbacked claims ("full product lifecycle", "secure backend design", "performance tuning", "relational databases", "authentication workflows", "modern web protocols", "Stack-agnostic problem solver...") from `data/about.ts`. Computed age via `getCurrentAge` (`"use cache"` + `cacheLife("days")` in `lib/age.ts`) so it revalidates daily on the server without freezing at build time and without hydration mismatch.
+  - **Connect with me:** Option A structure using handles/URLs derived strictly from `data/about.ts` (`itsarman001`, `@mdarman_dev`, `in/mdarman-dev`), `about.location`, and plain CTAs (`Follow on GitHub`, `Follow on X`, `Connect on LinkedIn`) with no invented bios or stats.
+  - **Tech Stack:** Grouped icon chips; moved backend/database items (`SQL`, `Node.js`, `PostgreSQL`, `Prisma`, `JWT`) into a separate "Learning / familiar with" row.
+  - **Footer:** Computed copyright year via `"use cache"` (`cacheLife("days")`) to satisfy Next.js 16 `cacheComponents` while keeping the year dynamic, derived `@mdarman_dev` from `data/about.ts`, and included ASCII "Thank You", route links, static `Asia/Kolkata`, and Back to top.
+- **Why:** Keeps every claim grounded, avoids build-time age/year staleness and hydration mismatches, and satisfies Next.js 16 `cacheComponents`.
+- **Alternatives rejected:** Client-only age/year rendering (causes hydration flash/null SSR) or uncached `new Date()` in Server Components (blocked by `cacheComponents: true`).
+
+## 2026-12-19 — Remove Hidden Skills & Phase 6 Agent Mode / Markdown Architecture
+- **Decision:** Removed hidden "Currently Learning" items (`Express`, `Docker`, `AWS`) from `data/skills.ts`. For Phase 6, generate `/llms.txt`, `/index.md`, and the client Agent Mode markdown view from a single `lib/agent-markdown.ts` module backed by `/data` (`about`, `experience`, `projects`, `skills`, `site`) and `lib/age.ts`.
+- **Why:** Eliminates hidden/aspirational data and guarantees zero drift between UI, `/llms.txt`, `/index.md`, and Agent Mode.
+- **Alternatives rejected:** Maintaining separate static text files in `public/` or duplicating markdown strings in components.
+
+## 2026-12-19 — Pre-PR Cleanup: Placeholder Hiding, JsonLd, Alternate Markdown Link, and `NEXT_PUBLIC_SITE_URL`
+- **Decision:**
+  - **Placeholder hiding:** Removed all `[Placeholder]` text and empty image frames from `data/projects.ts`, `components/Projects.tsx`, and `app/projects/[slug]/page.tsx`. Project detail pages without a `caseStudy` show only verified `features` and `technologies`, receive `robots: { index: false, follow: true }`, and are excluded from `app/sitemap.ts`.
+  - **JsonLd:** Removed `worksFor` from `components/JsonLd.tsx` (tenure ended 1 Oct 2026); added `address` (`Kolkata`, `IN`) alongside `jobTitle` and `sameAs` from `data/about.ts`.
+  - **Markdown discovery & indexing:** Removed `/llms.txt` and `/index.md` from `app/sitemap.ts`, added `alternates.types: { "text/markdown": "/index.md" }` in `app/layout.tsx` metadata, and added `X-Robots-Tag: noindex` to `app/index.md/route.ts` (prevents search SERP duplication without blocking AI agent fetches).
+  - **SITE_URL env override:** `data/site.ts` reads `process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://mdarman.in"`.
+  - **Cleanup & PR:** Deleted unused `components/ui/tooltip.tsx`; pushing `feat/portfolio-v2` and opening a draft PR against `develop` only (never touching `main`).
+- **Why:** Keeps public pages free of placeholder text/noindex leaks, ensures accurate structured data, and supports Vercel preview testing.
+- **Alternatives rejected:** Leaving `[Placeholder]` strings in public HTML or keeping `/llms.txt` and `/index.md` in `sitemap.xml`.

@@ -1,62 +1,99 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Building2 } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { experiences } from "@/data/experience";
 
 export const Experience = () => {
+  const years = Array.from(new Set(experiences.map((item) => item.year))).sort(
+    (a, b) => b - a,
+  );
+
   return (
     <section id="experience-section" className="py-10">
       <SectionHeading>experience.</SectionHeading>
 
-      <ul className="mt-4 flex flex-col gap-12 text-base font-normal text-primary/90">
-        {experiences.map((item) => (
-          <li
-            key={item.id}
-            className="size-full border-l border-muted-foreground pl-4 transition-all duration-300 hover:border-primary"
-          >
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-lg text-primary/90">
-                  {item.role}
-                  <span className="ml-2 inline-block rounded bg-secondary px-2 py-1 text-xs max-sm:mb-2">
-                    {item.employment.location}
-                  </span>
-                </p>
+      <div className="mt-6 space-y-10">
+        {years.map((year) => {
+          const items = experiences.filter((item) => item.year === year);
 
-                <p className="flex items-center text-sm">
-                  at,
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ml-1 flex items-center gap-1"
-                    href={item.company.website}
-                  >
-                    {item.company.name} <ArrowUpRight size={18} />
-                  </a>
-                </p>
+          return (
+            <div
+              key={year}
+              className="grid gap-4 sm:grid-cols-[72px_1fr] sm:gap-6"
+            >
+              <div className="pt-1 font-mono text-sm font-medium text-muted-foreground">
+                {year}
               </div>
 
-              <p className="text-sm text-muted-foreground">
-                {item.employment.startDate} -{" "}
-                {item.employment.endDate ?? "Present"}
-              </p>
+              <ul className="relative space-y-10 border-l border-border pl-6">
+                {items.map((item) => (
+                  <li key={item.id} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[37px] top-0.5 flex size-6 items-center justify-center rounded-full border border-border bg-card text-foreground"
+                    >
+                      <Building2 className="size-3.5" />
+                    </span>
+
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <a
+                            href={item.company.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                          >
+                            {item.company.name}
+                            <ArrowUpRight
+                              className="size-3.5 text-muted-foreground"
+                              aria-hidden="true"
+                            />
+                          </a>
+                          <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+                            {item.employment.location}
+                          </span>
+                        </div>
+
+                        <p className="mt-0.5 text-sm text-muted-foreground">
+                          {item.role} · {item.employment.type}
+                        </p>
+                      </div>
+
+                      <p className="font-mono text-xs text-muted-foreground">
+                        {item.employment.startDate} –{" "}
+                        {item.employment.endDate ?? "Present"}
+                      </p>
+                    </div>
+
+                    {item.summary ? (
+                      <p className="mt-3 text-sm leading-relaxed text-foreground/90">
+                        {item.summary}
+                      </p>
+                    ) : null}
+
+                    <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-muted-foreground">
+                      {item.responsibilities.slice(0, 3).map((task) => (
+                        <li key={task}>{task}</li>
+                      ))}
+                    </ul>
+
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                      {item.technologies.map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded-md border border-border bg-card px-2 py-0.5 font-mono text-xs text-muted-foreground"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul className="mt-4 list-disc space-y-1 pl-3 text-justify text-sm text-muted-foreground">
-              {item.responsibilities.map((task) => (
-                <li key={task}>{task}</li>
-              ))}
-            </ul>
-
-            <ul className="mt-2 flex flex-wrap items-center gap-2 pl-3">
-              {item.technologies.map((tech) => (
-                <li key={tech} className="rounded bg-muted px-2 py-1 text-xs">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
+          );
+        })}
+      </div>
     </section>
   );
 };
