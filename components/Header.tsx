@@ -16,7 +16,7 @@ import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
 
 const TOP_BAR_ROUTES = [
-  { label: "Exp", fullLabel: "Experience", href: "/experience" },
+  { label: "Experience", fullLabel: "Experience", href: "/experience" },
   { label: "Projects", fullLabel: "Projects", href: "/projects" },
   { label: "About", fullLabel: "About", href: "/about" },
   { label: "Skills", fullLabel: "Skills", href: "/skills" },
@@ -48,11 +48,7 @@ function getRouteLabel(pathname: string): string {
   return "Home";
 }
 
-function ActionButtons({
-  vertical = false,
-}: {
-  vertical?: boolean;
-}) {
+function ActionButtons({ vertical = false }: { vertical?: boolean }) {
   const { agentMode, toggleAgentMode } = useAgentMode();
   const iconButtonClass =
     "inline-flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -80,7 +76,8 @@ function ActionButtons({
         title={agentMode ? "Exit agent mode" : "Agent mode (markdown view)"}
         className={cn(
           iconButtonClass,
-          agentMode && "border-primary bg-muted text-foreground ring-1 ring-primary",
+          agentMode &&
+            "border-primary bg-muted text-foreground ring-1 ring-primary",
         )}
       >
         <Bot className="size-4" aria-hidden="true" />
@@ -134,10 +131,7 @@ export const Header = () => {
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              a.boundingClientRect.top - b.boundingClientRect.top,
-          );
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
 
         if (visible.length > 0) {
           const match = elements.find((item) => item.el === visible[0].target);
