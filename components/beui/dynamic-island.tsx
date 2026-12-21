@@ -109,6 +109,7 @@ export interface DynamicIslandProps {
   compact?: ReactNode;
   children?: ReactNode;
   className?: string;
+  minWidth?: number;
 }
 
 export function DynamicIsland({
@@ -116,11 +117,13 @@ export function DynamicIsland({
   compact,
   children,
   className,
+  minWidth,
 }: DynamicIslandProps) {
   const reduce = useReducedMotion();
   const expanded = view !== null;
   const [sizerRef, size] = useContentSize();
   const contextValue = useMemo(() => ({ view }), [view]);
+  const fallbackWidth = Math.max(PILL_WIDTH, minWidth ?? 0);
 
   return (
     <IslandContext.Provider value={contextValue}>
@@ -129,7 +132,7 @@ export function DynamicIsland({
         animate={
           size
             ? { width: size.width, height: size.height }
-            : { width: PILL_WIDTH, height: PILL_HEIGHT }
+            : { width: fallbackWidth, height: PILL_HEIGHT }
         }
         transition={reduce ? { duration: 0 } : SHELL_SPRING}
         style={{ borderRadius: RADIUS }}
@@ -139,7 +142,11 @@ export function DynamicIsland({
           className,
         )}
       >
-        <div ref={sizerRef} className="w-max">
+        <div
+          ref={sizerRef}
+          style={minWidth ? { minWidth } : undefined}
+          className="w-max"
+        >
           <AnimatePresence mode="popLayout" initial={false}>
             {!expanded && compact ? (
               <Slot keyId="compact" className="min-h-10 gap-2.5 px-3 py-1.5">
