@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type Ref,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -17,16 +18,14 @@ const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 const SHELL_SPRING = {
   type: "spring",
-  stiffness: 360,
-  damping: 30,
-  mass: 0.85,
+  stiffness: 400,
+  damping: 38,
+  mass: 0.9,
 } as const;
 
-const CONTENT_SPRING = {
-  type: "spring",
-  stiffness: 380,
-  damping: 32,
-  mass: 0.8,
+const CONTENT_TRANSITION = {
+  duration: 0.18,
+  ease: EASE_OUT,
 } as const;
 
 const COMPACT_RADIUS = 22;
@@ -40,7 +39,7 @@ type IslandContextValue = {
 
 const IslandContext = createContext<IslandContextValue | null>(null);
 
-function useContentSize() {
+function useContentSize(key: string | null) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [size, setSize] = useState<{ width: number; height: number } | null>(
     null,
@@ -50,7 +49,7 @@ function useContentSize() {
     const el = ref.current;
     if (!el) return;
     setSize({ width: el.offsetWidth, height: el.offsetHeight });
-  }, []);
+  }, [key]);
 
   useEffect(() => {
     const el = ref.current;
@@ -66,40 +65,30 @@ function useContentSize() {
 }
 
 function Slot({
-  keyId,
+  ref,
   children,
   className,
 }: {
-  keyId: string;
+  ref?: Ref<HTMLDivElement>;
   children: ReactNode;
   className?: string;
 }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
-      key={keyId}
-      initial={
-        reduce
-          ? { opacity: 0 }
-          : { opacity: 0, scale: 0.94, filter: "blur(4px)" }
-      }
-      animate={
-        reduce
-          ? { opacity: 1 }
-          : { opacity: 1, scale: 1, filter: "blur(0px)" }
-      }
+      ref={ref}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, filter: "blur(4px)" }}
+      animate={reduce ? { opacity: 1 } : { opacity: 1, filter: "blur(0px)" }}
       exit={
         reduce
           ? { opacity: 0, transition: { duration: 0.1 } }
           : {
               opacity: 0,
-              scale: 0.94,
               filter: "blur(4px)",
-              transition: { duration: 0.14, ease: EASE_OUT },
+              transition: { duration: 0.12, ease: EASE_OUT },
             }
       }
-      transition={reduce ? { duration: 0.15 } : CONTENT_SPRING}
-      style={{ transformOrigin: "top center" }}
+      transition={reduce ? { duration: 0.12 } : CONTENT_TRANSITION}
       className={cn("flex items-center justify-center", className)}
     >
       {children}
@@ -124,7 +113,7 @@ export function DynamicIsland({
 }: DynamicIslandProps) {
   const reduce = useReducedMotion();
   const expanded = view !== null;
-  const [sizerRef, size] = useContentSize();
+  const [sizerRef, size] = useContentSize(view);
   const contextValue = useMemo(() => ({ view }), [view]);
   const fallbackWidth = Math.max(PILL_WIDTH, minWidth ?? 0);
 
@@ -155,16 +144,17 @@ export function DynamicIsland({
         <div
           ref={sizerRef}
           style={minWidth ? { minWidth } : undefined}
-          className="w-max"
+          className="relative w-max"
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {!expanded && compact ? (
-              <Slot keyId="compact" className="min-h-10 gap-3 px-3.5 py-1.5">
+              <Slot key="compact" className="min-h-10 gap-3 px-3.5 py-1.5">
                 {compact}
               </Slot>
+            ) : expanded ? (
+              <Slot key={view ?? "expanded"}>{children}</Slot>
             ) : null}
           </AnimatePresence>
-          {children}
         </div>
       </motion.div>
     </IslandContext.Provider>
@@ -188,13 +178,7 @@ export function DynamicIslandView({
   }
   const active = ctx.view === id;
 
-  return (
-    <AnimatePresence mode="popLayout" initial={false}>
-      {active ? (
-        <Slot keyId={id} className={cn("p-4", className)}>
-          {children}
-        </Slot>
-      ) : null}
-    </AnimatePresence>
-  );
+  if (!active) return null;
+
+  return <div className={cn("p-4", className)}>{children}</div>;
 }

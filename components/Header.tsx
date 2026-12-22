@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -119,6 +119,8 @@ export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [islandExpanded, setIslandExpanded] = useState(false);
   const [scrollSection, setScrollSection] = useState("Home");
+  const [hoveredRoute, setHoveredRoute] = useState<string | null>(null);
+  const routePillId = useId();
   const islandContainerRef = useRef<HTMLDivElement>(null);
   const islandTriggerRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
@@ -270,18 +272,38 @@ export const Header = () => {
       <AnimatePresence>
         {scrolled ? (
           <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
+            initial={
+              reduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: -28, scale: 0.85, filter: "blur(6px)" }
+            }
+            animate={
+              reduceMotion
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+            }
+            exit={
+              reduceMotion
+                ? { opacity: 0, transition: { duration: 0.12 } }
+                : {
+                    opacity: 0,
+                    y: -24,
+                    scale: 0.85,
+                    filter: "blur(6px)",
+                    transition: { duration: 0.18, ease: [0.32, 0, 0.67, 0] },
+                  }
+            }
+            transition={
+              reduceMotion
+                ? { duration: 0.15 }
+                : { type: "spring", stiffness: 380, damping: 28, mass: 0.8 }
+            }
+            style={{ transformOrigin: "top center" }}
             className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4"
           >
             <div
               ref={islandContainerRef}
-              className={cn(
-                "pointer-events-auto flex gap-3",
-                islandExpanded ? "items-start" : "items-center",
-              )}
+              className="pointer-events-auto flex items-start gap-3"
             >
               <DynamicIsland
                 view={islandExpanded ? "expanded" : null}
@@ -321,7 +343,7 @@ export const Header = () => {
                     <div className="flex shrink-0 flex-col gap-3.5">
                       <MyAvatar
                         asLink={false}
-                        className="size-[140px] rounded-2xl after:rounded-2xl"
+                        className="size-[98px] rounded-2xl after:rounded-2xl"
                       />
                       <div className="space-y-0.5">
                         <p className="whitespace-nowrap text-base font-semibold tracking-tight text-foreground">
@@ -334,7 +356,10 @@ export const Header = () => {
                     </div>
 
                     <nav aria-label="Island navigation" className="shrink-0">
-                      <ul className="flex flex-col gap-1.5">
+                      <ul
+                        onMouseLeave={() => setHoveredRoute(null)}
+                        className="flex flex-col gap-1.5"
+                      >
                         {ISLAND_ROUTES.map((route, idx) => {
                           const isCurrent =
                             route.href === "/"
@@ -342,21 +367,50 @@ export const Header = () => {
                               : pathname.startsWith(route.href) ||
                                 (pathname === "/" &&
                                   activeLabel === route.label);
+                          const showPill =
+                            hoveredRoute !== null
+                              ? hoveredRoute === route.href
+                              : isCurrent;
 
                           return (
                             <li key={route.href}>
                               <Link
                                 ref={idx === 0 ? firstMenuLinkRef : undefined}
                                 href={route.href}
-                                onClick={() => setIslandExpanded(false)}
+                                onClick={() => {
+                                  setHoveredRoute(null);
+                                  setIslandExpanded(false);
+                                }}
+                                onMouseEnter={() => setHoveredRoute(route.href)}
+                                onFocus={() => setHoveredRoute(route.href)}
+                                onBlur={() => setHoveredRoute(null)}
                                 className={cn(
-                                  "block whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                                  isCurrent
-                                    ? "bg-muted font-medium text-foreground"
-                                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                                  "relative block whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                  isCurrent ? "font-medium" : "font-normal",
+                                  showPill
+                                    ? "text-foreground"
+                                    : "text-muted-foreground hover:text-foreground",
                                 )}
                               >
-                                {route.label}
+                                {showPill ? (
+                                  <motion.span
+                                    layoutId={routePillId}
+                                    transition={
+                                      reduceMotion
+                                        ? { duration: 0 }
+                                        : {
+                                            type: "spring",
+                                            stiffness: 450,
+                                            damping: 32,
+                                          }
+                                    }
+                                    aria-hidden="true"
+                                    className="absolute inset-0 rounded-lg bg-muted"
+                                  />
+                                ) : null}
+                                <span className="relative z-10">
+                                  {route.label}
+                                </span>
                               </Link>
                             </li>
                           );
