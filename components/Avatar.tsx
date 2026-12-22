@@ -12,13 +12,17 @@ export const MyAvatar = ({ className, asLink = true }: MyAvatarProps) => {
   const avatar = (
     <Avatar
       className={cn(
-        "size-8 rounded-lg ring-1 ring-border transition-shadow after:rounded-lg",
+        "size-8 rounded-lg ring-1 ring-border transition-shadow after:rounded-[inherit]",
         asLink && "hover:ring-2",
         className,
       )}
     >
-      <AvatarImage src="/avatar.png" alt={about.name} className="rounded-lg" />
-      <AvatarFallback className="rounded-lg text-sm font-semibold">
+      <AvatarImage
+        src="/avatar.png"
+        alt={about.name}
+        className="rounded-[inherit]"
+      />
+      <AvatarFallback className="rounded-[inherit] text-sm font-semibold">
         MA
       </AvatarFallback>
     </Avatar>

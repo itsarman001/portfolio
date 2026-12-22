@@ -108,7 +108,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd />
         <ThemeProvider
           attribute="class"
-          themes={["light", "dark", "warm"]}
+          themes={["light", "dark" /* , "warm" */]}
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange

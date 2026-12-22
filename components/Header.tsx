@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Bot, ChevronsUpDown, Mail } from "lucide-react";
 import { MyAvatar } from "@/components/Avatar";
 import { useAgentMode } from "@/components/AgentModeProvider";
+import { Magnetic } from "@/components/Magnetic";
 import {
   DynamicIsland,
   DynamicIslandView,
@@ -56,6 +57,7 @@ function ActionButtons({
   bordered?: boolean;
 }) {
   const { agentMode, toggleAgentMode } = useAgentMode();
+  const reduceMotion = useReducedMotion();
   const iconButtonClass = cn(
     "inline-flex items-center justify-center transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
     bordered
@@ -64,38 +66,50 @@ function ActionButtons({
   );
 
   return (
-    <div
+    <motion.div
+      layout={!reduceMotion}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : { type: "spring", stiffness: 360, damping: 30 }
+      }
       className={cn(
-        "flex items-center gap-2",
+        "flex items-center gap-2.5",
         vertical ? "flex-col" : "flex-row",
       )}
     >
-      <a
-        href={`mailto:${about.social.email}`}
-        aria-label="Send email"
-        title="Contact via email"
-        className={iconButtonClass}
-      >
-        <Mail className="size-4" aria-hidden="true" />
-      </a>
-      <button
-        type="button"
-        onClick={toggleAgentMode}
-        aria-pressed={agentMode}
-        aria-label={agentMode ? "Exit agent mode" : "Switch to agent mode"}
-        title={agentMode ? "Exit agent mode" : "Agent mode (markdown view)"}
-        className={cn(
-          iconButtonClass,
-          agentMode &&
-            (bordered
-              ? "border-primary bg-muted text-foreground ring-1 ring-primary"
-              : "bg-muted text-foreground"),
-        )}
-      >
-        <Bot className="size-4" aria-hidden="true" />
-      </button>
-      <ThemeToggle bordered={bordered} />
-    </div>
+      <Magnetic layout>
+        <a
+          href={`mailto:${about.social.email}`}
+          aria-label="Send email"
+          title="Contact via email"
+          className={iconButtonClass}
+        >
+          <Mail className="size-4" aria-hidden="true" />
+        </a>
+      </Magnetic>
+      <Magnetic layout>
+        <button
+          type="button"
+          onClick={toggleAgentMode}
+          aria-pressed={agentMode}
+          aria-label={agentMode ? "Exit agent mode" : "Switch to agent mode"}
+          title={agentMode ? "Exit agent mode" : "Agent mode (markdown view)"}
+          className={cn(
+            iconButtonClass,
+            agentMode &&
+              (bordered
+                ? "border-primary bg-muted text-foreground ring-1 ring-primary"
+                : "bg-muted text-foreground"),
+          )}
+        >
+          <Bot className="size-4" aria-hidden="true" />
+        </button>
+      </Magnetic>
+      <Magnetic layout>
+        <ThemeToggle bordered={bordered} />
+      </Magnetic>
+    </motion.div>
   );
 }
 
@@ -236,7 +250,7 @@ export const Header = () => {
                   <Link
                     href={route.href}
                     className={cn(
-                      "rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "whitespace-nowrap rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isActive
                         ? "font-medium text-foreground underline decoration-primary underline-offset-4"
                         : "text-muted-foreground hover:text-foreground",
@@ -265,13 +279,12 @@ export const Header = () => {
             <div
               ref={islandContainerRef}
               className={cn(
-                "pointer-events-auto flex gap-2",
+                "pointer-events-auto flex gap-3",
                 islandExpanded ? "items-start" : "items-center",
               )}
             >
               <DynamicIsland
                 view={islandExpanded ? "expanded" : null}
-                minWidth={264}
                 compact={
                   <button
                     ref={islandTriggerRef}
@@ -279,7 +292,7 @@ export const Header = () => {
                     onClick={() => setIslandExpanded(true)}
                     aria-expanded={islandExpanded}
                     aria-label={`Open navigation menu (current: ${activeLabel})`}
-                    className="flex w-full items-center justify-between gap-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
+                    className="flex items-center gap-3.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
                   >
                     <span className="flex items-center gap-2.5">
                       <MyAvatar asLink={false} className="size-6 rounded-md" />
@@ -287,34 +300,41 @@ export const Header = () => {
                         {about.name}
                       </span>
                     </span>
+                    <span
+                      className="h-3.5 w-px shrink-0 bg-border"
+                      aria-hidden="true"
+                    />
                     <span className="flex items-center gap-1.5">
-                      <span className="text-xs text-muted-foreground">
+                      <span className="whitespace-nowrap text-xs text-muted-foreground">
                         {activeLabel}
                       </span>
                       <ChevronsUpDown
-                        className="size-3.5 text-muted-foreground"
+                        className="size-3.5 shrink-0 text-muted-foreground"
                         aria-hidden="true"
                       />
                     </span>
                   </button>
                 }
               >
-                <DynamicIslandView id="expanded" className="p-4">
-                  <div className="flex items-start gap-6">
-                    <div className="flex flex-col gap-2.5">
-                      <MyAvatar asLink={false} className="size-16 rounded-xl" />
-                      <div>
-                        <p className="whitespace-nowrap text-sm font-semibold text-foreground">
+                <DynamicIslandView id="expanded" className="p-5 sm:p-6">
+                  <div className="flex items-start gap-6 sm:gap-8">
+                    <div className="flex shrink-0 flex-col gap-3.5">
+                      <MyAvatar
+                        asLink={false}
+                        className="size-[140px] rounded-2xl after:rounded-2xl"
+                      />
+                      <div className="space-y-0.5">
+                        <p className="whitespace-nowrap text-base font-semibold tracking-tight text-foreground">
                           {about.name}
                         </p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="whitespace-nowrap text-xs text-muted-foreground">
                           {about.role}
                         </p>
                       </div>
                     </div>
 
-                    <nav aria-label="Island navigation">
-                      <ul className="flex flex-col gap-1">
+                    <nav aria-label="Island navigation" className="shrink-0">
+                      <ul className="flex flex-col gap-1.5">
                         {ISLAND_ROUTES.map((route, idx) => {
                           const isCurrent =
                             route.href === "/"
@@ -330,7 +350,7 @@ export const Header = () => {
                                 href={route.href}
                                 onClick={() => setIslandExpanded(false)}
                                 className={cn(
-                                  "block rounded-md px-2.5 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                  "block whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                                   isCurrent
                                     ? "bg-muted font-medium text-foreground"
                                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",

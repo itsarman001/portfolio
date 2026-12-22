@@ -1,17 +1,17 @@
 "use client";
 
 import { useSyncExternalStore, type MouseEvent } from "react";
-import { Flame, Moon, Sun } from "lucide-react";
+import { /* Flame, */ Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
-const THEME_ORDER = ["light", "dark", "warm"] as const;
+const THEME_ORDER = ["light", "dark" /* , "warm" */] as const;
 type ThemeName = (typeof THEME_ORDER)[number];
 
 const THEME_LABEL: Record<ThemeName, string> = {
   light: "Light",
   dark: "Dark",
-  warm: "Warm",
+  // warm: "Warm",
 };
 
 function getNextTheme(current: string | undefined): ThemeName {
@@ -106,9 +106,9 @@ export function ThemeToggle({
     >
       {currentTheme === "dark" ? (
         <Moon className="size-4" aria-hidden="true" />
-      ) : currentTheme === "warm" ? (
+      ) : /* currentTheme === "warm" ? (
         <Flame className="size-4" aria-hidden="true" />
-      ) : (
+      ) : */ (
         <Sun className="size-4" aria-hidden="true" />
       )}
     </button>

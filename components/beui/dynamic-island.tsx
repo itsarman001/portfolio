@@ -17,17 +17,20 @@ const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 const SHELL_SPRING = {
   type: "spring",
-  duration: 0.65,
-  bounce: 0.18,
+  stiffness: 360,
+  damping: 30,
+  mass: 0.85,
 } as const;
 
 const CONTENT_SPRING = {
   type: "spring",
-  duration: 0.65,
-  bounce: 0.28,
+  stiffness: 380,
+  damping: 32,
+  mass: 0.8,
 } as const;
 
-const RADIUS = 28;
+const COMPACT_RADIUS = 22;
+const EXPANDED_RADIUS = 28;
 const PILL_WIDTH = 160;
 const PILL_HEIGHT = 40;
 
@@ -78,12 +81,12 @@ function Slot({
       initial={
         reduce
           ? { opacity: 0 }
-          : { opacity: 0, scale: 0.94, y: -6, filter: "blur(4px)" }
+          : { opacity: 0, scale: 0.94, filter: "blur(4px)" }
       }
       animate={
         reduce
           ? { opacity: 1 }
-          : { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }
+          : { opacity: 1, scale: 1, filter: "blur(0px)" }
       }
       exit={
         reduce
@@ -91,8 +94,8 @@ function Slot({
           : {
               opacity: 0,
               scale: 0.94,
-              y: -4,
-              transition: { duration: 0.08, ease: EASE_OUT },
+              filter: "blur(4px)",
+              transition: { duration: 0.14, ease: EASE_OUT },
             }
       }
       transition={reduce ? { duration: 0.15 } : CONTENT_SPRING}
@@ -131,11 +134,18 @@ export function DynamicIsland({
         initial={false}
         animate={
           size
-            ? { width: size.width, height: size.height }
-            : { width: fallbackWidth, height: PILL_HEIGHT }
+            ? {
+                width: size.width,
+                height: size.height,
+                borderRadius: expanded ? EXPANDED_RADIUS : COMPACT_RADIUS,
+              }
+            : {
+                width: fallbackWidth,
+                height: PILL_HEIGHT,
+                borderRadius: COMPACT_RADIUS,
+              }
         }
         transition={reduce ? { duration: 0 } : SHELL_SPRING}
-        style={{ borderRadius: RADIUS }}
         className={cn(
           "relative inline-flex items-start justify-center overflow-hidden",
           "border border-border bg-card/95 text-card-foreground shadow-lg backdrop-blur-md",
@@ -149,7 +159,7 @@ export function DynamicIsland({
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {!expanded && compact ? (
-              <Slot keyId="compact" className="min-h-10 gap-2.5 px-3 py-1.5">
+              <Slot keyId="compact" className="min-h-10 gap-3 px-3.5 py-1.5">
                 {compact}
               </Slot>
             ) : null}
