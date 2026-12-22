@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Bot, ChevronsUpDown, Mail } from "lucide-react";
+import { Bot, Check, ChevronsUpDown, Mail } from "lucide-react";
 import { MyAvatar } from "@/components/Avatar";
 import { useAgentMode } from "@/components/AgentModeProvider";
 import { Magnetic } from "@/components/Magnetic";
@@ -74,7 +74,7 @@ function ActionButtons({
           : { type: "spring", stiffness: 360, damping: 30 }
       }
       className={cn(
-        "flex items-center gap-2.5",
+        "flex items-center gap-1.5",
         vertical ? "flex-col" : "flex-row",
       )}
     >
@@ -303,7 +303,7 @@ export const Header = () => {
           >
             <div
               ref={islandContainerRef}
-              className="pointer-events-auto flex items-start gap-3"
+              className="pointer-events-auto flex items-center gap-2"
             >
               <DynamicIsland
                 view={islandExpanded ? "expanded" : null}
@@ -314,33 +314,33 @@ export const Header = () => {
                     onClick={() => setIslandExpanded(true)}
                     aria-expanded={islandExpanded}
                     aria-label={`Open navigation menu (current: ${activeLabel})`}
-                    className="flex items-center gap-3.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
+                    className="flex items-center gap-3.5 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
                   >
                     <span className="flex items-center gap-2.5">
-                      <MyAvatar asLink={false} className="size-6 rounded-md" />
+                      <MyAvatar asLink={false} className="size-7 rounded-lg" />
                       <span className="whitespace-nowrap font-medium text-foreground">
                         {about.name}
                       </span>
                     </span>
                     <span
-                      className="h-3.5 w-px shrink-0 bg-border"
+                      className="h-4 w-px shrink-0 bg-border"
                       aria-hidden="true"
                     />
-                    <span className="flex items-center gap-1.5">
-                      <span className="whitespace-nowrap text-xs text-muted-foreground">
+                    <span className="flex items-center gap-2">
+                      <span className="whitespace-nowrap text-[13px] text-muted-foreground">
                         {activeLabel}
                       </span>
                       <ChevronsUpDown
-                        className="size-3.5 shrink-0 text-muted-foreground"
+                        className="size-4 shrink-0 text-muted-foreground"
                         aria-hidden="true"
                       />
                     </span>
                   </button>
                 }
               >
-                <DynamicIslandView id="expanded" className="p-5 sm:p-6">
-                  <div className="flex items-start gap-6 sm:gap-8">
-                    <div className="flex shrink-0 flex-col gap-3.5">
+                <DynamicIslandView id="expanded" className="p-4.5">
+                  <div className="flex items-start gap-4.5 sm:gap-6">
+                    <div className="flex shrink-0 flex-col gap-2.5">
                       <MyAvatar
                         asLink={false}
                         className="size-[98px] rounded-2xl after:rounded-2xl"
@@ -385,7 +385,7 @@ export const Header = () => {
                                 onFocus={() => setHoveredRoute(route.href)}
                                 onBlur={() => setHoveredRoute(null)}
                                 className={cn(
-                                  "relative block whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                  "relative block whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                                   isCurrent ? "font-medium" : "font-normal",
                                   showPill
                                     ? "text-foreground"
@@ -408,8 +408,14 @@ export const Header = () => {
                                     className="absolute inset-0 rounded-lg bg-muted"
                                   />
                                 ) : null}
-                                <span className="relative z-10">
-                                  {route.label}
+                                <span className="relative z-10 flex items-center justify-between gap-4">
+                                  <span>{route.label}</span>
+                                  {isCurrent ? (
+                                    <Check
+                                      className="size-3.5 shrink-0 text-muted-foreground"
+                                      aria-hidden="true"
+                                    />
+                                  ) : null}
                                 </span>
                               </Link>
                             </li>

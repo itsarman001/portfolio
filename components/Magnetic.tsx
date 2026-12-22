@@ -9,9 +9,9 @@ import {
 } from "motion/react";
 
 const MAGNETIC_SPRING = {
-  stiffness: 320,
-  damping: 22,
-  mass: 0.4,
+  stiffness: 350,
+  damping: 14,
+  mass: 0.45,
 } as const;
 
 const LAYOUT_SPRING = {

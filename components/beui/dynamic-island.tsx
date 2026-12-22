@@ -148,7 +148,7 @@ export function DynamicIsland({
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {!expanded && compact ? (
-              <Slot key="compact" className="min-h-10 gap-3 px-3.5 py-1.5">
+              <Slot key="compact" className="min-h-11 gap-3.5 px-4.5 py-2">
                 {compact}
               </Slot>
             ) : expanded ? (
