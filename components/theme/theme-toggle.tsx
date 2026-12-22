@@ -1,17 +1,17 @@
 "use client";
 
 import { useSyncExternalStore, type MouseEvent } from "react";
-import { Flame, Moon, Sun } from "lucide-react";
+import { /* Flame, */ Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
-const THEME_ORDER = ["light", "dark", "warm"] as const;
+const THEME_ORDER = ["light", "dark" /* , "warm" */] as const;
 type ThemeName = (typeof THEME_ORDER)[number];
 
 const THEME_LABEL: Record<ThemeName, string> = {
   light: "Light",
   dark: "Dark",
-  warm: "Warm",
+  // warm: "Warm",
 };
 
 function getNextTheme(current: string | undefined): ThemeName {
@@ -21,7 +21,13 @@ function getNextTheme(current: string | undefined): ThemeName {
 
 const emptySubscribe = () => () => {};
 
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({
+  className,
+  bordered = true,
+}: {
+  className?: string;
+  bordered?: boolean;
+}) {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -91,15 +97,18 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={`Switch to ${THEME_LABEL[nextTheme]} theme`}
       title={`Theme: ${THEME_LABEL[currentTheme]} (switch to ${THEME_LABEL[nextTheme]})`}
       className={cn(
-        "inline-flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex items-center justify-center transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        bordered
+          ? "size-9 rounded-full border border-border bg-card/80 text-foreground"
+          : "size-8 rounded-md text-muted-foreground hover:text-foreground",
         className,
       )}
     >
       {currentTheme === "dark" ? (
         <Moon className="size-4" aria-hidden="true" />
-      ) : currentTheme === "warm" ? (
+      ) : /* currentTheme === "warm" ? (
         <Flame className="size-4" aria-hidden="true" />
-      ) : (
+      ) : */ (
         <Sun className="size-4" aria-hidden="true" />
       )}
     </button>

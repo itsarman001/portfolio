@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Bot, ChevronsUpDown, Mail } from "lucide-react";
+import { Bot, Check, ChevronsUpDown, Mail } from "lucide-react";
 import { MyAvatar } from "@/components/Avatar";
 import { useAgentMode } from "@/components/AgentModeProvider";
+import { Magnetic } from "@/components/Magnetic";
 import {
   DynamicIsland,
   DynamicIslandView,
@@ -48,42 +49,67 @@ function getRouteLabel(pathname: string): string {
   return "Home";
 }
 
-function ActionButtons({ vertical = false }: { vertical?: boolean }) {
+function ActionButtons({
+  vertical = false,
+  bordered = false,
+}: {
+  vertical?: boolean;
+  bordered?: boolean;
+}) {
   const { agentMode, toggleAgentMode } = useAgentMode();
-  const iconButtonClass =
-    "inline-flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  const reduceMotion = useReducedMotion();
+  const iconButtonClass = cn(
+    "inline-flex items-center justify-center transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    bordered
+      ? "size-9 rounded-full border border-border bg-card/80 text-foreground"
+      : "size-8 rounded-md text-muted-foreground hover:text-foreground",
+  );
 
   return (
-    <div
+    <motion.div
+      layout={!reduceMotion}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : { type: "spring", stiffness: 320, damping: 32, mass: 0.95 }
+      }
       className={cn(
-        "flex items-center gap-2",
+        "flex items-center gap-1.5",
         vertical ? "flex-col" : "flex-row",
       )}
     >
-      <a
-        href={`mailto:${about.social.email}`}
-        aria-label="Send email"
-        title="Contact via email"
-        className={iconButtonClass}
-      >
-        <Mail className="size-4" aria-hidden="true" />
-      </a>
-      <button
-        type="button"
-        onClick={toggleAgentMode}
-        aria-pressed={agentMode}
-        aria-label={agentMode ? "Exit agent mode" : "Switch to agent mode"}
-        title={agentMode ? "Exit agent mode" : "Agent mode (markdown view)"}
-        className={cn(
-          iconButtonClass,
-          agentMode &&
-            "border-primary bg-muted text-foreground ring-1 ring-primary",
-        )}
-      >
-        <Bot className="size-4" aria-hidden="true" />
-      </button>
-      <ThemeToggle />
-    </div>
+      <Magnetic layout>
+        <a
+          href={`mailto:${about.social.email}`}
+          aria-label="Send email"
+          title="Contact via email"
+          className={iconButtonClass}
+        >
+          <Mail className="size-4" aria-hidden="true" />
+        </a>
+      </Magnetic>
+      <Magnetic layout>
+        <button
+          type="button"
+          onClick={toggleAgentMode}
+          aria-pressed={agentMode}
+          aria-label={agentMode ? "Exit agent mode" : "Switch to agent mode"}
+          title={agentMode ? "Exit agent mode" : "Agent mode (markdown view)"}
+          className={cn(
+            iconButtonClass,
+            agentMode &&
+              (bordered
+                ? "border-primary bg-muted text-foreground ring-1 ring-primary"
+                : "bg-muted text-foreground"),
+          )}
+        >
+          <Bot className="size-4" aria-hidden="true" />
+        </button>
+      </Magnetic>
+      <Magnetic layout>
+        <ThemeToggle bordered={bordered} />
+      </Magnetic>
+    </motion.div>
   );
 }
 
@@ -93,6 +119,8 @@ export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [islandExpanded, setIslandExpanded] = useState(false);
   const [scrollSection, setScrollSection] = useState("Home");
+  const [hoveredRoute, setHoveredRoute] = useState<string | null>(null);
+  const routePillId = useId();
   const islandContainerRef = useRef<HTMLDivElement>(null);
   const islandTriggerRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
@@ -205,11 +233,11 @@ export const Header = () => {
           scrolled ? "pointer-events-none opacity-0" : "opacity-100",
         )}
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           <MyAvatar />
           <Link
             href="/"
-            className="text-sm font-medium tracking-tight text-foreground transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            className="whitespace-nowrap text-sm font-medium tracking-tight text-foreground transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
           >
             {about.name}
           </Link>
@@ -224,7 +252,7 @@ export const Header = () => {
                   <Link
                     href={route.href}
                     className={cn(
-                      "rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "whitespace-nowrap rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isActive
                         ? "font-medium text-foreground underline decoration-primary underline-offset-4"
                         : "text-muted-foreground hover:text-foreground",
@@ -244,18 +272,38 @@ export const Header = () => {
       <AnimatePresence>
         {scrolled ? (
           <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
+            initial={
+              reduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: -28, scale: 0.85, filter: "blur(6px)" }
+            }
+            animate={
+              reduceMotion
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+            }
+            exit={
+              reduceMotion
+                ? { opacity: 0, transition: { duration: 0.12 } }
+                : {
+                    opacity: 0,
+                    y: -24,
+                    scale: 0.85,
+                    filter: "blur(6px)",
+                    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+                  }
+            }
+            transition={
+              reduceMotion
+                ? { duration: 0.15 }
+                : { type: "spring", stiffness: 320, damping: 28, mass: 0.85 }
+            }
+            style={{ transformOrigin: "top center" }}
             className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4"
           >
             <div
               ref={islandContainerRef}
-              className={cn(
-                "pointer-events-auto flex gap-2",
-                islandExpanded ? "items-start" : "items-center",
-              )}
+              className="pointer-events-auto flex items-center gap-2"
             >
               <DynamicIsland
                 view={islandExpanded ? "expanded" : null}
@@ -266,38 +314,52 @@ export const Header = () => {
                     onClick={() => setIslandExpanded(true)}
                     aria-expanded={islandExpanded}
                     aria-label={`Open navigation menu (current: ${activeLabel})`}
-                    className="flex items-center gap-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
+                    className="flex items-center gap-3.5 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
                   >
-                    <MyAvatar asLink={false} className="size-6 rounded-md" />
-                    <span className="font-medium text-foreground">
-                      {about.name}
+                    <span className="flex items-center gap-2.5">
+                      <MyAvatar asLink={false} className="size-7 rounded-lg" />
+                      <span className="whitespace-nowrap font-medium text-foreground">
+                        {about.name}
+                      </span>
                     </span>
-                    <span className="text-xs text-muted-foreground">
-                      {activeLabel}
-                    </span>
-                    <ChevronsUpDown
-                      className="size-3.5 text-muted-foreground"
+                    <span
+                      className="h-4 w-px shrink-0 bg-border"
                       aria-hidden="true"
                     />
+                    <span className="flex items-center gap-2">
+                      <span className="whitespace-nowrap text-[13px] text-muted-foreground">
+                        {activeLabel}
+                      </span>
+                      <ChevronsUpDown
+                        className="size-4 shrink-0 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                    </span>
                   </button>
                 }
               >
-                <DynamicIslandView id="expanded" className="p-4">
-                  <div className="flex items-start gap-6">
-                    <div className="flex flex-col gap-2.5">
-                      <MyAvatar asLink={false} className="size-16 rounded-xl" />
-                      <div>
-                        <p className="text-sm font-semibold text-foreground">
+                <DynamicIslandView id="expanded" className="p-4.5">
+                  <div className="flex items-start gap-4.5 sm:gap-6">
+                    <div className="flex shrink-0 flex-col gap-2.5">
+                      <MyAvatar
+                        asLink={false}
+                        className="size-[98px] rounded-2xl after:rounded-2xl"
+                      />
+                      <div className="space-y-0.5">
+                        <p className="whitespace-nowrap text-base font-semibold tracking-tight text-foreground">
                           {about.name}
                         </p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="whitespace-nowrap text-xs text-muted-foreground">
                           {about.role}
                         </p>
                       </div>
                     </div>
 
-                    <nav aria-label="Island navigation">
-                      <ul className="flex flex-col gap-1">
+                    <nav aria-label="Island navigation" className="shrink-0">
+                      <ul
+                        onMouseLeave={() => setHoveredRoute(null)}
+                        className="flex flex-col gap-1.5"
+                      >
                         {ISLAND_ROUTES.map((route, idx) => {
                           const isCurrent =
                             route.href === "/"
@@ -305,21 +367,56 @@ export const Header = () => {
                               : pathname.startsWith(route.href) ||
                                 (pathname === "/" &&
                                   activeLabel === route.label);
+                          const showPill =
+                            hoveredRoute !== null
+                              ? hoveredRoute === route.href
+                              : isCurrent;
 
                           return (
                             <li key={route.href}>
                               <Link
                                 ref={idx === 0 ? firstMenuLinkRef : undefined}
                                 href={route.href}
-                                onClick={() => setIslandExpanded(false)}
+                                onClick={() => {
+                                  setHoveredRoute(null);
+                                  setIslandExpanded(false);
+                                }}
+                                onMouseEnter={() => setHoveredRoute(route.href)}
+                                onFocus={() => setHoveredRoute(route.href)}
+                                onBlur={() => setHoveredRoute(null)}
                                 className={cn(
-                                  "block rounded-md px-2.5 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                                  isCurrent
-                                    ? "bg-muted font-medium text-foreground"
-                                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                                  "relative block whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                  isCurrent ? "font-medium" : "font-normal",
+                                  showPill
+                                    ? "text-foreground"
+                                    : "text-muted-foreground hover:text-foreground",
                                 )}
                               >
-                                {route.label}
+                                {showPill ? (
+                                  <motion.span
+                                    layoutId={routePillId}
+                                    transition={
+                                      reduceMotion
+                                        ? { duration: 0 }
+                                        : {
+                                            type: "spring",
+                                            stiffness: 380,
+                                            damping: 30,
+                                          }
+                                    }
+                                    aria-hidden="true"
+                                    className="absolute inset-0 rounded-lg bg-muted"
+                                  />
+                                ) : null}
+                                <span className="relative z-10 flex items-center justify-between gap-4">
+                                  <span>{route.label}</span>
+                                  {isCurrent ? (
+                                    <Check
+                                      className="size-3.5 shrink-0 text-muted-foreground"
+                                      aria-hidden="true"
+                                    />
+                                  ) : null}
+                                </span>
                               </Link>
                             </li>
                           );
@@ -330,7 +427,7 @@ export const Header = () => {
                 </DynamicIslandView>
               </DynamicIsland>
 
-              <ActionButtons vertical={islandExpanded} />
+              <ActionButtons vertical={islandExpanded} bordered />
             </div>
           </motion.div>
         ) : null}

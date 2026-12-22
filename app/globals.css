@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
-@custom-variant warm (&:is(.warm *));
+/* @custom-variant warm (&:is(.warm *)); */
 
 @theme inline {
   --color-background: var(--background);
@@ -121,7 +121,7 @@
   --sidebar-ring: #2dd4bf;
 }
 
-.warm {
+/* .warm {
   --background: #f6f1e7;
   --foreground: #1f1b16;
   --card: #ede5d5;
@@ -154,7 +154,7 @@
   --sidebar-accent-foreground: #1f1b16;
   --sidebar-border: #ddd3c0;
   --sidebar-ring: #3f6212;
-}
+} */
 
 @layer base {
   * {
