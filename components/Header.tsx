@@ -71,7 +71,7 @@ function ActionButtons({
       transition={
         reduceMotion
           ? { duration: 0 }
-          : { type: "spring", stiffness: 360, damping: 30 }
+          : { type: "spring", stiffness: 320, damping: 32, mass: 0.95 }
       }
       className={cn(
         "flex items-center gap-1.5",
@@ -290,13 +290,13 @@ export const Header = () => {
                     y: -24,
                     scale: 0.85,
                     filter: "blur(6px)",
-                    transition: { duration: 0.18, ease: [0.32, 0, 0.67, 0] },
+                    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
                   }
             }
             transition={
               reduceMotion
                 ? { duration: 0.15 }
-                : { type: "spring", stiffness: 380, damping: 28, mass: 0.8 }
+                : { type: "spring", stiffness: 320, damping: 28, mass: 0.85 }
             }
             style={{ transformOrigin: "top center" }}
             className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4"
@@ -400,8 +400,8 @@ export const Header = () => {
                                         ? { duration: 0 }
                                         : {
                                             type: "spring",
-                                            stiffness: 450,
-                                            damping: 32,
+                                            stiffness: 380,
+                                            damping: 30,
                                           }
                                     }
                                     aria-hidden="true"

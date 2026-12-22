@@ -16,8 +16,9 @@ const MAGNETIC_SPRING = {
 
 const LAYOUT_SPRING = {
   type: "spring",
-  stiffness: 360,
-  damping: 30,
+  stiffness: 320,
+  damping: 32,
+  mass: 0.95,
 } as const;
 
 interface MagneticProps {

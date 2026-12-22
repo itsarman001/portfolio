@@ -18,13 +18,13 @@ const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 const SHELL_SPRING = {
   type: "spring",
-  stiffness: 400,
-  damping: 38,
-  mass: 0.9,
+  stiffness: 320,
+  damping: 32,
+  mass: 0.95,
 } as const;
 
 const CONTENT_TRANSITION = {
-  duration: 0.18,
+  duration: 0.22,
   ease: EASE_OUT,
 } as const;
 
