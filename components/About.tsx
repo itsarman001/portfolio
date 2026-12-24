@@ -9,7 +9,7 @@ export const About = async () => {
     <section id="about-me" className="py-10">
       <SectionHeading>about me.</SectionHeading>
 
-      <div className="mt-4 space-y-4 text-base font-normal leading-relaxed text-foreground/90">
+      <div className="mt-4 space-y-4 text-base font-normal leading-[1.6] text-foreground">
         <p className="font-mono text-xs text-muted-foreground">
           {age} · {about.location} · {about.role}
         </p>

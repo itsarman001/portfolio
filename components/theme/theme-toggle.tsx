@@ -97,9 +97,9 @@ export function ThemeToggle({
       aria-label={`Switch to ${THEME_LABEL[nextTheme]} theme`}
       title={`Theme: ${THEME_LABEL[currentTheme]} (switch to ${THEME_LABEL[nextTheme]})`}
       className={cn(
-        "inline-flex items-center justify-center transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "desk-btn-press inline-flex items-center justify-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
         bordered
-          ? "size-9 rounded-full border border-border bg-card/80 text-foreground"
+          ? "desk-chip size-9 rounded-full border border-border bg-card/80 text-foreground"
           : "size-8 rounded-md text-muted-foreground hover:text-foreground",
         className,
       )}

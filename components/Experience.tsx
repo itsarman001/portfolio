@@ -24,12 +24,12 @@ export const Experience = () => {
                 {year}
               </div>
 
-              <ul className="relative space-y-10 border-l border-border pl-6">
+              <ul className="relative space-y-10 border-l-[1.5px] border-border dark:border-l pl-6">
                 {items.map((item) => (
                   <li key={item.id} className="relative">
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[37px] top-0.5 flex size-6 items-center justify-center rounded-full border border-border bg-card text-foreground"
+                      className="desk-chip absolute -left-[37px] top-0.5 flex size-6 items-center justify-center rounded-full border border-border bg-card text-foreground"
                     >
                       <Building2 className="size-3.5" />
                     </span>
@@ -41,7 +41,7 @@ export const Experience = () => {
                             href={item.company.website}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                            className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-[var(--sticky)] decoration-2 underline-offset-4 transition-colors hover:decoration-foreground dark:decoration-primary/60 dark:decoration-1 dark:hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                           >
                             {item.company.name}
                             <ArrowUpRight
@@ -81,7 +81,7 @@ export const Experience = () => {
                       {item.technologies.map((tech) => (
                         <li
                           key={tech}
-                          className="rounded-md border border-border bg-card px-2 py-0.5 font-mono text-xs text-muted-foreground"
+                          className="desk-chip rounded-md border border-border bg-card px-2 py-0.5 font-mono text-xs text-muted-foreground dark:text-muted-foreground"
                         >
                           {tech}
                         </li>

@@ -115,7 +115,7 @@ export default async function ProjectDetailPage({
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-primary/70 underline-offset-4 hover:decoration-primary"
+                      className="inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline decoration-[var(--sticky)] decoration-2 underline-offset-4 hover:decoration-foreground dark:decoration-primary/70 dark:decoration-1 dark:hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {link.label}
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -127,7 +127,7 @@ export default async function ProjectDetailPage({
           </dl>
 
           {project.images.length > 0 ? (
-            <div className="overflow-hidden rounded-xl border border-border bg-card">
+            <div className="desk-card-static overflow-hidden rounded-xl border border-border bg-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={project.images[0]}
@@ -174,7 +174,7 @@ export default async function ProjectDetailPage({
               {project.technologies.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-md border border-border bg-card px-2.5 py-1 font-mono text-xs text-foreground"
+                  className="desk-chip rounded-md border border-border bg-card px-2.5 py-1 font-mono text-xs text-foreground"
                 >
                   {tech}
                 </li>

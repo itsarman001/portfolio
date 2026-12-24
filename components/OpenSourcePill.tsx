@@ -44,7 +44,7 @@ export function OpenSourcePill({ repos, githubBaseUrl }: OpenSourcePillProps) {
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
         aria-label={`Open-source repositories (showing ${activeRepo})`}
-        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-0.5 align-baseline font-mono text-xs text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="desk-chip desk-btn-press inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-0.5 align-baseline font-mono text-xs text-foreground transition-[transform,box-shadow,background-color] duration-150 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted"
       >
         <span>{activeRepo}</span>
         <Star className="size-3 text-muted-foreground" aria-hidden="true" />
@@ -54,7 +54,7 @@ export function OpenSourcePill({ repos, githubBaseUrl }: OpenSourcePillProps) {
         />
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="start" className="w-64">
+      <DropdownMenuContent align="start" className="desk-card-static w-64">
         {repos.map((repo, idx) => (
           <DropdownMenuItem
             key={repo}

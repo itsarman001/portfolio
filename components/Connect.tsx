@@ -9,6 +9,7 @@ import { GithubIcon } from "@/components/icons/GithubIcon";
 import { LinkedinIcon } from "@/components/icons/LinkedinIcon";
 import { XIcon } from "@/components/icons/XIcon";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { StickyNote } from "@/components/desk/DeskAccents";
 import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
 
@@ -89,7 +90,10 @@ export const Connect = () => {
 
   return (
     <section id="connect-section" className="py-10">
-      <SectionHeading>connect with me.</SectionHeading>
+      <div className="flex flex-wrap items-center gap-3">
+        <SectionHeading>connect with me.</SectionHeading>
+        <StickyNote tilt="left">say hi!</StickyNote>
+      </div>
 
       <div ref={containerRef} className="mt-4 flex flex-wrap gap-2.5">
         {SOCIAL_ITEMS.map((item) => {
@@ -112,8 +116,8 @@ export const Connect = () => {
                   setOpenId((prev) => (prev === item.id ? null : item.id))
                 }
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isOpen && "border-foreground/30 bg-muted",
+                  "desk-chip desk-btn-press inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-[transform,box-shadow,background-color,border-color] duration-200 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  isOpen && "bg-accent dark:border-primary",
                 )}
               >
                 {item.icon}
@@ -139,7 +143,7 @@ export const Connect = () => {
                         ? { duration: 0 }
                         : { duration: 0.16, ease: [0.16, 1, 0.3, 1] }
                     }
-                    className="absolute bottom-full left-0 z-40 mb-2 w-60 rounded-xl border border-border bg-card p-3.5 text-card-foreground shadow-xl"
+                    className="desk-card-static absolute bottom-full left-0 z-40 mb-2 w-60 rounded-xl border border-border bg-card p-3.5 text-card-foreground"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <MyAvatar asLink={false} className="size-10 rounded-lg" />
@@ -169,7 +173,7 @@ export const Connect = () => {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="desk-btn-press mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md border-[1.5px] border-foreground bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground shadow-[2px_2px_0_0_var(--foreground)] transition-[transform,box-shadow,background-color] duration-150 hover:bg-primary/90 dark:border dark:border-border dark:bg-background dark:text-foreground dark:shadow-none dark:hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span>{item.cta}</span>
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
