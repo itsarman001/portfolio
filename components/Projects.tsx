@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { StickyNote } from "@/components/desk/DeskAccents";
 import { projects, type ProjectItem } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -84,7 +85,7 @@ function GridProjectCard({ project }: { project: ProjectItem }) {
         }}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
-        className="group relative rounded-xl border border-border bg-card p-3 transition-colors hover:border-foreground/30"
+        className="desk-card group relative rounded-xl border border-border bg-card p-3 transition-colors dark:hover:border-foreground/30"
       >
         <Link
           href={`/projects/${project.id}`}
@@ -117,7 +118,7 @@ function GridProjectCard({ project }: { project: ProjectItem }) {
 
           <div className="mt-3 flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <h3 className="truncate text-base font-medium text-foreground">
+              <h3 className="truncate font-heading text-base font-semibold tracking-tight text-foreground dark:font-sans dark:font-medium dark:tracking-normal">
                 {project.name}
                 {project.status ? (
                   <span className="ml-2 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
@@ -170,7 +171,7 @@ function ListProjectRow({ project }: { project: ProjectItem }) {
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
-        className="group block rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="desk-card group block rounded-xl border border-border bg-card p-4 transition-colors dark:hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-3">
@@ -178,7 +179,7 @@ function ListProjectRow({ project }: { project: ProjectItem }) {
               <FolderGit2 className="size-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <h3 className="text-base font-medium text-foreground">
+              <h3 className="font-heading text-base font-semibold tracking-tight text-foreground dark:font-sans dark:font-medium dark:tracking-normal">
                 {project.name}
                 {project.status ? (
                   <span className="ml-2 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
@@ -273,13 +274,18 @@ export const Projects = () => {
 
   return (
     <section id="projects-section" className="py-10">
-      <div className="flex items-center justify-between gap-4">
-        <SectionHeading>projects.</SectionHeading>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <SectionHeading>projects.</SectionHeading>
+          <StickyNote tilt="right" className="hidden sm:inline-flex">
+            click for notes
+          </StickyNote>
+        </div>
 
         <div
           role="group"
           aria-label="Project layout toggle"
-          className="inline-flex items-center gap-1 rounded-lg border border-border bg-card p-1"
+          className="desk-card-static inline-flex items-center gap-1 rounded-lg border border-border bg-card p-1"
         >
           <button
             type="button"
@@ -287,10 +293,10 @@ export const Projects = () => {
             aria-pressed={mode === "grid"}
             aria-label="Grid view"
             className={cn(
-              "group inline-flex size-7 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "desk-btn-press group inline-flex size-7 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               mode === "grid"
-                ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-primary text-primary-foreground dark:bg-background dark:text-foreground dark:shadow-xs"
+                : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
             <LayoutGrid
@@ -305,10 +311,10 @@ export const Projects = () => {
             aria-pressed={mode === "list"}
             aria-label="List view"
             className={cn(
-              "group inline-flex size-7 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "desk-btn-press group inline-flex size-7 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               mode === "list"
-                ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-primary text-primary-foreground dark:bg-background dark:text-foreground dark:shadow-xs"
+                : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
             <List

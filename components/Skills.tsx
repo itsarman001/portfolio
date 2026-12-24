@@ -38,7 +38,7 @@ export const Skills = () => {
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-sm text-foreground"
+                    className="desk-chip inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-sm text-foreground"
                   >
                     <Icon
                       className="size-3.5 text-muted-foreground"

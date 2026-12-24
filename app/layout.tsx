@@ -17,17 +17,42 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "@/data/site";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/geist/Geist-Variable.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
+});
+
+const bricolageGrotesque = localFont({
+  src: "./fonts/bricolage-grotesque/BricolageGrotesque-Variable.ttf",
+  variable: "--font-bricolage-grotesque",
+  weight: "200 800",
+  display: "swap",
+});
+
+const instrumentSans = localFont({
+  src: "./fonts/instrument-sans/InstrumentSans-Variable.ttf",
+  variable: "--font-instrument-sans",
+  weight: "400 700",
+  display: "swap",
+});
+
+const caveat = localFont({
+  src: "./fonts/caveat/Caveat-Variable.ttf",
+  variable: "--font-caveat",
+  weight: "400 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -89,7 +114,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf7" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
 };
@@ -102,7 +127,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${bricolageGrotesque.variable} ${instrumentSans.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <JsonLd />

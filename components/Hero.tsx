@@ -6,12 +6,13 @@ import { LinkedinIcon } from "@/components/icons/LinkedinIcon";
 import { XIcon } from "@/components/icons/XIcon";
 import { OpenSourcePill } from "@/components/OpenSourcePill";
 import { LinkPreview } from "@/components/aceternity/link-preview";
+import { HandArrow, StickyNote } from "@/components/desk/DeskAccents";
 import { about } from "@/data/about";
 import { experiences } from "@/data/experience";
 import { SITE_URL } from "@/data/site";
 
 const CHIP_CLASS =
-  "inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5 align-baseline text-sm font-medium text-foreground";
+  "desk-chip inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5 align-baseline text-sm font-medium text-foreground";
 
 export const Hero = () => {
   const company = experiences[0]?.company;
@@ -20,7 +21,11 @@ export const Hero = () => {
 
   return (
     <section id="hero-section" className="pt-10 pb-8 sm:pt-14">
-      <div className="space-y-6 text-base leading-8 text-foreground sm:text-lg sm:leading-9">
+      <div className="space-y-6 text-base leading-[1.7] text-foreground sm:text-lg sm:leading-[1.7]">
+        <div className="flex flex-wrap items-center gap-2 pb-1 dark:hidden">
+          <StickyNote tilt="left">currently open!</StickyNote>
+          <HandArrow className="w-10 rotate-12" />
+        </div>
         <p>
           Hi, I&apos;m{" "}
           <span className="inline-flex items-center gap-1.5 align-baseline font-semibold">
@@ -45,7 +50,7 @@ export const Hero = () => {
             href={company?.website ?? "#experience-section"}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${CHIP_CLASS} transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
+            className={`${CHIP_CLASS} desk-btn-press transition-[transform,box-shadow,background-color] duration-150 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
           >
             <Building2
               className="size-3.5 text-muted-foreground"
@@ -111,7 +116,7 @@ export const Hero = () => {
           , email me at{" "}
           <a
             href={`mailto:${about.social.email}`}
-            className="rounded-sm font-medium text-foreground underline decoration-primary/70 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm font-medium text-foreground underline decoration-[var(--sticky)] decoration-2 underline-offset-4 transition-colors hover:decoration-foreground dark:decoration-primary/70 dark:decoration-1 dark:hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {about.social.email}
           </a>
@@ -120,7 +125,7 @@ export const Hero = () => {
             href={chatGptHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-sm font-medium text-foreground underline decoration-primary/70 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm font-medium text-foreground underline decoration-[var(--sticky)] decoration-2 underline-offset-4 transition-colors hover:decoration-foreground dark:decoration-primary/70 dark:decoration-1 dark:hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             ask ChatGPT about me
           </a>
