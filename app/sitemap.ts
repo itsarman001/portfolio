@@ -9,10 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = [
     "",
-    "/experience",
     "/projects",
     "/about",
-    "/skills",
     ...projectRoutes,
   ];
 

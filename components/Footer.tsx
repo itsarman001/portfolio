@@ -7,10 +7,10 @@ import { getCurrentYear } from "@/lib/age";
 
 const FOOTER_ROUTES = [
   { label: "Home", href: "/" },
-  { label: "Experience", href: "/experience" },
+  { label: "Experience", href: "/#experience-section" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Skills", href: "/skills" },
+  { label: "Skills", href: "/#skills" },
 ] as const;
 
 const THANK_YOU_ASCII = String.raw`

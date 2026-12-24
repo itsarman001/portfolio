@@ -17,18 +17,18 @@ import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
 
 const TOP_BAR_ROUTES = [
-  { label: "Experience", fullLabel: "Experience", href: "/experience" },
+  { label: "Experience", fullLabel: "Experience", href: "/#experience-section" },
   { label: "Projects", fullLabel: "Projects", href: "/projects" },
   { label: "About", fullLabel: "About", href: "/about" },
-  { label: "Skills", fullLabel: "Skills", href: "/skills" },
+  { label: "Skills", fullLabel: "Skills", href: "/#skills" },
 ] as const;
 
 const ISLAND_ROUTES = [
   { label: "Home", href: "/" },
-  { label: "Experience", href: "/experience" },
+  { label: "Experience", href: "/#experience-section" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Skills", href: "/skills" },
+  { label: "Skills", href: "/#skills" },
 ] as const;
 
 const SCROLL_SECTIONS = [
@@ -42,10 +42,8 @@ const COLLAPSE_THRESHOLD = 100;
 const EXPAND_THRESHOLD = 60;
 
 function getRouteLabel(pathname: string): string {
-  if (pathname.startsWith("/experience")) return "Experience";
   if (pathname.startsWith("/projects")) return "Projects";
   if (pathname.startsWith("/about")) return "About";
-  if (pathname.startsWith("/skills")) return "Skills";
   return "Home";
 }
 
@@ -144,6 +142,17 @@ export const Header = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -246,7 +255,10 @@ export const Header = () => {
         <nav className="flex flex-wrap items-center gap-3 sm:gap-4">
           <ul className="flex items-center gap-1 sm:gap-2">
             {TOP_BAR_ROUTES.map((route) => {
-              const isActive = pathname.startsWith(route.href);
+              const isSectionLink = route.href.startsWith("/#");
+              const isActive = isSectionLink
+                ? pathname === "/" && activeLabel === route.label
+                : pathname.startsWith(route.href);
               return (
                 <li key={route.href}>
                   <Link
@@ -361,12 +373,16 @@ export const Header = () => {
                         className="flex flex-col gap-1.5"
                       >
                         {ISLAND_ROUTES.map((route, idx) => {
+                          const isSectionLink = route.href.startsWith("/#");
                           const isCurrent =
                             route.href === "/"
                               ? pathname === "/" && activeLabel === "Home"
-                              : pathname.startsWith(route.href) ||
-                                (pathname === "/" &&
-                                  activeLabel === route.label);
+                              : isSectionLink
+                                ? pathname === "/" &&
+                                  activeLabel === route.label
+                                : pathname.startsWith(route.href) ||
+                                  (pathname === "/" &&
+                                    activeLabel === route.label);
                           const showPill =
                             hoveredRoute !== null
                               ? hoveredRoute === route.href
