@@ -1,8 +1,9 @@
 "use client";
 
-import { useSyncExternalStore, type MouseEvent } from "react";
+import { useSyncExternalStore } from "react";
 import { /* Flame, */ Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useThemeToggle } from "@/components/ui/skiper-ui/skiper26";
 import { cn } from "@/lib/utils";
 
 const THEME_ORDER = ["light", "dark" /* , "warm" */] as const;
@@ -29,6 +30,11 @@ export function ThemeToggle({
   bordered?: boolean;
 }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const { setCrazyDarkTheme, setCrazyLightTheme } = useThemeToggle({
+    variant: "rectangle",
+    start: "top-down",
+    blur: true,
+  });
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -43,51 +49,21 @@ export function ThemeToggle({
 
   const nextTheme = getNextTheme(currentTheme);
 
-  const handleToggle = (event: MouseEvent<HTMLButtonElement>) => {
-    const apply = () => setTheme(nextTheme);
-
+  const handleToggle = () => {
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (
-      prefersReducedMotion ||
-      typeof document === "undefined" ||
-      !("startViewTransition" in document)
-    ) {
-      apply();
+    if (prefersReducedMotion) {
+      setTheme(nextTheme);
       return;
     }
 
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y),
-    );
-
-    const transition = document.startViewTransition(() => {
-      apply();
-    });
-
-    transition.ready
-      .then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 450,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        );
-      })
-      .catch(() => {});
+    if (nextTheme === "dark") {
+      setCrazyDarkTheme();
+    } else {
+      setCrazyLightTheme();
+    }
   };
 
   return (
