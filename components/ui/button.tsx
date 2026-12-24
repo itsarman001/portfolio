@@ -10,9 +10,9 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground border-[1.5px] border-foreground shadow-[3px_3px_0_0_var(--foreground)] hover:bg-primary/90 dark:border-transparent dark:shadow-none dark:hover:bg-primary/80",
         outline:
-          "border-[1.5px] border-foreground bg-card text-foreground shadow-[3px_3px_0_0_var(--foreground)] hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground dark:border dark:border-input dark:bg-input/30 dark:shadow-none dark:hover:bg-input/50",
+          "border-[1.5px] border-foreground bg-card text-foreground shadow-[3px_3px_0_0_var(--foreground)] hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground dark:border dark:border-input dark:bg-card dark:shadow-none dark:duration-200 dark:hover:border-primary dark:hover:bg-accent",
         secondary:
-          "border-[1.5px] border-foreground bg-secondary text-secondary-foreground shadow-[3px_3px_0_0_var(--foreground)] hover:bg-accent aria-expanded:bg-secondary aria-expanded:text-secondary-foreground dark:border-transparent dark:shadow-none dark:hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
+          "border-[1.5px] border-foreground bg-secondary text-secondary-foreground shadow-[3px_3px_0_0_var(--foreground)] hover:bg-accent aria-expanded:bg-secondary aria-expanded:text-secondary-foreground dark:border dark:border-input dark:bg-secondary dark:shadow-none dark:duration-200 dark:hover:border-primary",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:

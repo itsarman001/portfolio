@@ -13,16 +13,27 @@ export function StickyNote({
   className,
 }: StickyNoteProps) {
   return (
-    <aside
-      aria-label="Margin note"
-      className={cn(
-        "desk-sticky inline-flex w-fit max-w-[14rem] items-center rounded-[4px] border-[1.5px] border-foreground bg-[var(--sticky)] px-3 py-1.5 text-lg leading-tight font-medium text-foreground shadow-[3px_3px_0_0_var(--foreground)] dark:hidden",
-        tilt === "right" ? "rotate-3" : "-rotate-3",
-        className,
-      )}
-    >
-      {children}
-    </aside>
+    <>
+      <aside
+        aria-label="Margin note"
+        className={cn(
+          "desk-sticky inline-flex w-fit max-w-[14rem] items-center rounded-[4px] border-[1.5px] border-foreground bg-[var(--sticky)] px-3 py-1.5 text-lg leading-tight font-medium text-foreground shadow-[3px_3px_0_0_var(--foreground)] dark:hidden",
+          tilt === "right" ? "rotate-3" : "-rotate-3",
+          className,
+        )}
+      >
+        {children}
+      </aside>
+      <span
+        className={cn(
+          "hidden items-center font-mono text-xs text-muted-foreground dark:inline-flex",
+          className,
+        )}
+      >
+        {"// "}
+        {children}
+      </span>
+    </>
   );
 }
 

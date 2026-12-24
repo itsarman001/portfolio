@@ -116,8 +116,8 @@ export const Connect = () => {
                   setOpenId((prev) => (prev === item.id ? null : item.id))
                 }
                 className={cn(
-                  "desk-chip desk-btn-press inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-[transform,box-shadow,background-color] duration-150 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
-                  isOpen && "bg-accent dark:border-foreground/30 dark:bg-muted",
+                  "desk-chip desk-btn-press inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-[transform,box-shadow,background-color,border-color] duration-200 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  isOpen && "bg-accent dark:border-primary",
                 )}
               >
                 {item.icon}
@@ -143,7 +143,7 @@ export const Connect = () => {
                         ? { duration: 0 }
                         : { duration: 0.16, ease: [0.16, 1, 0.3, 1] }
                     }
-                    className="desk-card-static absolute bottom-full left-0 z-40 mb-2 w-60 rounded-xl border border-border bg-card p-3.5 text-card-foreground dark:shadow-xl"
+                    className="desk-card-static absolute bottom-full left-0 z-40 mb-2 w-60 rounded-xl border border-border bg-card p-3.5 text-card-foreground"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <MyAvatar asLink={false} className="size-10 rounded-lg" />

@@ -85,7 +85,7 @@ function GridProjectCard({ project }: { project: ProjectItem }) {
         }}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
-        className="desk-card group relative rounded-xl border border-border bg-card p-3 transition-colors dark:hover:border-foreground/30"
+        className="desk-card group relative rounded-xl border border-border bg-card p-3 transition-colors"
       >
         <Link
           href={`/projects/${project.id}`}
@@ -118,7 +118,7 @@ function GridProjectCard({ project }: { project: ProjectItem }) {
 
           <div className="mt-3 flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <h3 className="truncate font-heading text-base font-semibold tracking-tight text-foreground dark:font-sans dark:font-medium dark:tracking-normal">
+              <h3 className="truncate font-heading text-base font-semibold tracking-tight text-foreground">
                 {project.name}
                 {project.status ? (
                   <span className="ml-2 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
@@ -171,7 +171,7 @@ function ListProjectRow({ project }: { project: ProjectItem }) {
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
-        className="desk-card group block rounded-xl border border-border bg-card p-4 transition-colors dark:hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="desk-card group block rounded-xl border border-border bg-card p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-3">
@@ -179,7 +179,7 @@ function ListProjectRow({ project }: { project: ProjectItem }) {
               <FolderGit2 className="size-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <h3 className="font-heading text-base font-semibold tracking-tight text-foreground dark:font-sans dark:font-medium dark:tracking-normal">
+              <h3 className="font-heading text-base font-semibold tracking-tight text-foreground">
                 {project.name}
                 {project.status ? (
                   <span className="ml-2 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">

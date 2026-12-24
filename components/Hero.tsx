@@ -22,7 +22,7 @@ export const Hero = () => {
   return (
     <section id="hero-section" className="pt-10 pb-8 sm:pt-14">
       <div className="space-y-6 text-base leading-[1.7] text-foreground sm:text-lg sm:leading-[1.7]">
-        <div className="flex flex-wrap items-center gap-2 pb-1 dark:hidden">
+        <div className="flex flex-wrap items-center gap-2 pb-1">
           <StickyNote tilt="left">currently open!</StickyNote>
           <HandArrow className="w-10 rotate-12" />
         </div>

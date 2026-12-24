@@ -7,6 +7,7 @@ import {
   AgentModeProvider,
 } from "@/components/AgentModeProvider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { BlueprintGrid } from "@/components/desk/BlueprintGrid";
 import { JsonLd } from "@/components/JsonLd";
 import { about } from "@/data/about";
 import { buildIndexMarkdown } from "@/lib/agent-markdown";
@@ -115,7 +116,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fafaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0c0f" },
   ],
 };
 
@@ -138,6 +139,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
+          <BlueprintGrid />
           <AgentModeProvider markdown={agentMarkdown}>
             <GreetingOverlay />
             <div className="mx-auto w-full px-4 pt-6 sm:pt-12 lg:w-2/3 xl:w-1/2">
