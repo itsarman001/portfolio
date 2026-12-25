@@ -1,8 +1,16 @@
 "use client";
 
-import { useSyncExternalStore, type MouseEvent } from "react";
-import { /* Flame, */ Moon, Sun } from "lucide-react";
+import { useRef, useSyncExternalStore } from "react";
+import { useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
+import { MoonIcon, type MoonIconHandle } from "@/components/ui/moon";
+import { SunIcon, type SunIconHandle } from "@/components/ui/sun";
+import { useThemeToggle } from "@/components/ui/skiper-ui/skiper26";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/skiper-ui/skiper101";
 import { cn } from "@/lib/utils";
 
 const THEME_ORDER = ["light", "dark" /* , "warm" */] as const;
@@ -24,11 +32,21 @@ const emptySubscribe = () => () => {};
 export function ThemeToggle({
   className,
   bordered = true,
+  tooltipSide = "bottom",
 }: {
   className?: string;
   bordered?: boolean;
+  tooltipSide?: "top" | "right" | "bottom" | "left";
 }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const reduceMotion = useReducedMotion();
+  const moonRef = useRef<MoonIconHandle>(null);
+  const sunRef = useRef<SunIconHandle>(null);
+  const { setCrazyDarkTheme, setCrazyLightTheme } = useThemeToggle({
+    variant: "rectangle",
+    start: "top-down",
+    blur: true,
+  });
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -43,74 +61,76 @@ export function ThemeToggle({
 
   const nextTheme = getNextTheme(currentTheme);
 
-  const handleToggle = (event: MouseEvent<HTMLButtonElement>) => {
-    const apply = () => setTheme(nextTheme);
-
+  const handleToggle = () => {
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (
-      prefersReducedMotion ||
-      typeof document === "undefined" ||
-      !("startViewTransition" in document)
-    ) {
-      apply();
+    if (prefersReducedMotion) {
+      setTheme(nextTheme);
       return;
     }
 
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y),
-    );
-
-    const transition = document.startViewTransition(() => {
-      apply();
-    });
-
-    transition.ready
-      .then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 450,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        );
-      })
-      .catch(() => {});
+    if (nextTheme === "dark") {
+      setCrazyDarkTheme();
+    } else {
+      setCrazyLightTheme();
+    }
   };
 
+  const startIconAnimation = () => {
+    if (reduceMotion) return;
+    if (currentTheme === "dark") {
+      moonRef.current?.startAnimation();
+    } else {
+      sunRef.current?.startAnimation();
+    }
+  };
+
+  const stopIconAnimation = () => {
+    moonRef.current?.stopAnimation();
+    sunRef.current?.stopAnimation();
+  };
+
+  const tooltipLabel = `Switch to ${THEME_LABEL[nextTheme].toLowerCase()} mode`;
+
   return (
-    <button
-      type="button"
-      onClick={handleToggle}
-      aria-label={`Switch to ${THEME_LABEL[nextTheme]} theme`}
-      title={`Theme: ${THEME_LABEL[currentTheme]} (switch to ${THEME_LABEL[nextTheme]})`}
-      className={cn(
-        "desk-btn-press inline-flex items-center justify-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
-        bordered
-          ? "desk-chip size-9 rounded-full border border-border bg-card/80 text-foreground"
-          : "size-8 rounded-md text-muted-foreground hover:text-foreground",
-        className,
-      )}
-    >
-      {currentTheme === "dark" ? (
-        <Moon className="size-4" aria-hidden="true" />
-      ) : /* currentTheme === "warm" ? (
-        <Flame className="size-4" aria-hidden="true" />
-      ) : */ (
-        <Sun className="size-4" aria-hidden="true" />
-      )}
-    </button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          onClick={handleToggle}
+          onMouseEnter={startIconAnimation}
+          onMouseLeave={stopIconAnimation}
+          onFocus={startIconAnimation}
+          onBlur={stopIconAnimation}
+          aria-label={tooltipLabel}
+          className={cn(
+            "desk-btn-press inline-flex items-center justify-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
+            bordered
+              ? "desk-chip size-9 rounded-full border border-border bg-card/80 text-foreground"
+              : "size-8 rounded-md text-muted-foreground hover:text-foreground",
+            className,
+          )}
+        >
+          {currentTheme === "dark" ? (
+            <MoonIcon
+              ref={moonRef}
+              size={16}
+              className="inline-flex items-center justify-center"
+              aria-hidden="true"
+            />
+          ) : (
+            <SunIcon
+              ref={sunRef}
+              size={16}
+              className="inline-flex items-center justify-center"
+              aria-hidden="true"
+            />
+          )}
+        </button>
+      </TooltipTrigger>
+      <TooltipContent side={tooltipSide}>{tooltipLabel}</TooltipContent>
+    </Tooltip>
   );
 }

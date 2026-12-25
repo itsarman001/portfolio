@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { GreetingOverlay } from "@/components/GreetingOverlay";
+import {
+  GRID_LOADER_INIT_SCRIPT,
+  GridLoader,
+} from "@/components/desk/GridLoader";
 import {
   AgentModeMain,
   AgentModeProvider,
@@ -130,6 +133,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${bricolageGrotesque.variable} ${instrumentSans.variable} ${caveat.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: GRID_LOADER_INIT_SCRIPT }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <JsonLd />
         <ThemeProvider
@@ -141,7 +149,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           <BlueprintGrid />
           <AgentModeProvider markdown={agentMarkdown}>
-            <GreetingOverlay />
+            <GridLoader />
             <div className="mx-auto w-full px-4 pt-6 sm:pt-12 lg:w-2/3 xl:w-1/2">
               <Header />
               <main className="min-h-lvh">

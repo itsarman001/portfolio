@@ -2,15 +2,16 @@ import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 
 import { about } from "@/data/about";
+import { TextRoll } from "@/components/ui/skiper-ui/skiper58";
 import { SITE_TIMEZONE } from "@/data/site";
 import { getCurrentYear } from "@/lib/age";
 
 const FOOTER_ROUTES = [
   { label: "Home", href: "/" },
-  { label: "Experience", href: "/experience" },
+  { label: "Experience", href: "/#experience-section" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Skills", href: "/skills" },
+  { label: "Skills", href: "/#skills" },
 ] as const;
 
 const THANK_YOU_ASCII = String.raw`
@@ -50,9 +51,9 @@ export const Footer = async () => {
                 <li key={route.href}>
                   <Link
                     href={route.href}
-                    className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    {route.label}
+                    <TextRoll center>{route.label}</TextRoll>
                   </Link>
                 </li>
               ))}

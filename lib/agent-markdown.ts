@@ -18,10 +18,10 @@ export function buildLlmsTxt(age: number): string {
     "",
     "## Pages",
     `- [Home](${SITE_URL}/): Overview and all sections`,
-    `- [Experience](${SITE_URL}/experience): Work history`,
+    `- [Experience](${SITE_URL}/#experience-section): Work history`,
     `- [Projects](${SITE_URL}/projects): Selected work`,
     `- [About](${SITE_URL}/about): Background and age`,
-    `- [Skills](${SITE_URL}/skills): Tech stack`,
+    `- [Skills](${SITE_URL}/#skills): Tech stack`,
     "",
     "## Selected Projects",
     ...visibleProjects.map((project) => {

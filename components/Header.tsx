@@ -4,7 +4,15 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Bot, Check, ChevronsUpDown, Mail } from "lucide-react";
+import { Check, ChevronsUpDown } from "lucide-react";
+import {
+  BotMessageSquareIcon,
+  type BotMessageSquareHandle,
+} from "@/components/ui/bot-message-square";
+import {
+  MessageCircleIcon,
+  type MessageCircleIconHandle,
+} from "@/components/ui/message-circle";
 import { MyAvatar } from "@/components/Avatar";
 import { useAgentMode } from "@/components/AgentModeProvider";
 import { Magnetic } from "@/components/Magnetic";
@@ -13,22 +21,28 @@ import {
   DynamicIslandView,
 } from "@/components/beui/dynamic-island";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/skiper-ui/skiper101";
+import { TextRoll } from "@/components/ui/skiper-ui/skiper58";
 import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
 
 const TOP_BAR_ROUTES = [
-  { label: "Experience", fullLabel: "Experience", href: "/experience" },
+  { label: "Experience", fullLabel: "Experience", href: "/#experience-section" },
   { label: "Projects", fullLabel: "Projects", href: "/projects" },
   { label: "About", fullLabel: "About", href: "/about" },
-  { label: "Skills", fullLabel: "Skills", href: "/skills" },
+  { label: "Skills", fullLabel: "Skills", href: "/#skills" },
 ] as const;
 
 const ISLAND_ROUTES = [
   { label: "Home", href: "/" },
-  { label: "Experience", href: "/experience" },
+  { label: "Experience", href: "/#experience-section" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Skills", href: "/skills" },
+  { label: "Skills", href: "/#skills" },
 ] as const;
 
 const SCROLL_SECTIONS = [
@@ -42,10 +56,8 @@ const COLLAPSE_THRESHOLD = 100;
 const EXPAND_THRESHOLD = 60;
 
 function getRouteLabel(pathname: string): string {
-  if (pathname.startsWith("/experience")) return "Experience";
   if (pathname.startsWith("/projects")) return "Projects";
   if (pathname.startsWith("/about")) return "About";
-  if (pathname.startsWith("/skills")) return "Skills";
   return "Home";
 }
 
@@ -58,6 +70,8 @@ function ActionButtons({
 }) {
   const { agentMode, toggleAgentMode } = useAgentMode();
   const reduceMotion = useReducedMotion();
+  const emailIconRef = useRef<MessageCircleIconHandle>(null);
+  const botIconRef = useRef<BotMessageSquareHandle>(null);
   const iconButtonClass = cn(
     "desk-btn-press inline-flex items-center justify-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
     bordered
@@ -79,35 +93,78 @@ function ActionButtons({
       )}
     >
       <Magnetic layout>
-        <a
-          href={`mailto:${about.social.email}`}
-          aria-label="Send email"
-          title="Contact via email"
-          className={iconButtonClass}
-        >
-          <Mail className="size-4" aria-hidden="true" />
-        </a>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <a
+              href={`mailto:${about.social.email}`}
+              aria-label="Connect with email"
+              onMouseEnter={() => {
+                if (!reduceMotion) emailIconRef.current?.startAnimation();
+              }}
+              onMouseLeave={() => emailIconRef.current?.stopAnimation()}
+              onFocus={() => {
+                if (!reduceMotion) emailIconRef.current?.startAnimation();
+              }}
+              onBlur={() => emailIconRef.current?.stopAnimation()}
+              className={iconButtonClass}
+            >
+              <MessageCircleIcon
+                ref={emailIconRef}
+                size={16}
+                className="inline-flex items-center justify-center"
+                aria-hidden="true"
+              />
+            </a>
+          </TooltipTrigger>
+          <TooltipContent side={vertical ? "right" : "bottom"}>
+            Connect with email
+          </TooltipContent>
+        </Tooltip>
       </Magnetic>
       <Magnetic layout>
-        <button
-          type="button"
-          onClick={toggleAgentMode}
-          aria-pressed={agentMode}
-          aria-label={agentMode ? "Exit agent mode" : "Switch to agent mode"}
-          title={agentMode ? "Exit agent mode" : "Agent mode (markdown view)"}
-          className={cn(
-            iconButtonClass,
-            agentMode &&
-              (bordered
-                ? "border-primary bg-muted text-foreground ring-1 ring-primary"
-                : "bg-muted text-foreground"),
-          )}
-        >
-          <Bot className="size-4" aria-hidden="true" />
-        </button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              onClick={toggleAgentMode}
+              aria-pressed={agentMode}
+              aria-label={
+                agentMode ? "Exit agent mode" : "Agent mode for AI agent"
+              }
+              onMouseEnter={() => {
+                if (!reduceMotion) botIconRef.current?.startAnimation();
+              }}
+              onMouseLeave={() => botIconRef.current?.stopAnimation()}
+              onFocus={() => {
+                if (!reduceMotion) botIconRef.current?.startAnimation();
+              }}
+              onBlur={() => botIconRef.current?.stopAnimation()}
+              className={cn(
+                iconButtonClass,
+                agentMode &&
+                  (bordered
+                    ? "border-primary bg-muted text-foreground ring-1 ring-primary"
+                    : "bg-muted text-foreground"),
+              )}
+            >
+              <BotMessageSquareIcon
+                ref={botIconRef}
+                size={16}
+                className="inline-flex items-center justify-center"
+                aria-hidden="true"
+              />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side={vertical ? "right" : "bottom"}>
+            {agentMode ? "Exit agent mode" : "Agent mode for AI agent"}
+          </TooltipContent>
+        </Tooltip>
       </Magnetic>
       <Magnetic layout>
-        <ThemeToggle bordered={bordered} />
+        <ThemeToggle
+          bordered={bordered}
+          tooltipSide={vertical ? "right" : "bottom"}
+        />
       </Magnetic>
     </motion.div>
   );
@@ -144,6 +201,17 @@ export const Header = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -246,19 +314,22 @@ export const Header = () => {
         <nav className="flex flex-wrap items-center gap-3 sm:gap-4">
           <ul className="flex items-center gap-1 sm:gap-2">
             {TOP_BAR_ROUTES.map((route) => {
-              const isActive = pathname.startsWith(route.href);
+              const isSectionLink = route.href.startsWith("/#");
+              const isActive = isSectionLink
+                ? pathname === "/" && activeLabel === route.label
+                : pathname.startsWith(route.href);
               return (
                 <li key={route.href}>
                   <Link
                     href={route.href}
                     className={cn(
-                      "whitespace-nowrap rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "inline-flex items-center whitespace-nowrap rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isActive
-                        ? "font-medium text-foreground underline decoration-[var(--sticky)] decoration-2 underline-offset-4 dark:decoration-primary dark:decoration-1"
+                        ? "relative font-medium text-foreground after:absolute after:inset-x-2 after:bottom-0.5 after:h-[2px] after:bg-[var(--sticky)] dark:after:h-px dark:after:bg-primary"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    {route.label}
+                    <TextRoll center>{route.label}</TextRoll>
                   </Link>
                 </li>
               );
@@ -361,12 +432,16 @@ export const Header = () => {
                         className="flex flex-col gap-1.5"
                       >
                         {ISLAND_ROUTES.map((route, idx) => {
+                          const isSectionLink = route.href.startsWith("/#");
                           const isCurrent =
                             route.href === "/"
                               ? pathname === "/" && activeLabel === "Home"
-                              : pathname.startsWith(route.href) ||
-                                (pathname === "/" &&
-                                  activeLabel === route.label);
+                              : isSectionLink
+                                ? pathname === "/" &&
+                                  activeLabel === route.label
+                                : pathname.startsWith(route.href) ||
+                                  (pathname === "/" &&
+                                    activeLabel === route.label);
                           const showPill =
                             hoveredRoute !== null
                               ? hoveredRoute === route.href
@@ -409,7 +484,12 @@ export const Header = () => {
                                   />
                                 ) : null}
                                 <span className="relative z-10 flex items-center justify-between gap-4">
-                                  <span>{route.label}</span>
+                                  <TextRoll
+                                    center
+                                    hovered={hoveredRoute === route.href}
+                                  >
+                                    {route.label}
+                                  </TextRoll>
                                   {isCurrent ? (
                                     <Check
                                       className="size-3.5 shrink-0 text-muted-foreground"

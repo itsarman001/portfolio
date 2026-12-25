@@ -363,9 +363,78 @@ html:not(.dark) .desk-sticky {
   }
 }
 
+:root {
+  --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pre-hydration cover so no page content flashes before GridLoader mounts */
+html[data-loader="pending"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  background-color: var(--background);
+}
+
+html[data-loader="pending"]:not(.dark) body::before,
+html:not(.dark) .grid-loader-surface {
+  background-color: var(--background);
+  background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+html[data-loader="pending"].dark body::before,
+html.dark .grid-loader-surface {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Light loader: 4 × 25 dots fill in */
+html:not(.dark) .grid-loader-cell {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  background-color: var(--paper-dot);
+  transition: background-color 110ms ease, transform 110ms ease;
+}
+
+html:not(.dark) .grid-loader-cell[data-filled="true"] {
+  background-color: #111111;
+}
+
+html:not(.dark) .grid-loader-cell[data-current="true"] {
+  background-color: var(--sticky);
+  transform: scale(1.25);
+}
+
+/* Dark loader: 4 × 25 blueprint boxes fill in */
+html.dark .grid-loader-cell {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: transparent;
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+html.dark .grid-loader-cell[data-filled="true"] {
+  border-color: #7aa2f7;
+  background-color: rgba(122, 162, 247, 0.25);
+}
+
+html.dark .grid-loader-cell[data-current="true"] {
+  border-color: #7aa2f7;
+  background-color: rgba(122, 162, 247, 0.65);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
   mix-blend-mode: normal;
 }
 
