@@ -6,6 +6,11 @@ import { useTheme } from "next-themes";
 import { MoonIcon, type MoonIconHandle } from "@/components/ui/moon";
 import { SunIcon, type SunIconHandle } from "@/components/ui/sun";
 import { useThemeToggle } from "@/components/ui/skiper-ui/skiper26";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/skiper-ui/skiper101";
 import { cn } from "@/lib/utils";
 
 const THEME_ORDER = ["light", "dark" /* , "warm" */] as const;
@@ -27,9 +32,11 @@ const emptySubscribe = () => () => {};
 export function ThemeToggle({
   className,
   bordered = true,
+  tooltipSide = "bottom",
 }: {
   className?: string;
   bordered?: boolean;
+  tooltipSide?: "top" | "right" | "bottom" | "left";
 }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const reduceMotion = useReducedMotion();
@@ -85,39 +92,45 @@ export function ThemeToggle({
     sunRef.current?.stopAnimation();
   };
 
+  const tooltipLabel = `Switch to ${THEME_LABEL[nextTheme].toLowerCase()} mode`;
+
   return (
-    <button
-      type="button"
-      onClick={handleToggle}
-      onMouseEnter={startIconAnimation}
-      onMouseLeave={stopIconAnimation}
-      onFocus={startIconAnimation}
-      onBlur={stopIconAnimation}
-      aria-label={`Switch to ${THEME_LABEL[nextTheme]} theme`}
-      title={`Theme: ${THEME_LABEL[currentTheme]} (switch to ${THEME_LABEL[nextTheme]})`}
-      className={cn(
-        "desk-btn-press inline-flex items-center justify-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
-        bordered
-          ? "desk-chip size-9 rounded-full border border-border bg-card/80 text-foreground"
-          : "size-8 rounded-md text-muted-foreground hover:text-foreground",
-        className,
-      )}
-    >
-      {currentTheme === "dark" ? (
-        <MoonIcon
-          ref={moonRef}
-          size={16}
-          className="inline-flex items-center justify-center"
-          aria-hidden="true"
-        />
-      ) : (
-        <SunIcon
-          ref={sunRef}
-          size={16}
-          className="inline-flex items-center justify-center"
-          aria-hidden="true"
-        />
-      )}
-    </button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          onClick={handleToggle}
+          onMouseEnter={startIconAnimation}
+          onMouseLeave={stopIconAnimation}
+          onFocus={startIconAnimation}
+          onBlur={stopIconAnimation}
+          aria-label={tooltipLabel}
+          className={cn(
+            "desk-btn-press inline-flex items-center justify-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
+            bordered
+              ? "desk-chip size-9 rounded-full border border-border bg-card/80 text-foreground"
+              : "size-8 rounded-md text-muted-foreground hover:text-foreground",
+            className,
+          )}
+        >
+          {currentTheme === "dark" ? (
+            <MoonIcon
+              ref={moonRef}
+              size={16}
+              className="inline-flex items-center justify-center"
+              aria-hidden="true"
+            />
+          ) : (
+            <SunIcon
+              ref={sunRef}
+              size={16}
+              className="inline-flex items-center justify-center"
+              aria-hidden="true"
+            />
+          )}
+        </button>
+      </TooltipTrigger>
+      <TooltipContent side={tooltipSide}>{tooltipLabel}</TooltipContent>
+    </Tooltip>
   );
 }

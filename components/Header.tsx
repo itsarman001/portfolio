@@ -21,6 +21,11 @@ import {
   DynamicIslandView,
 } from "@/components/beui/dynamic-island";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/skiper-ui/skiper101";
 import { TextRoll } from "@/components/ui/skiper-ui/skiper58";
 import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
@@ -88,61 +93,78 @@ function ActionButtons({
       )}
     >
       <Magnetic layout>
-        <a
-          href={`mailto:${about.social.email}`}
-          aria-label="Send email"
-          title="Contact via email"
-          onMouseEnter={() => {
-            if (!reduceMotion) emailIconRef.current?.startAnimation();
-          }}
-          onMouseLeave={() => emailIconRef.current?.stopAnimation()}
-          onFocus={() => {
-            if (!reduceMotion) emailIconRef.current?.startAnimation();
-          }}
-          onBlur={() => emailIconRef.current?.stopAnimation()}
-          className={iconButtonClass}
-        >
-          <MessageCircleIcon
-            ref={emailIconRef}
-            size={16}
-            className="inline-flex items-center justify-center"
-            aria-hidden="true"
-          />
-        </a>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <a
+              href={`mailto:${about.social.email}`}
+              aria-label="Connect with email"
+              onMouseEnter={() => {
+                if (!reduceMotion) emailIconRef.current?.startAnimation();
+              }}
+              onMouseLeave={() => emailIconRef.current?.stopAnimation()}
+              onFocus={() => {
+                if (!reduceMotion) emailIconRef.current?.startAnimation();
+              }}
+              onBlur={() => emailIconRef.current?.stopAnimation()}
+              className={iconButtonClass}
+            >
+              <MessageCircleIcon
+                ref={emailIconRef}
+                size={16}
+                className="inline-flex items-center justify-center"
+                aria-hidden="true"
+              />
+            </a>
+          </TooltipTrigger>
+          <TooltipContent side={vertical ? "right" : "bottom"}>
+            Connect with email
+          </TooltipContent>
+        </Tooltip>
       </Magnetic>
       <Magnetic layout>
-        <button
-          type="button"
-          onClick={toggleAgentMode}
-          aria-pressed={agentMode}
-          aria-label={agentMode ? "Exit agent mode" : "Switch to agent mode"}
-          title={agentMode ? "Exit agent mode" : "Agent mode (markdown view)"}
-          onMouseEnter={() => {
-            if (!reduceMotion) botIconRef.current?.startAnimation();
-          }}
-          onMouseLeave={() => botIconRef.current?.stopAnimation()}
-          onFocus={() => {
-            if (!reduceMotion) botIconRef.current?.startAnimation();
-          }}
-          onBlur={() => botIconRef.current?.stopAnimation()}
-          className={cn(
-            iconButtonClass,
-            agentMode &&
-              (bordered
-                ? "border-primary bg-muted text-foreground ring-1 ring-primary"
-                : "bg-muted text-foreground"),
-          )}
-        >
-          <BotMessageSquareIcon
-            ref={botIconRef}
-            size={16}
-            className="inline-flex items-center justify-center"
-            aria-hidden="true"
-          />
-        </button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              onClick={toggleAgentMode}
+              aria-pressed={agentMode}
+              aria-label={
+                agentMode ? "Exit agent mode" : "Agent mode for AI agent"
+              }
+              onMouseEnter={() => {
+                if (!reduceMotion) botIconRef.current?.startAnimation();
+              }}
+              onMouseLeave={() => botIconRef.current?.stopAnimation()}
+              onFocus={() => {
+                if (!reduceMotion) botIconRef.current?.startAnimation();
+              }}
+              onBlur={() => botIconRef.current?.stopAnimation()}
+              className={cn(
+                iconButtonClass,
+                agentMode &&
+                  (bordered
+                    ? "border-primary bg-muted text-foreground ring-1 ring-primary"
+                    : "bg-muted text-foreground"),
+              )}
+            >
+              <BotMessageSquareIcon
+                ref={botIconRef}
+                size={16}
+                className="inline-flex items-center justify-center"
+                aria-hidden="true"
+              />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side={vertical ? "right" : "bottom"}>
+            {agentMode ? "Exit agent mode" : "Agent mode for AI agent"}
+          </TooltipContent>
+        </Tooltip>
       </Magnetic>
       <Magnetic layout>
-        <ThemeToggle bordered={bordered} />
+        <ThemeToggle
+          bordered={bordered}
+          tooltipSide={vertical ? "right" : "bottom"}
+        />
       </Magnetic>
     </motion.div>
   );
