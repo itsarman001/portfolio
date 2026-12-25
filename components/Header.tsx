@@ -4,7 +4,15 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Bot, Check, ChevronsUpDown, Mail } from "lucide-react";
+import { Check, ChevronsUpDown } from "lucide-react";
+import {
+  BotMessageSquareIcon,
+  type BotMessageSquareHandle,
+} from "@/components/ui/bot-message-square";
+import {
+  MessageCircleIcon,
+  type MessageCircleIconHandle,
+} from "@/components/ui/message-circle";
 import { MyAvatar } from "@/components/Avatar";
 import { useAgentMode } from "@/components/AgentModeProvider";
 import { Magnetic } from "@/components/Magnetic";
@@ -57,6 +65,8 @@ function ActionButtons({
 }) {
   const { agentMode, toggleAgentMode } = useAgentMode();
   const reduceMotion = useReducedMotion();
+  const emailIconRef = useRef<MessageCircleIconHandle>(null);
+  const botIconRef = useRef<BotMessageSquareHandle>(null);
   const iconButtonClass = cn(
     "desk-btn-press inline-flex items-center justify-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
     bordered
@@ -82,9 +92,22 @@ function ActionButtons({
           href={`mailto:${about.social.email}`}
           aria-label="Send email"
           title="Contact via email"
+          onMouseEnter={() => {
+            if (!reduceMotion) emailIconRef.current?.startAnimation();
+          }}
+          onMouseLeave={() => emailIconRef.current?.stopAnimation()}
+          onFocus={() => {
+            if (!reduceMotion) emailIconRef.current?.startAnimation();
+          }}
+          onBlur={() => emailIconRef.current?.stopAnimation()}
           className={iconButtonClass}
         >
-          <Mail className="size-4" aria-hidden="true" />
+          <MessageCircleIcon
+            ref={emailIconRef}
+            size={16}
+            className="inline-flex items-center justify-center"
+            aria-hidden="true"
+          />
         </a>
       </Magnetic>
       <Magnetic layout>
@@ -94,6 +117,14 @@ function ActionButtons({
           aria-pressed={agentMode}
           aria-label={agentMode ? "Exit agent mode" : "Switch to agent mode"}
           title={agentMode ? "Exit agent mode" : "Agent mode (markdown view)"}
+          onMouseEnter={() => {
+            if (!reduceMotion) botIconRef.current?.startAnimation();
+          }}
+          onMouseLeave={() => botIconRef.current?.stopAnimation()}
+          onFocus={() => {
+            if (!reduceMotion) botIconRef.current?.startAnimation();
+          }}
+          onBlur={() => botIconRef.current?.stopAnimation()}
           className={cn(
             iconButtonClass,
             agentMode &&
@@ -102,7 +133,12 @@ function ActionButtons({
                 : "bg-muted text-foreground"),
           )}
         >
-          <Bot className="size-4" aria-hidden="true" />
+          <BotMessageSquareIcon
+            ref={botIconRef}
+            size={16}
+            className="inline-flex items-center justify-center"
+            aria-hidden="true"
+          />
         </button>
       </Magnetic>
       <Magnetic layout>

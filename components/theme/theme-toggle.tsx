@@ -1,8 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { /* Flame, */ Moon, Sun } from "lucide-react";
+import { useRef, useSyncExternalStore } from "react";
+import { useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
+import { MoonIcon, type MoonIconHandle } from "@/components/ui/moon";
+import { SunIcon, type SunIconHandle } from "@/components/ui/sun";
 import { useThemeToggle } from "@/components/ui/skiper-ui/skiper26";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +32,9 @@ export function ThemeToggle({
   bordered?: boolean;
 }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const reduceMotion = useReducedMotion();
+  const moonRef = useRef<MoonIconHandle>(null);
+  const sunRef = useRef<SunIconHandle>(null);
   const { setCrazyDarkTheme, setCrazyLightTheme } = useThemeToggle({
     variant: "rectangle",
     start: "top-down",
@@ -66,10 +71,28 @@ export function ThemeToggle({
     }
   };
 
+  const startIconAnimation = () => {
+    if (reduceMotion) return;
+    if (currentTheme === "dark") {
+      moonRef.current?.startAnimation();
+    } else {
+      sunRef.current?.startAnimation();
+    }
+  };
+
+  const stopIconAnimation = () => {
+    moonRef.current?.stopAnimation();
+    sunRef.current?.stopAnimation();
+  };
+
   return (
     <button
       type="button"
       onClick={handleToggle}
+      onMouseEnter={startIconAnimation}
+      onMouseLeave={stopIconAnimation}
+      onFocus={startIconAnimation}
+      onBlur={stopIconAnimation}
       aria-label={`Switch to ${THEME_LABEL[nextTheme]} theme`}
       title={`Theme: ${THEME_LABEL[currentTheme]} (switch to ${THEME_LABEL[nextTheme]})`}
       className={cn(
@@ -81,11 +104,19 @@ export function ThemeToggle({
       )}
     >
       {currentTheme === "dark" ? (
-        <Moon className="size-4" aria-hidden="true" />
-      ) : /* currentTheme === "warm" ? (
-        <Flame className="size-4" aria-hidden="true" />
-      ) : */ (
-        <Sun className="size-4" aria-hidden="true" />
+        <MoonIcon
+          ref={moonRef}
+          size={16}
+          className="inline-flex items-center justify-center"
+          aria-hidden="true"
+        />
+      ) : (
+        <SunIcon
+          ref={sunRef}
+          size={16}
+          className="inline-flex items-center justify-center"
+          aria-hidden="true"
+        />
       )}
     </button>
   );
