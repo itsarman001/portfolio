@@ -13,6 +13,7 @@ import {
   DynamicIslandView,
 } from "@/components/beui/dynamic-island";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { TextRoll } from "@/components/ui/skiper-ui/skiper58";
 import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
 
@@ -264,13 +265,13 @@ export const Header = () => {
                   <Link
                     href={route.href}
                     className={cn(
-                      "whitespace-nowrap rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "inline-flex items-center whitespace-nowrap rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isActive
-                        ? "font-medium text-foreground underline decoration-[var(--sticky)] decoration-2 underline-offset-4 dark:decoration-primary dark:decoration-1"
+                        ? "relative font-medium text-foreground after:absolute after:inset-x-2 after:bottom-0.5 after:h-[2px] after:bg-[var(--sticky)] dark:after:h-px dark:after:bg-primary"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    {route.label}
+                    <TextRoll center>{route.label}</TextRoll>
                   </Link>
                 </li>
               );
@@ -425,7 +426,12 @@ export const Header = () => {
                                   />
                                 ) : null}
                                 <span className="relative z-10 flex items-center justify-between gap-4">
-                                  <span>{route.label}</span>
+                                  <TextRoll
+                                    center
+                                    hovered={hoveredRoute === route.href}
+                                  >
+                                    {route.label}
+                                  </TextRoll>
                                   {isCurrent ? (
                                     <Check
                                       className="size-3.5 shrink-0 text-muted-foreground"
