@@ -1,33 +1,40 @@
 # Handoff
 
 ## 1. Current Phase & Task
-- **Phase:** All 6 core phases + pre-PR cleanup complete. `feat/portfolio-v2` pushed and draft PR opened against `develop` (not merged; `main` untouched).
+- **Phase:** Portfolio v2 (Phases 1–6) and subsequent refinements (PRs #12–#15) are all merged into `develop` (`46a8b7f`). `main` remains untouched.
 
 ## 2. What's Done / Partly Done
-- **Phase 1 (`26cda0a`):** 3-theme tokens (Option B + `--status-open`), `data/site.ts`, `lib/age.ts`, route scaffolding, `app/not-found.tsx`.
-- **Phase 2 (`9b6143a`):** 3-state Dynamic Island `Header`, `ThemeToggle` circular View Transition reveal.
-- **Phase 3 (`985b1cb`):** `GreetingOverlay`, theme-tokened `LinkPreview`, keyboard-pausing `OpenSourcePill`, URL-encoded `SITE_URL` ChatGPT CTA.
-- **Phase 4 (`5d9ea9a`):** Year-grouped `Experience` timeline, `Projects` Grid/List toggle + `<ViewTransition>` shared-element morph to `/projects/[slug]`, Hero Option 2 (`Frontend Developer`, no experience-length claims).
-- **Phase 5 (`971bfcb`):** `About` (daily-revalidated age, `"English Honours"`), `Skills` (grouped icon chips, `"Learning / familiar with"`), `Connect` (expandable profile cards), `Footer` (ASCII `"Thank You"`, `Asia/Kolkata`, daily-revalidated copyright year), `GreetingOverlay` hydration fix.
-- **Phase 6 (`8a9d64e`):** Agent Mode toggle + Copy/Exit markdown view, `/llms.txt`, `/index.md`, quality audit cleanup.
-- **Pre-PR Cleanup (committed):**
-  - Removed all `[Placeholder]` text and empty frames from `data/projects.ts`, `components/Projects.tsx`, and `app/projects/[slug]/page.tsx`; added `noindex` and sitemap exclusion for project pages lacking `caseStudy`.
-  - Audited `components/JsonLd.tsx`: removed `worksFor`, added `address`, validated JSON output.
-  - Removed `/llms.txt` and `/index.md` from `app/sitemap.ts`; added `<link rel="alternate" type="text/markdown" href=".../index.md">` via `app/layout.tsx` metadata and `X-Robots-Tag: noindex` on `/index.md`.
-  - Made `SITE_URL` overridable via `NEXT_PUBLIC_SITE_URL` (default `https://mdarman.in`).
-  - Deleted unused `components/ui/tooltip.tsx`.
-  - Verified `eslint`, `tsc --noEmit`, `next build`, metadata/OG/canonical/JsonLd, and Lighthouse on production build (`/`: 99/96/100/100, `/projects`: 100/96/100/100, `/projects/9xm-morning`: 100/100/100/69 due to intentional `noindex`).
+- **PR #12 — `feat/portfolio-v2` (merged `44eb768`):**
+  - **Phase 1 (`26cda0a`):** Initial theme tokens, `data/site.ts`, `lib/age.ts`, route scaffolding, `app/not-found.tsx`.
+  - **Phase 2 (`9b6143a`):** 3-state Dynamic Island `Header`, circular View Transition `ThemeToggle`.
+  - **Phase 3 (`985b1cb`):** `GreetingOverlay`, theme-tokened `LinkPreview`, keyboard-pausing `OpenSourcePill`, URL-encoded `SITE_URL` ChatGPT CTA.
+  - **Phase 4 (`5d9ea9a`):** Year-grouped `Experience` timeline, `Projects` Grid/List toggle + `<ViewTransition>` shared-element morph to `/projects/[slug]`, Hero Option 2 (`Frontend Developer`, no experience-length claims).
+  - **Phase 5 (`971bfcb`):** `About` (daily-revalidated age, `"English Honours"`), `Skills` (grouped icon chips, `"Learning / familiar with"`), `Connect` (expandable profile cards), `Footer` (ASCII `"Thank You"`, `Asia/Kolkata`, daily-revalidated copyright year), `GreetingOverlay` hydration fix.
+  - **Phase 6 (`8a9d64e`):** Agent Mode toggle + Copy/Exit markdown view, `/llms.txt`, `/index.md`, quality audit cleanup.
+  - **Pre-PR Cleanup (`9f7f3c2`):** Removed `[Placeholder]` text and empty frames from `data/projects.ts`, `components/Projects.tsx`, `app/projects/[slug]/page.tsx`; added `noindex` and sitemap exclusion for projects lacking `caseStudy`; updated `JsonLd.tsx` (removed `worksFor`, added `address`); added `alternates.types["text/markdown"]` and `X-Robots-Tag: noindex` on `/index.md`; made `SITE_URL` overridable via `NEXT_PUBLIC_SITE_URL`.
+- **PR #13 — `refactor/header-ui-and-config` (merged `df7e72a`):**
+  - Eliminated Dynamic Island expand layout shift, added route hover pill glide, and smoothed spring/magnetic animations (`components/Magnetic.tsx`, `components/Header.tsx`, `components/beui/dynamic-island.tsx`).
+  - Narrowed active themes to 2 (`light`, `dark`); `warm` commented out for potential future use.
+  - Added `@aceternity` and `@skiper-ui` registries to `components.json`.
+- **PR #14 — `feat/theme-personalities` (merged `a062de8`):**
+  - Replaced Studio Stone & Sage with **Drafting Desk** light mode (`#fafaf7`, `#111111`, `#ffd84d` sticky note) and **Blueprint** dark mode (`#0b0c0f`, `#7aa2f7`, cursor-glow grid).
+  - Added 5 local variable fonts in `app/fonts/` (`Geist`, `Geist Mono`, `Bricolage Grotesque`, `Instrument Sans`, `Caveat`) via `next/font/local`.
+  - Added `components/desk/DeskAccents.tsx` and `components/desk/BlueprintGrid.tsx`.
+- **PR #15 — `feat/animations` (merged `46a8b7f`):**
+  - Replaced `/experience` and `/skills` dedicated routes with Home section anchors (`/#experience-section`, `/#skills`); updated `Header`, `Footer`, `sitemap.ts`, and `lib/agent-markdown.ts`.
+  - Added `components/desk/GridLoader.tsx` (`GRID_LOADER_INIT_SCRIPT` + `@number-flow/react`) in `app/layout.tsx`.
+  - Added `skiper26` theme toggle reveal (`variant: "rectangle"`, `start: "top-down"`, `blur: true`), `skiper58` `TextRoll` nav hover, `lucide-animated` icons (`bot-message-square`, `message-circle`, `moon`, `sun`), and `skiper101` border-arrow tooltips (with `components/ui/tooltip.tsx` re-added via `@radix-ui/react-tooltip`).
 
 ## 3. Uncommitted / In-Progress Files
-- Clean working tree on `feat/portfolio-v2`.
+- Updated `doc/v2/log/DECISIONS.md`, `doc/v2/log/HANDOFF.md`, and `doc/v2/log/ISSUES.md` to catch up with PRs #12–#15 (not yet committed).
 
 ## 4. Next Steps (Waiting on User)
-1. Review the draft PR and Vercel preview (set `NEXT_PUBLIC_SITE_URL` on Vercel preview if testing preview URLs for metadata/ChatGPT CTA).
+1. Commit the caught-up log files in `doc/v2/log/` if desired.
 2. Provide project screenshots (`public/projects/<slug>/`) and bullet notes for `9xm-morning`, `Commitopia`, and `Krafon` to populate `caseStudy` sections and remove `noindex`.
 3. Deferred sections for future iterations: Testimonials, Activity, Achievements, Writing, Cursor Trail.
 
 ## 5. Restore Context Commands & Branch
-- **Current branch:** `feat/portfolio-v2`
+- **Current branch:** `develop` (synced with `origin/develop` at `46a8b7f`)
 - **Lint + Typecheck:** `./node_modules/.bin/eslint && ./node_modules/.bin/tsc --noEmit`
 - **Build:** `./node_modules/.bin/next build`
 
@@ -37,3 +44,6 @@
 ## 7. Gotchas
 - `NEXT_PUBLIC_SITE_URL` overrides `SITE_URL` in `data/site.ts` (defaults to `https://mdarman.in`).
 - `/projects/[slug]` returns `noindex` and is excluded from `sitemap.xml` until `project.caseStudy` is populated.
+- The `warm` theme is intentionally commented out in `app/layout.tsx`, `app/globals.css`, and `components/theme/theme-toggle.tsx`.
+- Dedicated `/experience` and `/skills` routes were removed; links now target `/#experience-section` and `/#skills`.
+- `GridLoader` runs on every full page load (unless `prefers-reduced-motion: reduce`) via `GRID_LOADER_INIT_SCRIPT` in `<head>`, and does not replay on client-side navigation.

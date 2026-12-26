@@ -77,3 +77,30 @@ Log of non-obvious architectural, design, and tooling decisions.
   - **Cleanup & PR:** Deleted unused `components/ui/tooltip.tsx`; pushing `feat/portfolio-v2` and opening a draft PR against `develop` only (never touching `main`).
 - **Why:** Keeps public pages free of placeholder text/noindex leaks, ensures accurate structured data, and supports Vercel preview testing.
 - **Alternatives rejected:** Leaving `[Placeholder]` strings in public HTML or keeping `/llms.txt` and `/index.md` in `sitemap.xml`.
+
+## 2026-12-23 — Dynamic Island Refinements, Magnetic Actions & 2-Theme Toggle (PR #13)
+- **Decision:** Refined `components/Header.tsx` and `components/beui/dynamic-island.tsx` to eliminate expand layout shift, add a gliding route hover pill, and smooth spring animations. Added `components/Magnetic.tsx` for magnetic header action buttons. Narrowed active themes from 3 (`light`, `dark`, `warm`) to 2 (`light`, `dark`) by commenting out `warm` in `app/layout.tsx`, `app/globals.css`, and `components/theme/theme-toggle.tsx`. Added `@aceternity` and `@skiper-ui` registries alongside `@beui` in `components.json`.
+- **Why:** Cleaner two-theme contrast between distinct visual modes while keeping `warm` easy to re-enable later, smoother header interactions without layout shift, and registry support for upcoming animated UI components.
+- **Alternatives rejected:** Deleting `warm` theme code outright or keeping three themes active while redesigning visual personalities.
+
+## 2026-12-24 — Theme Personalities (Drafting Desk Light & Blueprint Dark) & Local Fonts (PR #14)
+- **Decision:** Replaced Studio Stone & Sage with two distinct theme personalities in `app/globals.css`:
+  - **Light ("Drafting Desk"):** `#fafaf7` background, `#111111` foreground/border, `#ffd84d` sticky-note accent (`--sticky`), `#d6d3cb` paper dot (`--paper-dot`), `#f1efe8` muted, `#15803d` `--status-open`.
+  - **Dark ("Blueprint"):** `#0b0c0f` background, `#111318` card, `#e8e8e6` foreground, `#7aa2f7` primary/`--bp-accent`, `#262a33` border, `#4ade80` `--status-open`.
+  Loaded 5 local variable fonts via `next/font/local` in `app/layout.tsx` (`Geist`, `Geist Mono`, `Bricolage Grotesque`, `Instrument Sans`, `Caveat`) from `app/fonts/`. Added `components/desk/DeskAccents.tsx` and `components/desk/BlueprintGrid.tsx` (pointer-driven cursor glow in dark mode, gated by `(hover: hover) and (pointer: fine)` and `prefers-reduced-motion`).
+- **Why:** Gives light and dark modes cohesive, memorable personalities with zero external font network requests and accessible reduced-motion fallbacks.
+- **Alternatives rejected:** Keeping near-identical neutral palettes across modes or loading fonts from Google Fonts CDN.
+
+## 2026-12-24 — Replace `/experience` and `/skills` Routes with Home Section Anchors (PR #15)
+- **Decision:** Deleted `app/experience/page.tsx` and `app/skills/page.tsx` and updated `components/Header.tsx`, `components/Footer.tsx`, `app/sitemap.ts`, and `lib/agent-markdown.ts` to link to `/#experience-section` and `/#skills` instead. Dedicated routes are now `/`, `/projects`, `/projects/[slug]`, and `/about`.
+- **Why:** Avoids thin duplicate pages that only mirrored single Home sections while keeping full dedicated pages for `/projects`, `/projects/[slug]`, and `/about`.
+- **Alternatives rejected:** Keeping separate `/experience` and `/skills` wrapper pages that duplicate Home content.
+
+## 2026-12-25 — Skiper-UI Animations, Custom GridLoader & Nav Tooltips (PR #15)
+- **Decision:**
+  - **Page loader:** Replaced the active `GreetingOverlay` mount in `app/layout.tsx` with `components/desk/GridLoader.tsx`. Uses a synchronous inline `<head>` script (`GRID_LOADER_INIT_SCRIPT`) to set `data-loader="pending"` before first paint on full page loads (skipped when `prefers-reduced-motion: reduce`), counts 1→100 with `@number-flow/react`, and does not replay on client-side navigation.
+  - **Theme toggle reveal:** Adopted `skiper26` (`components/ui/skiper-ui/skiper26.tsx`) in `components/theme/theme-toggle.tsx` with `variant: "rectangle"`, `start: "top-down"`, `blur: true` (instant `setTheme` under reduced motion).
+  - **Nav hover & icons:** Added `skiper58` (`TextRoll`) hover animations on nav links and `lucide-animated` icons (`components/ui/bot-message-square.tsx`, `message-circle.tsx`, `moon.tsx`, `sun.tsx`) for email, agent mode, and theme buttons.
+  - **Tooltips:** Re-added `components/ui/tooltip.tsx` (`@radix-ui/react-tooltip`) and added `components/ui/skiper-ui/skiper101.tsx` border-arrow tooltips on header action buttons and theme toggle.
+- **Why:** Delivers cohesive, theme-aware motion (drafting sticky notes in light mode, blueprint monospace comments in dark mode) with reduced-motion guards and no flash before hydration.
+- **Alternatives rejected:** Relying on client-only overlay mounting (causes initial flash) or keeping plain static nav icons without hover feedback/tooltips.
