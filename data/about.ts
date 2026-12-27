@@ -3,14 +3,7 @@ export const about = {
   role: "Frontend Developer",
   location: "Kolkata, India",
   currentlyBuilding: "Commitopia",
-  openSourceRepos: [
-    "portfolio",
-    "crewbase",
-    "linkfolio",
-    "9xm-morning",
-    "learning-in-public",
-    "modern-frontend-extension-pack",
-  ],
+  openSourceRepos: ["learning-in-public"],
 
   birthDate: "2000-05-22",
 
