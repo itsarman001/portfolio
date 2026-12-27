@@ -69,10 +69,10 @@ export function AboutPageContent() {
         </p>
       </header>
 
-      <div className="grid max-w-xl grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-4 sm:gap-5">
+      <div className="grid max-w-2xl grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4">
         {GALLERY.map((item, index) => (
           <motion.figure
-            key={item.src}
+            key={`${item.src}-${index}`}
             initial={reduceMotion ? false : { opacity: 0, y: -20, rotate: 0 }}
             animate={{
               opacity: 1,
