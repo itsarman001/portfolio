@@ -1,7 +1,7 @@
 # Handoff
 
 ## 1. Current Phase & Task
-- **Phase:** Portfolio v2 (Phases 1–6) and subsequent refinements (PRs #12–#15) are all merged into `develop` (`6814744`). `main` remains untouched.
+- **Phase:** Portfolio v2 (Phases 1–6) and subsequent refinements (PRs #12–#17) are merged into `develop`. `main` remains untouched.
 
 ## 2. What's Done / Partly Done
 - **PR #12 — `feat/portfolio-v2` (merged `44eb768`):**
@@ -37,16 +37,26 @@
   - Added `skiper101` bottom tooltips to `components/HeroSocialButtons.tsx` (`Connect on X`, `Connect on LinkedIn`, `See more of my work on GitHub`).
   - Removed unused `public/kolkata-riverfront-in-colour.png` and `public/kolkata-waterfront-vintage-travel-stamp.png` (the `.webp` versions are in use).
 
+- **PR #17 — `feat/projects-animations` (merged `b889e24`):**
+  - Added `components/ScreenshotLightbox.tsx`, `components/TextLink.tsx`, and lightbox transition styles in `app/globals.css`.
+  - Updated `components/Projects.tsx` with animated Grid/List toggle icons, directional vertical glide previews with parallax and vertical dot indicators, `@number-flow/react` star counter, `line-clamp-3` on grid descriptions, and preserved `<ViewTransition>`.
+  - Restored `Crewbase` in `data/projects.ts` and ordered projects: Crewbase, Krafon, Commitopia, 9xm-morning.
+
+- **About Page (2026-12-28, `feat/about-page`):**
+  - Added `components/AboutPageContent.tsx` and updated `app/about/page.tsx` with metadata (`description`, `canonical: "/about"`).
+  - Transparent tilted `<figure>` image gallery (`grid max-w-2xl grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4`, max 4 per row, captions below, `loading="lazy"`, `useReducedMotion()`).
+  - Meta ordered `Role · Location` (no age, no English Honours background); plain-language B2 copy, `At a glance` `<dl>`, and CTA row (`Email me`, `View resume`, `Browse projects`). Home-page `components/About.tsx` left unchanged.
+
 ## 3. Uncommitted / In-Progress Files
 - None.
 
 ## 4. Next Steps (Waiting on User)
-1. Optionally remove unused `@number-flow/react` dependency from `package.json`.
-2. Provide project screenshots (`public/projects/<slug>/`) and bullet notes for `9xm-morning`, `Commitopia`, and `Krafon` to populate `caseStudy` sections and remove `noindex`.
+1. Provide project screenshots (`public/projects/<slug>/`) and bullet notes for `Crewbase`, `Krafon`, `Commitopia`, and `9xm-morning` to populate `caseStudy` sections and remove `noindex`.
+2. Add more personal photos to `GALLERY` in `components/AboutPageContent.tsx` as needed.
 3. Deferred sections for future iterations: Testimonials, Activity, Achievements, Writing, Cursor Trail.
 
 ## 5. Restore Context Commands & Branch
-- **Current branch:** `feat/hero-refinements` (branched from `develop` at `5c23d72`)
+- **Current branch:** `feat/about-page` (branched from `develop` at `b889e24`)
 - **Lint + Typecheck:** `./node_modules/.bin/eslint && ./node_modules/.bin/tsc --noEmit`
 - **Build:** `./node_modules/.bin/next build`
 
