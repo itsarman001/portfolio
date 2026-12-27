@@ -29,6 +29,12 @@
   - Replaced `components/desk/GridLoader.tsx` and deleted unused `components/GreetingOverlay.tsx` with `components/Preloader.tsx` (`PRELOADER_INIT_SCRIPT` + Framer `Simple Preloader` blur-in `"Welcome to my"` / `"Portfolio"` curtain).
   - Simplified pre-hydration CSS in `app/globals.css` to a single `html[data-loader="pending"] body::before` rule.
 
+- **Hero Refinements (2026-12-27, `feat/hero-refinements`):**
+  - Updated `components/Hero.tsx` with `HeroImagePreview`, `EmailCopyLink` (copy icon at `-top-1`), `HeroSocialButtons`, and `skiper40` links (`Link001` for **Wiseboxs Softworks** LinkedIn & **ChatGPT**, `Link000` with `showArrow` for **Crewbase**).
+  - Removed reserved inline space for `skiper40` hover arrows (`left-full -top-[0.1em] ml-[0.1em]`) and aligned `Link001` to `skiperUnderlineClass`.
+  - Updated `components/OpenSourcePill.tsx` to resize dynamically per repo name, animate the whole chip (`layout` + `AnimatePresence mode="popLayout"`), and remove the arrow rotation animation; added `lib/github.ts` star fetching and narrowed `data/about.ts` `openSourceRepos` to `["learning-in-public"]`.
+  - Added concise factual context after **Crewbase** (`", a team access management app,"`) to wrap `"and open sourcing"` onto the next line.
+
 ## 3. Uncommitted / In-Progress Files
 - None.
 
@@ -38,7 +44,7 @@
 3. Deferred sections for future iterations: Testimonials, Activity, Achievements, Writing, Cursor Trail.
 
 ## 5. Restore Context Commands & Branch
-- **Current branch:** `develop` (synced with `origin/develop` at `46a8b7f`)
+- **Current branch:** `feat/hero-refinements` (branched from `develop` at `5c23d72`)
 - **Lint + Typecheck:** `./node_modules/.bin/eslint && ./node_modules/.bin/tsc --noEmit`
 - **Build:** `./node_modules/.bin/next build`
 
