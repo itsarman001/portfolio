@@ -18,7 +18,6 @@ export const About = () => {
 
         <Link
           href="/about"
-          prefetch={true}
           className="group inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-foreground underline decoration-dotted decoration-zinc-400 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:decoration-zinc-600"
         >
           More about me

@@ -42,10 +42,11 @@
   - Updated `components/Projects.tsx` with animated Grid/List toggle icons, directional vertical glide previews with parallax and vertical dot indicators, `@number-flow/react` star counter, `line-clamp-3` on grid descriptions, and preserved `<ViewTransition>`.
   - Restored `Crewbase` in `data/projects.ts` and ordered projects: Crewbase, Krafon, Commitopia, 9xm-morning.
 
-- **About Page (2026-12-28, `feat/about-page`):**
+- **About Page (2026-12-28, PR #18 merged `4f22010`):**
   - Added `components/AboutPageContent.tsx` and updated `app/about/page.tsx` with metadata (`description`, `canonical: "/about"`).
   - Transparent tilted `<figure>` image gallery (`grid max-w-2xl grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4`, max 4 per row, captions below, `loading="lazy"`, `useReducedMotion()`).
-  - Meta ordered `Role · Location` (no age, no English Honours background); plain-language B2 copy, `At a glance` `<dl>`, and CTA row (`Email me`, `View resume`, `Browse projects`). Home-page `components/About.tsx` left unchanged.
+  - Meta ordered `Role · Location` (no age, no English Honours background); plain-language B2 copy, `At a glance` `<dl>`, and CTA row (`Email me`, `View resume`, `Browse projects`).
+  - Trimmed home-page `components/About.tsx` to remove repeated `age · location · role` line, added concise plain-language summary and `More about me →` link to `/about`, using default `partialPrefetching: true` (no explicit `prefetch={true}`).
 
 ## 3. Uncommitted / In-Progress Files
 - None.
@@ -56,7 +57,7 @@
 3. Deferred sections for future iterations: Testimonials, Activity, Achievements, Writing, Cursor Trail.
 
 ## 5. Restore Context Commands & Branch
-- **Current branch:** `feat/about-page` (branched from `develop` at `b889e24`)
+- **Current branch:** `develop` (PRs #17 and #18 merged)
 - **Lint + Typecheck:** `./node_modules/.bin/eslint && ./node_modules/.bin/tsc --noEmit`
 - **Build:** `./node_modules/.bin/next build`
 

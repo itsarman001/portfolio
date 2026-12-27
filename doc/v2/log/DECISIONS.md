@@ -124,3 +124,8 @@ Log of non-obvious architectural, design, and tooling decisions.
   - **About page (`feat/about-page`):** Built `components/AboutPageContent.tsx` and updated `app/about/page.tsx` with a sidefolio-inspired tilted image gallery capped at 4 images per row (`grid-cols-2 md:grid-cols-4`, transparent `<figure>` with caption, `loading="lazy"`, currently 3 local `public/` images). Ordered header meta as `Frontend Developer · Kolkata, India` with age and English Honours background omitted. Rewrote body copy in plain, factual B2 English. Left the home-page `components/About.tsx` section unchanged.
 - **Why:** Keeps the `/about` page concise, relatable, and scannable while using only verified local assets and ready to scale as more photos are added.
 - **Alternatives rejected:** Keeping opaque card borders around gallery images, showing age or English Honours background on `/about`, or pulling external stock photos instead of local assets.
+
+## 2026-12-28 — Home About Summary & Default Prefetching
+- **Decision:** Trimmed the home-page `components/About.tsx` section (removed `age · location · role` line and repeated bio) to a single concrete summary sentence plus a `More about me →` link to `/about`. Removed explicit `prefetch={true}` on that link and kept default Next.js `partialPrefetching: true`.
+- **Why:** Routes are lightweight, so default partial prefetching avoids unnecessary eager full-route fetches while keeping navigation fast.
+- **Alternatives rejected:** Explicit `prefetch={true}` or custom hover `router.prefetch` handlers in `Header.tsx`.
