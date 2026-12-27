@@ -386,7 +386,7 @@ html[data-loader="pending"] body::before {
   z-index: 9999;
 }
 
-/* Atelier-style section entry & native <dialog> lightbox transitions */
+/* Section entry & native <dialog> lightbox transitions */
 @keyframes fade-up {
   from {
     opacity: 0;
