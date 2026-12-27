@@ -1,7 +1,7 @@
 # Handoff
 
 ## 1. Current Phase & Task
-- **Phase:** Portfolio v2 (Phases 1–6) and subsequent refinements (PRs #12–#15) are all merged into `develop` (`46a8b7f`). `main` remains untouched.
+- **Phase:** Portfolio v2 (Phases 1–6) and subsequent refinements (PRs #12–#15) are all merged into `develop` (`6814744`). `main` remains untouched.
 
 ## 2. What's Done / Partly Done
 - **PR #12 — `feat/portfolio-v2` (merged `44eb768`):**
@@ -25,16 +25,28 @@
   - Added `components/desk/GridLoader.tsx` (`GRID_LOADER_INIT_SCRIPT` + `@number-flow/react`) in `app/layout.tsx`.
   - Added `skiper26` theme toggle reveal (`variant: "rectangle"`, `start: "top-down"`, `blur: true`), `skiper58` `TextRoll` nav hover, `lucide-animated` icons (`bot-message-square`, `message-circle`, `moon`, `sun`), and `skiper101` border-arrow tooltips (with `components/ui/tooltip.tsx` re-added via `@radix-ui/react-tooltip`).
 
+- **Unified Preloader (2026-12-26):**
+  - Replaced `components/desk/GridLoader.tsx` and deleted unused `components/GreetingOverlay.tsx` with `components/Preloader.tsx` (`PRELOADER_INIT_SCRIPT` + Framer `Simple Preloader` blur-in `"Welcome to my"` / `"Portfolio"` curtain).
+  - Simplified pre-hydration CSS in `app/globals.css` to a single `html[data-loader="pending"] body::before` rule.
+
+- **Hero Refinements (2026-12-27, `feat/hero-refinements`):**
+  - Updated `components/Hero.tsx` with `HeroImagePreview`, `EmailCopyLink` (copy icon at `-top-1`), `HeroSocialButtons`, and `skiper40` links (`Link001` for **Wiseboxs Softworks** LinkedIn & **ChatGPT**, `Link000` with `showArrow` for **Crewbase**).
+  - Removed reserved inline space for `skiper40` hover arrows (`left-full -top-[0.1em] ml-[0.1em]`) and aligned `Link001` to `skiperUnderlineClass`.
+  - Updated `components/OpenSourcePill.tsx` to resize dynamically per repo name, animate the whole chip (`layout` + `AnimatePresence mode="popLayout"`), and remove the arrow rotation animation; added `lib/github.ts` star fetching and narrowed `data/about.ts` `openSourceRepos` to `["learning-in-public"]`.
+  - Added concise factual context after **Crewbase** (`", a team access management app,"`) to wrap `"and open sourcing"` onto the next line.
+  - Added `skiper101` bottom tooltips to `components/HeroSocialButtons.tsx` (`Connect on X`, `Connect on LinkedIn`, `See more of my work on GitHub`).
+  - Removed unused `public/kolkata-riverfront-in-colour.png` and `public/kolkata-waterfront-vintage-travel-stamp.png` (the `.webp` versions are in use).
+
 ## 3. Uncommitted / In-Progress Files
-- Updated `doc/v2/log/DECISIONS.md`, `doc/v2/log/HANDOFF.md`, and `doc/v2/log/ISSUES.md` to catch up with PRs #12–#15 (not yet committed).
+- None.
 
 ## 4. Next Steps (Waiting on User)
-1. Commit the caught-up log files in `doc/v2/log/` if desired.
+1. Optionally remove unused `@number-flow/react` dependency from `package.json`.
 2. Provide project screenshots (`public/projects/<slug>/`) and bullet notes for `9xm-morning`, `Commitopia`, and `Krafon` to populate `caseStudy` sections and remove `noindex`.
 3. Deferred sections for future iterations: Testimonials, Activity, Achievements, Writing, Cursor Trail.
 
 ## 5. Restore Context Commands & Branch
-- **Current branch:** `develop` (synced with `origin/develop` at `46a8b7f`)
+- **Current branch:** `feat/hero-refinements` (branched from `develop` at `5c23d72`)
 - **Lint + Typecheck:** `./node_modules/.bin/eslint && ./node_modules/.bin/tsc --noEmit`
 - **Build:** `./node_modules/.bin/next build`
 
@@ -46,4 +58,4 @@
 - `/projects/[slug]` returns `noindex` and is excluded from `sitemap.xml` until `project.caseStudy` is populated.
 - The `warm` theme is intentionally commented out in `app/layout.tsx`, `app/globals.css`, and `components/theme/theme-toggle.tsx`.
 - Dedicated `/experience` and `/skills` routes were removed; links now target `/#experience-section` and `/#skills`.
-- `GridLoader` runs on every full page load (unless `prefers-reduced-motion: reduce`) via `GRID_LOADER_INIT_SCRIPT` in `<head>`, and does not replay on client-side navigation.
+- `Preloader` runs on every full page load (unless `prefers-reduced-motion: reduce`) via `PRELOADER_INIT_SCRIPT` in `<head>`, and does not replay on client-side navigation.

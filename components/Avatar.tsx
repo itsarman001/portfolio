@@ -18,7 +18,7 @@ export const MyAvatar = ({ className, asLink = true }: MyAvatarProps) => {
       )}
     >
       <AvatarImage
-        src="/avatar.png"
+        src="/avatar.webp"
         alt={about.name}
         className="rounded-[inherit]"
       />

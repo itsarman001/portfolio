@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import {
-  GRID_LOADER_INIT_SCRIPT,
-  GridLoader,
-} from "@/components/desk/GridLoader";
+import { PRELOADER_INIT_SCRIPT, Preloader } from "@/components/Preloader";
 import {
   AgentModeMain,
   AgentModeProvider,
@@ -135,7 +132,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script
-          dangerouslySetInnerHTML={{ __html: GRID_LOADER_INIT_SCRIPT }}
+          dangerouslySetInnerHTML={{ __html: PRELOADER_INIT_SCRIPT }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
@@ -149,7 +146,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           <BlueprintGrid />
           <AgentModeProvider markdown={agentMarkdown}>
-            <GridLoader />
+            <Preloader />
             <div className="mx-auto w-full px-4 pt-6 sm:pt-12 lg:w-2/3 xl:w-1/2">
               <Header />
               <main className="min-h-lvh">
