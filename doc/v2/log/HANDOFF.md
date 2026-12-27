@@ -34,6 +34,8 @@
   - Removed reserved inline space for `skiper40` hover arrows (`left-full -top-[0.1em] ml-[0.1em]`) and aligned `Link001` to `skiperUnderlineClass`.
   - Updated `components/OpenSourcePill.tsx` to resize dynamically per repo name, animate the whole chip (`layout` + `AnimatePresence mode="popLayout"`), and remove the arrow rotation animation; added `lib/github.ts` star fetching and narrowed `data/about.ts` `openSourceRepos` to `["learning-in-public"]`.
   - Added concise factual context after **Crewbase** (`", a team access management app,"`) to wrap `"and open sourcing"` onto the next line.
+  - Added `skiper101` bottom tooltips to `components/HeroSocialButtons.tsx` (`Connect on X`, `Connect on LinkedIn`, `See more of my work on GitHub`).
+  - Removed unused `public/kolkata-riverfront-in-colour.png` and `public/kolkata-waterfront-vintage-travel-stamp.png` (the `.webp` versions are in use).
 
 ## 3. Uncommitted / In-Progress Files
 - None.
