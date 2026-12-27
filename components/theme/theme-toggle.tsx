@@ -54,9 +54,9 @@ export function ThemeToggle({
   );
 
   const currentTheme: ThemeName = mounted
-    ? ((THEME_ORDER.includes(theme as ThemeName)
+    ? (((THEME_ORDER.includes(theme as ThemeName)
         ? theme
-        : resolvedTheme) as ThemeName) ?? "light"
+        : resolvedTheme) as ThemeName) ?? "light")
     : "light";
 
   const nextTheme = getNextTheme(currentTheme);
