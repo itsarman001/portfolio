@@ -27,10 +27,10 @@ export const Hero = async () => {
       <div className="space-y-6 text-base leading-[1.75] font-normal text-muted-foreground sm:text-lg sm:leading-[1.75]">
         <div className="flex flex-wrap items-center gap-2 pb-1">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-            <span
-              aria-hidden="true"
-              className="size-1.5 shrink-0 rounded-full bg-[var(--status-open)]"
-            />
+            <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--status-open)] opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-[var(--status-open)]" />
+            </span>
             Currently open to work
           </span>
         </div>
@@ -89,7 +89,6 @@ export const Hero = async () => {
             githubBaseUrl={about.social.github}
             starCounts={starCounts}
           />
-          .
         </div>
 
         <p>
