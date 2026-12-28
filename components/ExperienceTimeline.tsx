@@ -299,33 +299,20 @@ export function ExperienceTimeline({
     return () => media.removeEventListener("change", update);
   }, []);
 
-  const updateGlow = useCallback(
-    (clientX: number, clientY: number, rowEl: HTMLElement) => {
-      const rect = rowEl.getBoundingClientRect();
-      const relX = (clientX - rect.left) / Math.max(1, rect.width);
-      const relY = (clientY - rect.top) / Math.max(1, rect.height);
-      rowEl.style.setProperty("--rx", `${(relX * 100).toFixed(1)}%`);
-      rowEl.style.setProperty("--ry", `${(relY * 100).toFixed(1)}%`);
-    },
-    [],
-  );
-
   const handleEnter = useCallback(
     (idx: number, e: PointerEvent<HTMLElement>) => {
       if (!hoverCapable || e.pointerType !== "mouse") return;
       setActiveRow(idx);
-      updateGlow(e.clientX, e.clientY, e.currentTarget);
     },
-    [hoverCapable, updateGlow],
+    [hoverCapable],
   );
 
   const handleMove = useCallback(
     (idx: number, e: PointerEvent<HTMLElement>) => {
       if (!hoverCapable || e.pointerType !== "mouse") return;
       if (activeRow !== idx) setActiveRow(idx);
-      updateGlow(e.clientX, e.clientY, e.currentTarget);
     },
-    [activeRow, hoverCapable, updateGlow],
+    [activeRow, hoverCapable],
   );
 
   const handleFocus = useCallback(
@@ -443,25 +430,6 @@ export function ExperienceTimeline({
                 </span>
               </span>
 
-              {/* Cursor-following radial glow & subtle hover shadow */}
-              <span
-                aria-hidden="true"
-                style={{
-                  background:
-                    "radial-gradient(440px circle at var(--rx, 50%) var(--ry, 50%), color-mix(in oklab, var(--foreground) 7.5%, transparent), transparent 72%)",
-                  WebkitMaskImage:
-                    "linear-gradient(90deg, transparent, #000 8% 92%, transparent), linear-gradient(180deg, transparent, #000 14% 86%, transparent)",
-                  WebkitMaskComposite: "source-in",
-                  maskImage:
-                    "linear-gradient(90deg, transparent, #000 8% 92%, transparent), linear-gradient(180deg, transparent, #000 14% 86%, transparent)",
-                  maskComposite: "intersect",
-                }}
-                className={cn(
-                  "pointer-events-none absolute inset-0 rounded-xl shadow-[0_8px_28px_-12px_color-mix(in_oklab,var(--foreground)_14%,transparent)] transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                  isActive ? "opacity-100" : "opacity-0",
-                )}
-              />
-
               <div
                 className={cn(
                   "relative z-10 transition-[opacity,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
@@ -487,6 +455,10 @@ export function ExperienceTimeline({
                     </span>
                   </div>
 
+                  <p className="text-sm text-muted-foreground">
+                    {item.role} · {item.employment.type}
+                  </p>
+
                   <p className="font-mono text-xs text-muted-foreground">
                     {showYear ? (
                       <span className="mr-2 font-medium text-foreground/75 sm:hidden">
@@ -495,10 +467,6 @@ export function ExperienceTimeline({
                     ) : null}
                     {item.employment.startDate} –{" "}
                     {item.employment.endDate ?? "Present"}
-                  </p>
-
-                  <p className="text-sm text-muted-foreground">
-                    {item.role} · {item.employment.type}
                   </p>
                 </div>
 

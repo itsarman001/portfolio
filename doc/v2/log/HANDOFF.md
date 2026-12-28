@@ -62,7 +62,7 @@
 
 - **Experience Timeline Animation (2026-12-28):**
   - Added `components/ExperienceTimeline.tsx` (pure Tailwind, inspired by `RecordTimeline.tsx`) and wired it into `components/Experience.tsx`.
-  - Features a fading vertical SVG rail that bends `14px` right along cubic Beziers (`evalSmoothOut`) on hover/focus, morphing dot-to-`Building2` circular badge, left-aligned year (`--rail: 72px` on `sm:+`, inline mobile fallback), cursor-following radial glow + soft hover shadow, sibling dim/blur, and reduced-motion/touch guards.
+  - Features a fading vertical SVG rail that bends `14px` right along cubic Beziers (`evalSmoothOut`) on hover/focus, morphing dot-to-`Building2` circular badge, left-aligned year (`--rail: 72px` on `sm:+`, inline mobile fallback), stacked header order (`Company + location` → `Role · type` → `Duration`), clean hover background (no grey tint or shadow), sibling dim/blur, and reduced-motion/touch guards.
 
 ## 3. Uncommitted / In-Progress Files
 - None.
