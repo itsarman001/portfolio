@@ -420,7 +420,7 @@ export function ExperienceTimeline({
                 />
                 <span
                   className={cn(
-                    "desk-chip absolute inset-0 grid place-items-center rounded-full border border-border bg-card text-foreground shadow-sm transition-[transform,opacity,filter] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                    "absolute inset-0 grid place-items-center rounded-full border border-border bg-card text-foreground shadow-sm transition-[transform,opacity,filter] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                     isActive
                       ? "scale-100 opacity-100 blur-0 duration-180"
                       : "scale-[0.32] opacity-0 blur-[3px]",
@@ -442,7 +442,7 @@ export function ExperienceTimeline({
                       href={item.company.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/link inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline decoration-[var(--sticky)] decoration-2 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:decoration-primary/60 dark:decoration-1 dark:hover:decoration-primary"
+                      className="group/link inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline decoration-dotted decoration-zinc-400 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:decoration-zinc-600"
                     >
                       {item.company.name}
                       <ArrowUpRight
@@ -486,7 +486,7 @@ export function ExperienceTimeline({
                   {item.technologies.map((tech) => (
                     <li
                       key={tech}
-                      className="desk-chip rounded-md border border-border bg-card px-2 py-0.5 font-mono text-xs text-muted-foreground"
+                      className="rounded-md border border-border bg-card px-2 py-0.5 font-mono text-xs text-muted-foreground"
                     >
                       {tech}
                     </li>

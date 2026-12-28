@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { Mail } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 
 import { AnimatedTwitterX } from "@/components/animations/twitter-x";
 import { GithubIcon, type GithubIconHandle } from "@/components/ui/github";
@@ -10,6 +10,7 @@ import {
   LinkedinIcon,
   type LinkedinIconHandle,
 } from "@/components/ui/linkedin";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
@@ -17,6 +18,7 @@ import {
 } from "@/components/ui/skiper-ui/skiper101";
 import { about } from "@/data/about";
 import { SITE_TIMEZONE } from "@/data/site";
+import { cn } from "@/lib/utils";
 
 function formatIstTime(): string {
   const formatted = new Intl.DateTimeFormat("en-IN", {
@@ -43,18 +45,36 @@ export function FooterActions() {
     return () => window.clearInterval(id);
   }, []);
 
-  const iconButtonClass =
-    "desk-chip desk-btn-press inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-[transform,box-shadow,background-color,border-color] duration-200 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted";
+  const iconButtonClass = cn(
+    buttonVariants({ variant: "ghost", size: "icon-lg" }),
+    "size-10 shrink-0",
+  );
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2.5">
         <a
           href={`mailto:${about.social.email}`}
-          className="desk-btn-press inline-flex h-10 items-center gap-2 rounded-lg border-[1.5px] border-foreground bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[2px_2px_0_0_var(--foreground)] transition-[transform,box-shadow,background-color] duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border dark:border-border dark:bg-foreground dark:text-background dark:shadow-none dark:hover:bg-foreground/90"
+          className={cn(
+            buttonVariants({ variant: "default", size: "lg" }),
+            "h-10 gap-2 px-4",
+          )}
         >
           <Mail className="size-4" aria-hidden="true" />
           <span>Email Arman</span>
+        </a>
+
+        <a
+          href={about.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            buttonVariants({ variant: "secondary", size: "lg" }),
+            "h-10 gap-2 px-4",
+          )}
+        >
+          <FileText className="size-4" aria-hidden="true" />
+          <span>Resume</span>
         </a>
 
         <Tooltip>

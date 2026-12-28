@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
 
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { buttonVariants } from "@/components/ui/button";
 import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
 
@@ -184,26 +185,35 @@ export function AboutPageContent() {
         </dl>
       </section>
 
-      <div className="flex flex-wrap items-center gap-3 pt-2">
-        <a
-          href={`mailto:${about.social.email}`}
-          className="desk-chip desk-btn-press inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          Email me
-          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-        </a>
+      <div className="flex flex-wrap items-center gap-2.5 pt-2">
         <a
           href={about.resume}
           target="_blank"
           rel="noopener noreferrer"
-          className="desk-chip desk-btn-press inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={cn(
+            buttonVariants({ variant: "default", size: "lg" }),
+            "h-10 gap-1.5 px-4",
+          )}
         >
           <FileText className="size-3.5" aria-hidden="true" />
           View resume
         </a>
+        <a
+          href={`mailto:${about.social.email}`}
+          className={cn(
+            buttonVariants({ variant: "secondary", size: "lg" }),
+            "h-10 gap-1.5 px-4",
+          )}
+        >
+          Email me
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+        </a>
         <Link
           href="/projects"
-          className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "lg" }),
+            "h-10 gap-1 px-3",
+          )}
         >
           Browse projects
           <ArrowUpRight className="size-3.5" aria-hidden="true" />

@@ -134,7 +134,7 @@ export function createLandscapeRenderer(
     ink =
       getComputedStyle(document.documentElement)
         .getPropertyValue("--muted-foreground")
-        .trim() || (dark ? "#9ca3af" : "#5c5a55");
+        .trim() || (dark ? "#a4a4ab" : "#65656c");
   }
   syncPalette();
 

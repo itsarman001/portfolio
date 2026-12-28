@@ -129,7 +129,7 @@ async function ProjectDetailContent({
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline decoration-[var(--sticky)] decoration-2 underline-offset-4 hover:decoration-foreground dark:decoration-primary/70 dark:decoration-1 dark:hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline decoration-dotted decoration-zinc-400 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:decoration-zinc-600"
                     >
                       {link.label}
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -141,7 +141,7 @@ async function ProjectDetailContent({
           </dl>
 
           {project.images.length > 0 ? (
-            <div className="desk-card-static overflow-hidden rounded-xl border border-border bg-card">
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={project.images[0]}
@@ -188,7 +188,7 @@ async function ProjectDetailContent({
               {project.technologies.map((tech) => (
                 <li
                   key={tech}
-                  className="desk-chip rounded-md border border-border bg-card px-2.5 py-1 font-mono text-xs text-foreground"
+                  className="rounded-md border border-border bg-card px-2.5 py-1 font-mono text-xs text-foreground"
                 >
                   {tech}
                 </li>

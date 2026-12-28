@@ -106,9 +106,9 @@ export function ThemeToggle({
           onBlur={stopIconAnimation}
           aria-label={tooltipLabel}
           className={cn(
-            "desk-btn-press inline-flex items-center justify-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
+            "inline-flex items-center justify-center transition-[color,background-color,border-color,transform] duration-150 hover:bg-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
             bordered
-              ? "desk-chip size-9 rounded-full border border-border bg-card/80 text-foreground"
+              ? "size-9 rounded-full border border-border bg-card/85 text-foreground backdrop-blur-sm hover:border-foreground/25"
               : "size-8 rounded-md text-muted-foreground hover:text-foreground",
             className,
           )}

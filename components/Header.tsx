@@ -73,9 +73,9 @@ function ActionButtons({
   const emailIconRef = useRef<MessageCircleIconHandle>(null);
   const botIconRef = useRef<BotMessageSquareHandle>(null);
   const iconButtonClass = cn(
-    "desk-btn-press inline-flex items-center justify-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-muted",
+    "inline-flex items-center justify-center transition-[color,background-color,border-color,transform] duration-150 hover:bg-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
     bordered
-      ? "desk-chip size-9 rounded-full border border-border bg-card/80 text-foreground"
+      ? "size-9 rounded-full border border-border bg-card/85 text-foreground backdrop-blur-sm hover:border-foreground/25"
       : "size-8 rounded-md text-muted-foreground hover:text-foreground",
   );
 
@@ -325,7 +325,7 @@ export const Header = () => {
                     className={cn(
                       "inline-flex items-center whitespace-nowrap rounded-md px-2 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isActive
-                        ? "relative font-medium text-foreground after:absolute after:inset-x-2 after:bottom-0.5 after:h-[2px] after:bg-[var(--sticky)] dark:after:h-px dark:after:bg-primary"
+                        ? "relative font-medium text-foreground after:absolute after:inset-x-2 after:bottom-0.5 after:h-px after:bg-foreground"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >

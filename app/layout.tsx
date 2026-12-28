@@ -7,7 +7,6 @@ import {
   AgentModeProvider,
 } from "@/components/AgentModeProvider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { BlueprintGrid } from "@/components/desk/BlueprintGrid";
 import { JsonLd } from "@/components/JsonLd";
 import { about } from "@/data/about";
 import { buildIndexMarkdown } from "@/lib/agent-markdown";
@@ -45,13 +44,6 @@ const bricolageGrotesque = localFont({
 const instrumentSans = localFont({
   src: "./fonts/instrument-sans/InstrumentSans-Variable.ttf",
   variable: "--font-instrument-sans",
-  weight: "400 700",
-  display: "swap",
-});
-
-const caveat = localFont({
-  src: "./fonts/caveat/Caveat-Variable.ttf",
-  variable: "--font-caveat",
   weight: "400 700",
   display: "swap",
 });
@@ -115,8 +107,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c0f" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -128,7 +120,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${bricolageGrotesque.variable} ${instrumentSans.variable} ${caveat.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${bricolageGrotesque.variable} ${instrumentSans.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -144,7 +136,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          <BlueprintGrid />
           <AgentModeProvider markdown={agentMarkdown}>
             <Preloader />
             <div className="mx-auto w-full px-4 pt-6 sm:pt-12 lg:w-2/3 xl:w-1/2">

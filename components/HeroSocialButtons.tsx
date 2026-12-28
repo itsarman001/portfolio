@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useReducedMotion } from "motion/react";
+import { FileText } from "lucide-react";
 import { GithubIcon, type GithubIconHandle } from "@/components/ui/github";
 import {
   LinkedinIcon,
@@ -17,12 +18,14 @@ import {
 import { cn } from "@/lib/utils";
 
 interface HeroSocialButtonsProps {
+  resumeUrl: string;
   twitterUrl: string;
   linkedinUrl: string;
   githubUrl: string;
 }
 
 export function HeroSocialButtons({
+  resumeUrl,
   twitterUrl,
   linkedinUrl,
   githubUrl,
@@ -32,13 +35,33 @@ export function HeroSocialButtons({
   const linkedinRef = useRef<LinkedinIconHandle>(null);
   const githubRef = useRef<GithubIconHandle>(null);
 
-  const btnClass = cn(
-    buttonVariants({ variant: "outline", size: "lg" }),
+  const primaryBtnClass = cn(
+    buttonVariants({ variant: "default", size: "lg" }),
     "gap-2 px-3.5",
+  );
+
+  const btnClass = cn(
+    buttonVariants({ variant: "ghost", size: "lg" }),
+    "gap-2 px-3",
   );
 
   return (
     <div className="flex flex-wrap items-center gap-3 pt-1">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <a
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={primaryBtnClass}
+          >
+            <FileText className="size-4" aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+        </TooltipTrigger>
+        <TooltipContent side="bottom">View resume</TooltipContent>
+      </Tooltip>
+
       <Tooltip>
         <TooltipTrigger asChild>
           <a

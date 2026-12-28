@@ -131,7 +131,7 @@ export function OpenSourcePill({
                     layout: { type: "spring", stiffness: 380, damping: 32 },
                   }
             }
-            className="desk-chip desk-btn-press relative z-10 inline-flex max-w-full items-stretch overflow-hidden rounded-full border border-border bg-card font-mono text-xs leading-tight text-foreground transition-[transform,box-shadow,background-color] duration-150 sm:text-[13px]"
+            className="relative z-10 inline-flex max-w-full items-stretch overflow-hidden rounded-full border border-border bg-card font-mono text-xs leading-tight text-foreground transition-[border-color,background-color] duration-150 hover:border-foreground/25 sm:text-[13px]"
           >
             <a
               href={`${baseUrl}/${activeRepo}`}
@@ -209,7 +209,7 @@ export function OpenSourcePill({
                 : { type: "spring", stiffness: 320, damping: 28, mass: 0.85 }
             }
             style={{ transformOrigin: "top left" }}
-            className="desk-card-static absolute top-full left-0 z-50 mt-2.5 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card p-1.5 shadow-lg"
+            className="absolute top-full left-0 z-50 mt-2.5 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card/95 p-1.5 shadow-lg backdrop-blur-md"
           >
             <ul
               onMouseLeave={() => setHoveredRepo(null)}

@@ -2,7 +2,6 @@ import { EmailCopyLink } from "@/components/EmailCopyLink";
 import { HeroImagePreview } from "@/components/HeroImagePreview";
 import { HeroSocialButtons } from "@/components/HeroSocialButtons";
 import { OpenSourcePill } from "@/components/OpenSourcePill";
-import { HandArrow, StickyNote } from "@/components/desk/DeskAccents";
 import {
   Link000,
   Link001,
@@ -27,8 +26,13 @@ export const Hero = async () => {
     <section id="hero-section" className="pt-10 pb-8 sm:pt-14">
       <div className="space-y-6 text-base leading-[1.75] font-normal text-muted-foreground sm:text-lg sm:leading-[1.75]">
         <div className="flex flex-wrap items-center gap-2 pb-1">
-          <StickyNote tilt="left">currently open!</StickyNote>
-          <HandArrow className="w-10 rotate-12" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+            <span
+              aria-hidden="true"
+              className="size-1.5 shrink-0 rounded-full bg-[var(--status-open)]"
+            />
+            Currently open to work
+          </span>
         </div>
 
         <div>
@@ -100,6 +104,7 @@ export const Hero = async () => {
         </p>
 
         <HeroSocialButtons
+          resumeUrl={about.resume}
           twitterUrl={about.social.twitter}
           linkedinUrl={about.social.linkedin}
           githubUrl={about.social.github}

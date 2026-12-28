@@ -114,7 +114,7 @@ export function ContributionLandscape({
   );
 
   const [view, setView] = useState<ContributionViewMode>("Terrain");
-  const [palette, setPalette] = useState<ContributionPaletteName>("blue");
+  const [palette, setPalette] = useState<ContributionPaletteName>("monochrome");
   const [selectedIndex, setSelectedIndex] = useState(() =>
     Math.max(0, peak.i),
   );
