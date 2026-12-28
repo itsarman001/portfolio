@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { skills } from "@/data/skills";
+import { cn } from "@/lib/utils";
 
 const CATEGORY_ICON: Record<string, LucideIcon> = {
   Languages: Code2,
@@ -17,11 +18,11 @@ const CATEGORY_ICON: Record<string, LucideIcon> = {
   "Learning / familiar with": Database,
 };
 
-export const Skills = () => {
+export const Skills = ({ className }: { className?: string }) => {
   const visibleSkills = skills.filter((group) => group.visible);
 
   return (
-    <section id="skills" className="py-10">
+    <section id="skills" className={cn("py-10", className)}>
       <SectionHeading>tech stack.</SectionHeading>
 
       <div className="mt-6 space-y-5">

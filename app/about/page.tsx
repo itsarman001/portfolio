@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AboutPageContent } from "@/components/AboutPageContent";
+import { Skills } from "@/components/Skills";
 
 export const metadata: Metadata = {
   title: "About",
@@ -12,5 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutPageContent />;
+  return (
+    <AboutPageContent skillsSlot={<Skills className="max-w-2xl py-2" />} />
+  );
 }

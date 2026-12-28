@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
@@ -48,7 +49,11 @@ const QUICK_FACTS = [
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
-export function AboutPageContent() {
+export function AboutPageContent({
+  skillsSlot,
+}: {
+  skillsSlot?: ReactNode;
+}) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -184,6 +189,8 @@ export function AboutPageContent() {
           ))}
         </dl>
       </section>
+
+      {skillsSlot}
 
       <div className="flex flex-wrap items-center gap-2.5 pt-2">
         <a
