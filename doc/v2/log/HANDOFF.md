@@ -54,6 +54,12 @@
   - Updated `components/Connect.tsx`: removed **GitHub** button (keeping **X**, **LinkedIn**, **Email**), added attached **Email** (`h-[34px]`) + circular **Send** (`size-[34px]`) button pair using `-ml-px` and `.desk-chip-group` in `app/globals.css` so dark-mode border highlights both together on hover/focus.
   - Installed `lucide-animated` `send` (`components/ui/send.tsx`) and `useanimations` `twitter-x` (`components/animations/twitter-x.tsx`, `components/use-animation.tsx`); switched **LinkedIn** to animated `components/ui/linkedin.tsx` and wired `AnimatedTwitterX`'s `render` prop so hovering anywhere on the **X** button replays the animation.
 
+- **Hero, Projects List & Merged Footer (2026-12-28):**
+  - Changed the `<p>` wrapper around `<OpenSourcePill>` in `components/Hero.tsx` to `<div>` to fix nested `<div>`/`<ul>` hydration warnings.
+  - Split the active chip in `components/OpenSourcePill.tsx` into a repo-name GitHub link (`<a>`) and a separate chevron dropdown toggle (`<button>`) with no divider.
+  - Updated `ListProjectRow` in `components/Projects.tsx` to expand the summary (`line-clamp-none`) on hover/focus.
+  - Merged `components/Connect.tsx` into `components/Footer.tsx` + new `components/FooterActions.tsx` (left-aligned `Let's work together`, `Email Arman` `mailto:` button, animated GitHub/LinkedIn/X icon buttons with tooltips, live 24-hour `Kolkata, West Bengal · HH:mm IST` status clock, footer routes replacing copyright, `Back to top ↑`, no border separators). Removed `<Connect />` from `app/page.tsx` and deleted `components/Connect.tsx`. WhatsApp button pending user's number/URL.
+
 ## 3. Uncommitted / In-Progress Files
 - None.
 

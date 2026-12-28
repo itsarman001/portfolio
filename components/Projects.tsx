@@ -550,7 +550,12 @@ function ListProjectRow({
                   </span>
                 ) : null}
               </h3>
-              <p className="mt-1 line-clamp-2 text-sm text-pretty text-muted-foreground">
+              <p
+                className={cn(
+                  "mt-1 text-sm text-pretty text-muted-foreground",
+                  hovered ? "line-clamp-none" : "line-clamp-2",
+                )}
+              >
                 {project.description}
               </p>
             </div>

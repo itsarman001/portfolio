@@ -31,7 +31,7 @@ export const Hero = async () => {
           <HandArrow className="w-10 rotate-12" />
         </div>
 
-        <p>
+        <div>
           Hi, I&apos;m{" "}
           <HeroImagePreview
             label={about.name}
@@ -86,7 +86,7 @@ export const Hero = async () => {
             starCounts={starCounts}
           />
           .
-        </p>
+        </div>
 
         <p>
           Email me at <EmailCopyLink email={about.social.email} />, or ask{" "}

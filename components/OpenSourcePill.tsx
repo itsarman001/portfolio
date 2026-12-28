@@ -110,21 +110,9 @@ export function OpenSourcePill({
 
         {/* Active front chip */}
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.button
+          <motion.span
             key={activeRepo}
-            ref={triggerRef}
             layout
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
-            aria-expanded={menuOpen}
-            aria-haspopup="menu"
-            aria-label={
-              activeStars !== null
-                ? `Open-source repositories (showing ${activeRepo}, ${activeStars} stars)`
-                : `Open-source repositories (showing ${activeRepo})`
-            }
             initial={
               reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }
             }
@@ -143,25 +131,48 @@ export function OpenSourcePill({
                     layout: { type: "spring", stiffness: 380, damping: 32 },
                   }
             }
-            className="desk-chip desk-btn-press relative z-10 inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-xs leading-tight text-foreground transition-[transform,box-shadow,background-color] duration-150 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:hover:bg-muted sm:text-[13px]"
+            className="desk-chip desk-btn-press relative z-10 inline-flex max-w-full items-stretch overflow-hidden rounded-full border border-border bg-card font-mono text-xs leading-tight text-foreground transition-[transform,box-shadow,background-color] duration-150 sm:text-[13px]"
           >
-            <span className="truncate">{activeRepo}</span>
+            <a
+              href={`${baseUrl}/${activeRepo}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onFocus={() => setPaused(true)}
+              onBlur={() => setPaused(false)}
+              aria-label={
+                activeStars !== null
+                  ? `Open ${activeRepo} on GitHub (${activeStars} stars)`
+                  : `Open ${activeRepo} on GitHub`
+              }
+              className="inline-flex min-w-0 items-center gap-1.5 py-0.5 pl-2.5 pr-1.5 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring dark:hover:bg-muted"
+            >
+              <span className="truncate">{activeRepo}</span>
 
-            {activeStars !== null ? (
-              <span
-                aria-hidden="true"
-                className="inline-flex shrink-0 items-center gap-0.5 text-muted-foreground tabular-nums"
-              >
-                <Star className="size-3" />
-                <span>{formatStarCount(activeStars)}</span>
-              </span>
-            ) : null}
+              {activeStars !== null ? (
+                <span
+                  aria-hidden="true"
+                  className="inline-flex shrink-0 items-center gap-0.5 text-muted-foreground tabular-nums"
+                >
+                  <Star className="size-3" />
+                  <span>{formatStarCount(activeStars)}</span>
+                </span>
+              ) : null}
+            </a>
 
-            <ChevronsUpDown
-              className="size-3.5 shrink-0 text-muted-foreground"
-              aria-hidden="true"
-            />
-          </motion.button>
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              onFocus={() => setPaused(true)}
+              onBlur={() => setPaused(false)}
+              aria-expanded={menuOpen}
+              aria-haspopup="menu"
+              aria-label="Show open-source repositories"
+              className="inline-flex shrink-0 cursor-pointer items-center justify-center py-0.5 pl-1 pr-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring dark:hover:bg-muted"
+            >
+              <ChevronsUpDown className="size-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          </motion.span>
         </AnimatePresence>
       </motion.span>
 

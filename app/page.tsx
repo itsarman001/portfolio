@@ -3,7 +3,6 @@ import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
-import { Connect } from "@/components/Connect";
 
 export default function Home() {
   return (
@@ -13,7 +12,6 @@ export default function Home() {
       <Experience />
       <Projects />
       <Skills />
-      <Connect />
     </>
   );
 }
