@@ -9,10 +9,7 @@ import {
   BotMessageSquareIcon,
   type BotMessageSquareHandle,
 } from "@/components/ui/bot-message-square";
-import {
-  MessageCircleIcon,
-  type MessageCircleIconHandle,
-} from "@/components/ui/message-circle";
+import { SendIcon, type SendIconHandle } from "@/components/ui/send";
 import { MyAvatar } from "@/components/Avatar";
 import { useAgentMode } from "@/components/AgentModeProvider";
 import { Magnetic } from "@/components/Magnetic";
@@ -21,6 +18,7 @@ import {
   DynamicIslandView,
 } from "@/components/beui/dynamic-island";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
@@ -34,7 +32,6 @@ const TOP_BAR_ROUTES = [
   { label: "Experience", fullLabel: "Experience", href: "/#experience-section" },
   { label: "Projects", fullLabel: "Projects", href: "/projects" },
   { label: "About", fullLabel: "About", href: "/about" },
-  { label: "Skills", fullLabel: "Skills", href: "/#skills" },
 ] as const;
 
 const ISLAND_ROUTES = [
@@ -42,14 +39,14 @@ const ISLAND_ROUTES = [
   { label: "Experience", href: "/#experience-section" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Skills", href: "/#skills" },
+  { label: "Stats", href: "/#stats" },
 ] as const;
 
 const SCROLL_SECTIONS = [
   { id: "about-me", label: "About" },
   { id: "experience-section", label: "Experience" },
   { id: "projects-section", label: "Projects" },
-  { id: "skills", label: "Skills" },
+  { id: "stats", label: "Stats" },
 ] as const;
 
 const COLLAPSE_THRESHOLD = 100;
@@ -70,8 +67,9 @@ function ActionButtons({
 }) {
   const { agentMode, toggleAgentMode } = useAgentMode();
   const reduceMotion = useReducedMotion();
-  const emailIconRef = useRef<MessageCircleIconHandle>(null);
+  const emailIconRef = useRef<SendIconHandle>(null);
   const botIconRef = useRef<BotMessageSquareHandle>(null);
+  const [contactHovered, setContactHovered] = useState(false);
   const iconButtonClass = cn(
     "inline-flex items-center justify-center transition-[color,background-color,border-color,transform] duration-150 hover:bg-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
     bordered
@@ -97,31 +95,59 @@ function ActionButtons({
           <TooltipTrigger asChild>
             <a
               href={`mailto:${about.social.email}`}
-              aria-label="Connect with email"
+              aria-label={bordered ? "Connect with email" : "Contact via email"}
               onMouseEnter={() => {
+                setContactHovered(true);
                 if (!reduceMotion) emailIconRef.current?.startAnimation();
               }}
-              onMouseLeave={() => emailIconRef.current?.stopAnimation()}
+              onMouseLeave={() => {
+                setContactHovered(false);
+                emailIconRef.current?.stopAnimation();
+              }}
               onFocus={() => {
+                setContactHovered(true);
                 if (!reduceMotion) emailIconRef.current?.startAnimation();
               }}
-              onBlur={() => emailIconRef.current?.stopAnimation()}
-              className={iconButtonClass}
+              onBlur={() => {
+                setContactHovered(false);
+                emailIconRef.current?.stopAnimation();
+              }}
+              className={
+                bordered
+                  ? iconButtonClass
+                  : cn(
+                      buttonVariants({ variant: "secondary", size: "default" }),
+                      "px-2.5 text-muted-foreground hover:text-foreground",
+                    )
+              }
             >
-              <MessageCircleIcon
+              {!bordered ? (
+                <TextRoll center hovered={contactHovered}>
+                  Contact
+                </TextRoll>
+              ) : null}
+              <SendIcon
                 ref={emailIconRef}
-                size={16}
+                size={15}
                 className="inline-flex items-center justify-center"
                 aria-hidden="true"
               />
             </a>
           </TooltipTrigger>
           <TooltipContent side={vertical ? "right" : "bottom"}>
-            Connect with email
+            {bordered ? "Connect with email" : about.social.email}
           </TooltipContent>
         </Tooltip>
       </Magnetic>
-      <Magnetic layout>
+      <div
+        role="group"
+        aria-label="Display controls"
+        className={cn(
+          "inline-flex items-center overflow-hidden border border-border bg-card/85",
+          vertical ? "flex-col" : "flex-row",
+          bordered ? "rounded-full backdrop-blur-sm" : "rounded-lg",
+        )}
+      >
         <Tooltip>
           <TooltipTrigger asChild>
             <button
@@ -141,10 +167,9 @@ function ActionButtons({
               onBlur={() => botIconRef.current?.stopAnimation()}
               className={cn(
                 iconButtonClass,
-                agentMode &&
-                  (bordered
-                    ? "border-primary bg-muted text-foreground ring-1 ring-primary"
-                    : "bg-muted text-foreground"),
+                "rounded-none border-0 bg-transparent focus-visible:ring-inset",
+                bordered ? "size-9 text-foreground" : "size-8",
+                agentMode && "bg-muted text-foreground",
               )}
             >
               <BotMessageSquareIcon
@@ -159,13 +184,22 @@ function ActionButtons({
             {agentMode ? "Exit agent mode" : "Agent mode for AI agent"}
           </TooltipContent>
         </Tooltip>
-      </Magnetic>
-      <Magnetic layout>
-        <ThemeToggle
-          bordered={bordered}
-          tooltipSide={vertical ? "right" : "bottom"}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "shrink-0 bg-border",
+            vertical ? "h-px w-full" : "w-px self-stretch",
+          )}
         />
-      </Magnetic>
+        <ThemeToggle
+          bordered={false}
+          tooltipSide={vertical ? "right" : "bottom"}
+          className={cn(
+            "rounded-none focus-visible:ring-inset",
+            bordered ? "size-9 text-foreground" : "size-8",
+          )}
+        />
+      </div>
     </motion.div>
   );
 }
@@ -201,6 +235,18 @@ export const Header = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!islandExpanded) return;
+
+    const collapseOnScroll = () => {
+      setHoveredRoute(null);
+      setIslandExpanded(false);
+    };
+
+    window.addEventListener("scroll", collapseOnScroll, { passive: true });
+    return () => window.removeEventListener("scroll", collapseOnScroll);
+  }, [islandExpanded]);
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -410,26 +456,27 @@ export const Header = () => {
                 }
               >
                 <DynamicIslandView id="expanded" className="p-4.5">
-                  <div className="flex items-start gap-4.5 sm:gap-6">
-                    <div className="flex shrink-0 flex-col gap-2.5">
+                  <div className="grid grid-cols-[auto_auto] grid-rows-[repeat(5,2rem)] items-center gap-x-5 gap-y-1.5 sm:gap-x-6">
+                    <div className="relative col-start-1 row-span-5 row-start-1 h-full w-[130px]">
                       <MyAvatar
                         asLink={false}
-                        className="size-[98px] rounded-2xl after:rounded-2xl"
+                        className="size-[130px] rounded-2xl after:rounded-2xl"
                       />
-                      <div className="space-y-0.5">
-                        <p className="whitespace-nowrap text-base font-semibold tracking-tight text-foreground">
-                          {about.name}
-                        </p>
-                        <p className="whitespace-nowrap text-xs text-muted-foreground">
-                          {about.role}
-                        </p>
-                      </div>
+                      <p className="absolute top-[149px] left-0 -translate-y-1/2 whitespace-nowrap text-base leading-none font-semibold tracking-tight text-foreground">
+                        {about.name}
+                      </p>
+                      <p className="absolute top-[168px] left-0 -translate-y-1/2 whitespace-nowrap text-xs leading-none text-muted-foreground">
+                        {about.role}
+                      </p>
                     </div>
 
-                    <nav aria-label="Island navigation" className="shrink-0">
+                    <nav
+                      aria-label="Island navigation"
+                      className="col-start-2 row-span-5 row-start-1 grid shrink-0 grid-rows-subgrid"
+                    >
                       <ul
                         onMouseLeave={() => setHoveredRoute(null)}
-                        className="flex flex-col gap-1.5"
+                        className="row-span-5 grid grid-rows-subgrid"
                       >
                         {ISLAND_ROUTES.map((route, idx) => {
                           const isSectionLink = route.href.startsWith("/#");

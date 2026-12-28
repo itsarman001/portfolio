@@ -21,7 +21,7 @@ export function buildLlmsTxt(age: number): string {
     `- [Experience](${SITE_URL}/#experience-section): Work history`,
     `- [Projects](${SITE_URL}/projects): Selected work`,
     `- [About](${SITE_URL}/about): Background and age`,
-    `- [Skills](${SITE_URL}/#skills): Tech stack`,
+    `- [Stats](${SITE_URL}/#stats): Tech stack`,
     "",
     "## Selected Projects",
     ...visibleProjects.map((project) => {

@@ -9,7 +9,7 @@ const FOOTER_ROUTES = [
   { label: "Experience", href: "/#experience-section" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Skills", href: "/#skills" },
+  { label: "Stats", href: "/#stats" },
 ] as const;
 
 export const Footer = () => {
