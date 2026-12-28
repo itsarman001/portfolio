@@ -481,9 +481,23 @@ function GridProjectCard({
           ) : null}
         </div>
 
-        <p className="line-clamp-3 px-0.5 text-sm text-pretty text-muted-foreground">
-          {project.description}
-        </p>
+        <div className="relative px-0.5">
+          <p className="line-clamp-3 text-sm leading-5 text-pretty text-muted-foreground">
+            {project.description}
+          </p>
+          <span className="absolute right-0.5 bottom-0 inline-flex items-baseline bg-linear-to-l from-background from-75% to-transparent pl-8 text-sm leading-5">
+            <span aria-hidden="true" className="mr-1 text-muted-foreground">
+              ...
+            </span>
+            <TextLink
+              href={href}
+              className="font-medium text-foreground/85 hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Read more
+              <span className="sr-only"> about {project.name}</span>
+            </TextLink>
+          </span>
+        </div>
       </motion.article>
     </ViewTransition>
   );

@@ -1,4 +1,4 @@
-import { ViewTransition } from "react";
+import { Suspense, ViewTransition } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,9 +37,33 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectDetailPage({
+function ProjectDetailFallback() {
+  return (
+    <div aria-hidden="true" className="space-y-10 animate-pulse">
+      <div className="space-y-6">
+        <div className="space-y-2.5">
+          <div className="h-9 w-48 rounded-md bg-muted" />
+          <div className="h-5 w-full max-w-xl rounded-md bg-muted" />
+          <div className="h-5 w-3/4 max-w-md rounded-md bg-muted" />
+        </div>
+        <div className="divide-y divide-border border-y border-border">
+          {[0, 1, 2].map((idx) => (
+            <div key={idx} className="flex items-center justify-between py-2.5">
+              <div className="h-4 w-16 rounded bg-muted" />
+              <div className="h-4 w-28 rounded bg-muted" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function ProjectDetailContent({
   params,
-}: PageProps<"/projects/[slug]">) {
+}: {
+  params: PageProps<"/projects/[slug]">["params"];
+}) {
   const { slug } = await params;
   const project = projects.find((item) => item.id === slug);
 
@@ -64,17 +88,7 @@ export default async function ProjectDetailPage({
 
   return (
     <ViewTransition name={`project-${project.id}`}>
-      <article className="py-10 space-y-10">
-        <div>
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
-            Projects
-          </Link>
-        </div>
-
+      <div className="space-y-10">
         <header className="space-y-6">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -182,7 +196,29 @@ export default async function ProjectDetailPage({
             </ul>
           </section>
         </div>
-      </article>
+      </div>
     </ViewTransition>
+  );
+}
+
+export default function ProjectDetailPage({
+  params,
+}: PageProps<"/projects/[slug]">) {
+  return (
+    <article className="py-10 space-y-10">
+      <div>
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          Projects
+        </Link>
+      </div>
+
+      <Suspense fallback={<ProjectDetailFallback />}>
+        <ProjectDetailContent params={params} />
+      </Suspense>
+    </article>
   );
 }

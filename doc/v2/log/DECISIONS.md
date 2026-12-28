@@ -129,3 +129,11 @@ Log of non-obvious architectural, design, and tooling decisions.
 - **Decision:** Trimmed the home-page `components/About.tsx` section (removed `age · location · role` line and repeated bio) to a single concrete summary sentence plus a `More about me →` link to `/about`. Removed explicit `prefetch={true}` on that link and kept default Next.js `partialPrefetching: true`.
 - **Why:** Routes are lightweight, so default partial prefetching avoids unnecessary eager full-route fetches while keeping navigation fast.
 - **Alternatives rejected:** Explicit `prefetch={true}` or custom hover `router.prefetch` handlers in `Header.tsx`.
+
+## 2026-12-28 — Projects Inline Read More, Instant Nav Suspense & Connect Animated Buttons
+- **Decision:**
+  - **Projects:** Rendered `... Read more` inline at the bottom-right baseline of `line-clamp-3` grid summaries via a gradient fade (`bg-linear-to-l from-background`) instead of placing it on a separate line below.
+  - **Instant navigation:** Extracted `ProjectDetailContent` and wrapped `await params` in `<Suspense fallback={<ProjectDetailFallback />}>` inside `app/projects/[slug]/page.tsx` while keeping the static `Projects` back link outside the boundary.
+  - **Connect section:** Removed **GitHub** (kept **X**, **LinkedIn**, **Email**), paired **Email** (`h-[34px] rounded-lg`) flush with a circular **Send** icon link (`size-[34px] rounded-full`, `-ml-px`), added `.desk-chip-group:hover .desk-chip` / `:focus-within` in `app/globals.css` to override `html.dark .desk-chip` specificity so both parts highlight together, and used animated icons (`useanimations` `twitter-x` via `render` prop so full-button hover triggers replay, `components/ui/linkedin.tsx`, and `lucide-animated` `send`).
+- **Why:** Keeps clamped cards scannable without extra line height, satisfies Next.js 16 `cacheComponents` / `partialPrefetching` instant navigation checks, and makes Connect hover states and icon motion cohesive.
+- **Alternatives rejected:** Putting `Read more` inside the `line-clamp-3` `<p>` (clipped away on overflow), `export const instant = false` on `/projects/[slug]`, and `aspect-square self-stretch` on the circular `Send` button (collapsed to icon width in flex).

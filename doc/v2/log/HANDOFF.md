@@ -48,6 +48,12 @@
   - Meta ordered `Role · Location` (no age, no English Honours background); plain-language B2 copy, `At a glance` `<dl>`, and CTA row (`Email me`, `View resume`, `Browse projects`).
   - Trimmed home-page `components/About.tsx` to remove repeated `age · location · role` line, added concise plain-language summary and `More about me →` link to `/about`, using default `partialPrefetching: true` (no explicit `prefetch={true}`).
 
+- **Projects Read More, Instant Nav & Connect Refinements (2026-12-28):**
+  - Added inline `... Read more` link on the third line of `line-clamp-3` project summaries in `components/Projects.tsx` grid view (`bg-linear-to-l from-background`), linking to `/projects/[slug]` with screen-reader context.
+  - Wrapped `await params` content in `<Suspense fallback={<ProjectDetailFallback />}>` inside `app/projects/[slug]/page.tsx` to satisfy Next.js instant navigation validation.
+  - Updated `components/Connect.tsx`: removed **GitHub** button (keeping **X**, **LinkedIn**, **Email**), added attached **Email** (`h-[34px]`) + circular **Send** (`size-[34px]`) button pair using `-ml-px` and `.desk-chip-group` in `app/globals.css` so dark-mode border highlights both together on hover/focus.
+  - Installed `lucide-animated` `send` (`components/ui/send.tsx`) and `useanimations` `twitter-x` (`components/animations/twitter-x.tsx`, `components/use-animation.tsx`); switched **LinkedIn** to animated `components/ui/linkedin.tsx` and wired `AnimatedTwitterX`'s `render` prop so hovering anywhere on the **X** button replays the animation.
+
 ## 3. Uncommitted / In-Progress Files
 - None.
 

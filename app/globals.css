@@ -292,7 +292,9 @@ html.dark .desk-chip {
 }
 
 html.dark a.desk-chip:hover,
-html.dark button.desk-chip:hover {
+html.dark button.desk-chip:hover,
+html.dark .desk-chip-group:hover .desk-chip,
+html.dark .desk-chip-group:focus-within .desk-chip {
   border-color: #7aa2f7;
 }
 
