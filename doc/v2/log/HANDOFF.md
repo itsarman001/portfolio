@@ -64,6 +64,11 @@
   - Added `components/ExperienceTimeline.tsx` (pure Tailwind, inspired by `RecordTimeline.tsx`) and wired it into `components/Experience.tsx`.
   - Features a fading vertical SVG rail that bends `14px` right along cubic Beziers (`evalSmoothOut`) on hover/focus, morphing dot-to-`Building2` circular badge, left-aligned year (`--rail: 72px` on `sm:+`, inline mobile fallback), stacked header order (`Company + location` → `Role · type` → `Duration`), clean hover background (no grey tint or shadow), sibling dim/blur, and reduced-motion/touch guards.
 
+- **GitHub Contributions Landscape (2026-12-28):**
+  - Added live server-side fetching (`lib/githubCalendar.ts`, `lib/githubStats.ts` with `"use cache"` + `cacheLife("hours")`, GraphQL with `GITHUB_TOKEN` or public calendar HTML fallback, and `app/api/github/contributions/route.ts`).
+  - Added Canvas 2D morphing renderer (`components/github-contributions/`: `types.ts`, `calendar.ts`, `terrainCamera.ts`, `landscapeRenderer.ts`, `ContributionLandscape.tsx`) supporting **Terrain**, **Calendar**, and **Weekly** modes, drag-to-orbit, pinch-zoom, keyboard navigation, 5 light/dark-aware palettes, and `Less / More` legend. No Peak day button.
+  - Wired `components/GithubContributions.tsx` (`<Suspense>` skeleton, `{total} contributions` headline with `start – end · X active days · @username ↗`, no section heading) into `app/page.tsx` between `<Skills />` and `<Footer />`.
+
 ## 3. Uncommitted / In-Progress Files
 - None.
 
