@@ -477,7 +477,7 @@ export function ExperienceTimeline({
                 ) : null}
 
                 <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-muted-foreground">
-                  {item.responsibilities.slice(0, 3).map((task) => (
+                  {item.responsibilities.map((task) => (
                     <li key={task}>{task}</li>
                   ))}
                 </ul>

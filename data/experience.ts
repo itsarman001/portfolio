@@ -19,18 +19,14 @@ export const experiences = [
     },
 
     summary:
-      "Frontend Developer building live SaaS, project management, and ed-tech web applications across Vue 3, Nuxt 4, and TypeScript.",
+      "Nearly two years building production web apps with Vue 3, Nuxt 4, and TypeScript.",
 
     responsibilities: [
-      "Contributed to multiple live products across different domains: a project management SaaS, a social media platform, and an ed-tech platform with student-facing and admin-facing applications.",
-      "Contributed to Krafon, an AI-powered social media management SaaS, building scheduling and publishing features across Facebook, Instagram, Threads, LinkedIn, and YouTube with Vue 3 and Nuxt 4.",
-      "Built a user activity tracking table from the ground up, covering API integration, virtual scrolling, and frontend state management.",
-      "Delivered a reporting filter panel end-to-end across 7 tasks within a single sprint.",
-      "Built an associate panel module from scratch, including confirmation dialogs, division validation UI, and input field interactions.",
-      "Built a multi-step user onboarding flow with step transitions, instructional popups, and account setup screens across multiple iterations.",
-      "Diagnosed and resolved a critical reactive data sync issue in a messaging module, traced to decoupled component state.",
-      "Delivered full features end-to-end within sprint cycles, from UI implementation to API integration and QA handoff.",
-      "Collaborated daily with backend engineers, QA, and product managers through structured status updates and PR references.",
+      "Shipping across multiple live domains: a project management SaaS, an ed-tech platform (student and admin apps), and Krafon, an AI social media tool.",
+      "Building multi-platform scheduling and publishing workflows across Facebook, Instagram, Threads, LinkedIn, and YouTube.",
+      "Handling data-heavy, stateful UI like virtual-scrolling tables, layered filters, and validated admin forms wired to REST APIs.",
+      "Debugging reactive state in production, including tracing a messaging sync failure back to decoupled component state.",
+      "Iterating on user flows from feedback and carrying work from UI through QA handoff with backend and product teams.",
     ],
 
     technologies: [
