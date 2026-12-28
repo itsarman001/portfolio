@@ -60,6 +60,10 @@
   - Updated `ListProjectRow` in `components/Projects.tsx` to expand the summary (`line-clamp-none`) on hover/focus.
   - Merged `components/Connect.tsx` into `components/Footer.tsx` + new `components/FooterActions.tsx` (left-aligned `Let's work together`, `Email Arman` `mailto:` button, animated GitHub/LinkedIn/X icon buttons with tooltips, live 24-hour `Kolkata, West Bengal · HH:mm IST` status clock, footer routes replacing copyright, `Back to top ↑`, no border separators). Removed `<Connect />` from `app/page.tsx` and deleted `components/Connect.tsx`. WhatsApp button pending user's number/URL.
 
+- **Experience Timeline Animation (2026-12-28):**
+  - Added `components/ExperienceTimeline.tsx` (pure Tailwind, inspired by `RecordTimeline.tsx`) and wired it into `components/Experience.tsx`.
+  - Features a fading vertical SVG rail that bends `14px` right along cubic Beziers (`evalSmoothOut`) on hover/focus, morphing dot-to-`Building2` circular badge, left-aligned year (`--rail: 72px` on `sm:+`, inline mobile fallback), cursor-following radial glow + soft hover shadow, sibling dim/blur, and reduced-motion/touch guards.
+
 ## 3. Uncommitted / In-Progress Files
 - None.
 
