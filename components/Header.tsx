@@ -79,6 +79,123 @@ function ActionButtons({
       : "size-8 rounded-md text-muted-foreground hover:text-foreground",
   );
 
+  const contactButton = (
+    <Magnetic layout>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <a
+            href={`mailto:${about.social.email}`}
+            aria-label={bordered ? "Connect with email" : "Contact via email"}
+            onMouseEnter={() => {
+              setContactHovered(true);
+              if (!reduceMotion) emailIconRef.current?.startAnimation();
+            }}
+            onMouseLeave={() => {
+              setContactHovered(false);
+              emailIconRef.current?.stopAnimation();
+            }}
+            onFocus={() => {
+              setContactHovered(true);
+              if (!reduceMotion) emailIconRef.current?.startAnimation();
+            }}
+            onBlur={() => {
+              setContactHovered(false);
+              emailIconRef.current?.stopAnimation();
+            }}
+            className={
+              bordered
+                ? iconButtonClass
+                : cn(
+                    buttonVariants({ variant: "secondary", size: "default" }),
+                    "px-2.5 text-muted-foreground hover:text-foreground",
+                  )
+            }
+          >
+            {!bordered ? (
+              <TextRoll center hovered={contactHovered}>
+                Contact
+              </TextRoll>
+            ) : null}
+            <SendIcon
+              ref={emailIconRef}
+              size={15}
+              className="inline-flex items-center justify-center"
+              aria-hidden="true"
+            />
+          </a>
+        </TooltipTrigger>
+        <TooltipContent side={vertical ? "right" : "bottom"}>
+          {bordered ? "Connect with email" : about.social.email}
+        </TooltipContent>
+      </Tooltip>
+    </Magnetic>
+  );
+
+  const displayControls = (
+    <div
+      role="group"
+      aria-label="Display controls"
+      className={cn(
+        "inline-flex items-center overflow-hidden border border-border bg-card/85",
+        vertical ? "flex-col" : "flex-row",
+        bordered ? "rounded-full backdrop-blur-sm" : "rounded-lg",
+      )}
+    >
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button
+            type="button"
+            onClick={toggleAgentMode}
+            aria-pressed={agentMode}
+            aria-label={
+              agentMode ? "Exit agent mode" : "Agent mode for AI agent"
+            }
+            onMouseEnter={() => {
+              if (!reduceMotion) botIconRef.current?.startAnimation();
+            }}
+            onMouseLeave={() => botIconRef.current?.stopAnimation()}
+            onFocus={() => {
+              if (!reduceMotion) botIconRef.current?.startAnimation();
+            }}
+            onBlur={() => botIconRef.current?.stopAnimation()}
+            className={cn(
+              iconButtonClass,
+              "rounded-none border-0 bg-transparent focus-visible:ring-inset",
+              bordered ? "size-9 text-foreground" : "size-8",
+              agentMode && "bg-muted text-foreground",
+            )}
+          >
+            <BotMessageSquareIcon
+              ref={botIconRef}
+              size={16}
+              className="inline-flex items-center justify-center"
+              aria-hidden="true"
+            />
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side={vertical ? "right" : "bottom"}>
+          {agentMode ? "Exit agent mode" : "Agent mode for AI agent"}
+        </TooltipContent>
+      </Tooltip>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "shrink-0 bg-border",
+          vertical ? "h-px w-full" : "w-px self-stretch",
+        )}
+      />
+      <ThemeToggle
+        bordered={false}
+        tooltipSide={vertical ? "right" : "bottom"}
+        enableShortcut={enableThemeShortcut}
+        className={cn(
+          "rounded-none focus-visible:ring-inset",
+          bordered ? "size-9 text-foreground" : "size-8",
+        )}
+      />
+    </div>
+  );
+
   return (
     <motion.div
       layout={!reduceMotion}
@@ -92,117 +209,17 @@ function ActionButtons({
         vertical ? "flex-col" : "flex-row",
       )}
     >
-      <Magnetic layout>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <a
-              href={`mailto:${about.social.email}`}
-              aria-label={bordered ? "Connect with email" : "Contact via email"}
-              onMouseEnter={() => {
-                setContactHovered(true);
-                if (!reduceMotion) emailIconRef.current?.startAnimation();
-              }}
-              onMouseLeave={() => {
-                setContactHovered(false);
-                emailIconRef.current?.stopAnimation();
-              }}
-              onFocus={() => {
-                setContactHovered(true);
-                if (!reduceMotion) emailIconRef.current?.startAnimation();
-              }}
-              onBlur={() => {
-                setContactHovered(false);
-                emailIconRef.current?.stopAnimation();
-              }}
-              className={
-                bordered
-                  ? iconButtonClass
-                  : cn(
-                      buttonVariants({ variant: "secondary", size: "default" }),
-                      "px-2.5 text-muted-foreground hover:text-foreground",
-                    )
-              }
-            >
-              {!bordered ? (
-                <TextRoll center hovered={contactHovered}>
-                  Contact
-                </TextRoll>
-              ) : null}
-              <SendIcon
-                ref={emailIconRef}
-                size={15}
-                className="inline-flex items-center justify-center"
-                aria-hidden="true"
-              />
-            </a>
-          </TooltipTrigger>
-          <TooltipContent side={vertical ? "right" : "bottom"}>
-            {bordered ? "Connect with email" : about.social.email}
-          </TooltipContent>
-        </Tooltip>
-      </Magnetic>
-      <div
-        role="group"
-        aria-label="Display controls"
-        className={cn(
-          "inline-flex items-center overflow-hidden border border-border bg-card/85",
-          vertical ? "flex-col" : "flex-row",
-          bordered ? "rounded-full backdrop-blur-sm" : "rounded-lg",
-        )}
-      >
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={toggleAgentMode}
-              aria-pressed={agentMode}
-              aria-label={
-                agentMode ? "Exit agent mode" : "Agent mode for AI agent"
-              }
-              onMouseEnter={() => {
-                if (!reduceMotion) botIconRef.current?.startAnimation();
-              }}
-              onMouseLeave={() => botIconRef.current?.stopAnimation()}
-              onFocus={() => {
-                if (!reduceMotion) botIconRef.current?.startAnimation();
-              }}
-              onBlur={() => botIconRef.current?.stopAnimation()}
-              className={cn(
-                iconButtonClass,
-                "rounded-none border-0 bg-transparent focus-visible:ring-inset",
-                bordered ? "size-9 text-foreground" : "size-8",
-                agentMode && "bg-muted text-foreground",
-              )}
-            >
-              <BotMessageSquareIcon
-                ref={botIconRef}
-                size={16}
-                className="inline-flex items-center justify-center"
-                aria-hidden="true"
-              />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side={vertical ? "right" : "bottom"}>
-            {agentMode ? "Exit agent mode" : "Agent mode for AI agent"}
-          </TooltipContent>
-        </Tooltip>
-        <span
-          aria-hidden="true"
-          className={cn(
-            "shrink-0 bg-border",
-            vertical ? "h-px w-full" : "w-px self-stretch",
-          )}
-        />
-        <ThemeToggle
-          bordered={false}
-          tooltipSide={vertical ? "right" : "bottom"}
-          enableShortcut={enableThemeShortcut}
-          className={cn(
-            "rounded-none focus-visible:ring-inset",
-            bordered ? "size-9 text-foreground" : "size-8",
-          )}
-        />
-      </div>
+      {bordered ? (
+        <>
+          {displayControls}
+          {contactButton}
+        </>
+      ) : (
+        <>
+          {contactButton}
+          {displayControls}
+        </>
+      )}
     </motion.div>
   );
 }
