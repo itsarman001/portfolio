@@ -61,9 +61,11 @@ function getRouteLabel(pathname: string): string {
 function ActionButtons({
   vertical = false,
   bordered = false,
+  enableThemeShortcut = false,
 }: {
   vertical?: boolean;
   bordered?: boolean;
+  enableThemeShortcut?: boolean;
 }) {
   const { agentMode, toggleAgentMode } = useAgentMode();
   const reduceMotion = useReducedMotion();
@@ -194,6 +196,7 @@ function ActionButtons({
         <ThemeToggle
           bordered={false}
           tooltipSide={vertical ? "right" : "bottom"}
+          enableShortcut={enableThemeShortcut}
           className={cn(
             "rounded-none focus-visible:ring-inset",
             bordered ? "size-9 text-foreground" : "size-8",
@@ -382,7 +385,7 @@ export const Header = () => {
             })}
           </ul>
 
-          <ActionButtons />
+          <ActionButtons enableThemeShortcut />
         </nav>
       </header>
 

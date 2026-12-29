@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { Monitor } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import { MoonIcon, type MoonIconHandle } from "@/components/ui/moon";
@@ -13,12 +14,13 @@ import {
 } from "@/components/ui/skiper-ui/skiper101";
 import { cn } from "@/lib/utils";
 
-const THEME_ORDER = ["light", "dark" /* , "warm" */] as const;
+const THEME_ORDER = ["light", "dark", "system" /* , "warm" */] as const;
 type ThemeName = (typeof THEME_ORDER)[number];
 
 const THEME_LABEL: Record<ThemeName, string> = {
   light: "Light",
   dark: "Dark",
+  system: "System",
   // warm: "Warm",
 };
 
@@ -27,26 +29,40 @@ function getNextTheme(current: string | undefined): ThemeName {
   return THEME_ORDER[(idx + 1) % THEME_ORDER.length];
 }
 
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return (
+    target.isContentEditable ||
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT"
+  );
+}
+
 const emptySubscribe = () => () => {};
 
 export function ThemeToggle({
   className,
   bordered = true,
   tooltipSide = "bottom",
+  enableShortcut = false,
 }: {
   className?: string;
   bordered?: boolean;
   tooltipSide?: "top" | "right" | "bottom" | "left";
+  enableShortcut?: boolean;
 }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const reduceMotion = useReducedMotion();
   const moonRef = useRef<MoonIconHandle>(null);
   const sunRef = useRef<SunIconHandle>(null);
-  const { setCrazyDarkTheme, setCrazyLightTheme } = useThemeToggle({
-    variant: "rectangle",
-    start: "top-down",
-    blur: true,
-  });
+  const { setCrazyDarkTheme, setCrazyLightTheme, setCrazySystemTheme } =
+    useThemeToggle({
+      variant: "rectangle",
+      start: "top-down",
+      blur: true,
+    });
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -56,8 +72,8 @@ export function ThemeToggle({
   const currentTheme: ThemeName = mounted
     ? (((THEME_ORDER.includes(theme as ThemeName)
         ? theme
-        : resolvedTheme) as ThemeName) ?? "light")
-    : "light";
+        : resolvedTheme) as ThemeName) ?? "system")
+    : "system";
 
   const nextTheme = getNextTheme(currentTheme);
 
@@ -73,16 +89,39 @@ export function ThemeToggle({
 
     if (nextTheme === "dark") {
       setCrazyDarkTheme();
+    } else if (nextTheme === "system") {
+      setCrazySystemTheme();
     } else {
       setCrazyLightTheme();
     }
   };
 
+  const handleToggleRef = useRef(handleToggle);
+  useEffect(() => {
+    handleToggleRef.current = handleToggle;
+  });
+
+  useEffect(() => {
+    if (!enableShortcut) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key.toLowerCase() !== "t") return;
+      if (isEditableTarget(event.target)) return;
+
+      handleToggleRef.current();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [enableShortcut]);
+
   const startIconAnimation = () => {
     if (reduceMotion) return;
     if (currentTheme === "dark") {
       moonRef.current?.startAnimation();
-    } else {
+    } else if (currentTheme === "light") {
       sunRef.current?.startAnimation();
     }
   };
@@ -105,6 +144,7 @@ export function ThemeToggle({
           onFocus={startIconAnimation}
           onBlur={stopIconAnimation}
           aria-label={tooltipLabel}
+          aria-keyshortcuts="T"
           className={cn(
             "inline-flex items-center justify-center transition-[color,background-color,border-color,transform] duration-150 hover:bg-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
             bordered
@@ -120,6 +160,8 @@ export function ThemeToggle({
               className="inline-flex items-center justify-center"
               aria-hidden="true"
             />
+          ) : currentTheme === "system" ? (
+            <Monitor size={16} aria-hidden="true" />
           ) : (
             <SunIcon
               ref={sunRef}
@@ -130,7 +172,14 @@ export function ThemeToggle({
           )}
         </button>
       </TooltipTrigger>
-      <TooltipContent side={tooltipSide}>{tooltipLabel}</TooltipContent>
+      <TooltipContent side={tooltipSide}>
+        <span className="inline-flex items-center gap-1.5">
+          {tooltipLabel}
+          <kbd className="rounded border border-current/20 px-1 font-mono text-[10px] leading-tight opacity-70">
+            T
+          </kbd>
+        </span>
+      </TooltipContent>
     </Tooltip>
   );
 }

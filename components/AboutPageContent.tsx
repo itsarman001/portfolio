@@ -4,10 +4,8 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
 
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { buttonVariants } from "@/components/ui/button";
 import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
 
@@ -37,14 +35,6 @@ const QUICK_FACTS = [
   { label: "Role", value: about.role },
   { label: "Location", value: about.location },
   { label: "Previously", value: "Wiseboxs Softworks (Jan 2025 – Oct 2026)" },
-  {
-    label: "Core stack",
-    value: "Vue 3, Nuxt 4, React, Next.js, TypeScript, Tailwind CSS",
-  },
-  {
-    label: "Learning",
-    value: "SQL, Node.js, PostgreSQL, Prisma, JWT",
-  },
 ] as const;
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -58,16 +48,6 @@ export function AboutPageContent({
 
   return (
     <article className="py-10 space-y-10">
-      <div>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden="true" />
-          Home
-        </Link>
-      </div>
-
       <header className="space-y-3">
         <SectionHeading>about me.</SectionHeading>
         <p className="font-mono text-xs text-muted-foreground">
@@ -166,6 +146,17 @@ export function AboutPageContent({
           </a>{" "}
           on GitHub.
         </p>
+
+        <p className="text-muted-foreground">
+          You can also{" "}
+          <Link
+            href="/projects"
+            className="underline decoration-dotted decoration-zinc-400 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground dark:decoration-zinc-600"
+          >
+            browse my projects
+          </Link>{" "}
+          to see what I&apos;ve shipped.
+        </p>
       </motion.div>
 
       <section aria-labelledby="quick-facts-heading" className="max-w-2xl">
@@ -191,41 +182,6 @@ export function AboutPageContent({
       </section>
 
       {skillsSlot}
-
-      <div className="flex flex-wrap items-center gap-2.5 pt-2">
-        <a
-          href={about.resume}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            buttonVariants({ variant: "default", size: "lg" }),
-            "h-10 gap-1.5 px-4",
-          )}
-        >
-          <FileText className="size-3.5" aria-hidden="true" />
-          View resume
-        </a>
-        <a
-          href={`mailto:${about.social.email}`}
-          className={cn(
-            buttonVariants({ variant: "secondary", size: "lg" }),
-            "h-10 gap-1.5 px-4",
-          )}
-        >
-          Email me
-          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-        </a>
-        <Link
-          href="/projects"
-          className={cn(
-            buttonVariants({ variant: "ghost", size: "lg" }),
-            "h-10 gap-1 px-3",
-          )}
-        >
-          Browse projects
-          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-        </Link>
-      </div>
     </article>
   );
 }
