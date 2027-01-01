@@ -5,7 +5,7 @@ import { useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import { MoonIcon, type MoonIconHandle } from "@/components/ui/moon";
 import { SunIcon, type SunIconHandle } from "@/components/ui/sun";
-import { SunMoonIcon, type SunMoonIconHandle } from "@/components/ui/sun-moon";
+// import { SunMoonIcon, type SunMoonIconHandle } from "@/components/ui/sun-moon";
 import { useThemeToggle } from "@/components/ui/skiper-ui/skiper26";
 import {
   Tooltip,
@@ -14,13 +14,13 @@ import {
 } from "@/components/ui/skiper-ui/skiper101";
 import { cn } from "@/lib/utils";
 
-const THEME_ORDER = ["light", "dark", "system" /* , "warm" */] as const;
+const THEME_ORDER = ["light", "dark" /* , "system" */ /* , "warm" */] as const;
 type ThemeName = (typeof THEME_ORDER)[number];
 
 const THEME_LABEL: Record<ThemeName, string> = {
   light: "Light",
   dark: "Dark",
-  system: "System",
+  // system: "System",
   // warm: "Warm",
 };
 
@@ -58,8 +58,8 @@ export function ThemeToggle({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const moonRef = useRef<MoonIconHandle>(null);
   const sunRef = useRef<SunIconHandle>(null);
-  const sunMoonRef = useRef<SunMoonIconHandle>(null);
-  const { setCrazyDarkTheme, setCrazyLightTheme, setCrazySystemTheme } =
+  // const sunMoonRef = useRef<SunMoonIconHandle>(null);
+  const { setCrazyDarkTheme, setCrazyLightTheme /* , setCrazySystemTheme */ } =
     useThemeToggle({
       variant: "circle",
       start: "top-right",
@@ -74,8 +74,8 @@ export function ThemeToggle({
   const currentTheme: ThemeName = mounted
     ? (((THEME_ORDER.includes(theme as ThemeName)
         ? theme
-        : resolvedTheme) as ThemeName) ?? "system")
-    : "system";
+        : resolvedTheme) as ThemeName) ?? "light")
+    : "light";
 
   const nextTheme = getNextTheme(currentTheme);
 
@@ -99,8 +99,8 @@ export function ThemeToggle({
 
     if (nextTheme === "dark") {
       setCrazyDarkTheme(origin);
-    } else if (nextTheme === "system") {
-      setCrazySystemTheme(origin);
+    // } else if (nextTheme === "system") {
+    //   setCrazySystemTheme(origin);
     } else {
       setCrazyLightTheme(origin);
     }
@@ -131,8 +131,8 @@ export function ThemeToggle({
     if (reduceMotion) return;
     if (currentTheme === "dark") {
       moonRef.current?.startAnimation();
-    } else if (currentTheme === "system") {
-      sunMoonRef.current?.startAnimation();
+    // } else if (currentTheme === "system") {
+    //   sunMoonRef.current?.startAnimation();
     } else {
       sunRef.current?.startAnimation();
     }
@@ -141,7 +141,7 @@ export function ThemeToggle({
   const stopIconAnimation = () => {
     moonRef.current?.stopAnimation();
     sunRef.current?.stopAnimation();
-    sunMoonRef.current?.stopAnimation();
+    // sunMoonRef.current?.stopAnimation();
   };
 
   const tooltipLabel = `Switch to ${THEME_LABEL[nextTheme].toLowerCase()} mode`;
@@ -174,13 +174,13 @@ export function ThemeToggle({
               className="inline-flex items-center justify-center"
               aria-hidden="true"
             />
-          ) : currentTheme === "system" ? (
+          /* ) : currentTheme === "system" ? (
             <SunMoonIcon
               ref={sunMoonRef}
               size={16}
               className="inline-flex items-center justify-center"
               aria-hidden="true"
-            />
+            /> */
           ) : (
             <SunIcon
               ref={sunRef}
