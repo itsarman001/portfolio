@@ -79,29 +79,32 @@ export function FooterActions() {
 
         <Tooltip>
           <TooltipTrigger asChild>
-            <a
-              href={about.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              onMouseEnter={() => {
-                if (!reduceMotion) githubRef.current?.startAnimation();
-              }}
-              onMouseLeave={() => githubRef.current?.stopAnimation()}
-              onFocus={() => {
-                if (!reduceMotion) githubRef.current?.startAnimation();
-              }}
-              onBlur={() => githubRef.current?.stopAnimation()}
-              className={iconButtonClass}
-            >
-              <GithubIcon
-                ref={githubRef}
-                size={18}
-                className="inline-flex items-center justify-center"
-              />
-            </a>
+            <AnimatedTwitterX
+              size={18}
+              strokeColor="currentColor"
+              render={(eventProps, animationProps) => (
+                <a
+                  href={about.social.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
+                  onMouseEnter={eventProps.onMouseEnter}
+                  onMouseLeave={eventProps.onMouseLeave}
+                  onPointerEnter={eventProps.onPointerEnter}
+                  onFocus={eventProps.onFocus}
+                  onBlur={eventProps.onBlur}
+                  onClick={eventProps.onClick}
+                  className={iconButtonClass}
+                >
+                  <span
+                    {...animationProps}
+                    className="inline-flex items-center justify-center"
+                  />
+                </a>
+              )}
+            />
           </TooltipTrigger>
-          <TooltipContent side="bottom">GitHub</TooltipContent>
+          <TooltipContent side="bottom">X</TooltipContent>
         </Tooltip>
 
         <Tooltip>
@@ -133,32 +136,29 @@ export function FooterActions() {
 
         <Tooltip>
           <TooltipTrigger asChild>
-            <AnimatedTwitterX
-              size={18}
-              strokeColor="currentColor"
-              render={(eventProps, animationProps) => (
-                <a
-                  href={about.social.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="X"
-                  onMouseEnter={eventProps.onMouseEnter}
-                  onMouseLeave={eventProps.onMouseLeave}
-                  onPointerEnter={eventProps.onPointerEnter}
-                  onFocus={eventProps.onFocus}
-                  onBlur={eventProps.onBlur}
-                  onClick={eventProps.onClick}
-                  className={iconButtonClass}
-                >
-                  <span
-                    {...animationProps}
-                    className="inline-flex items-center justify-center"
-                  />
-                </a>
-              )}
-            />
+            <a
+              href={about.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              onMouseEnter={() => {
+                if (!reduceMotion) githubRef.current?.startAnimation();
+              }}
+              onMouseLeave={() => githubRef.current?.stopAnimation()}
+              onFocus={() => {
+                if (!reduceMotion) githubRef.current?.startAnimation();
+              }}
+              onBlur={() => githubRef.current?.stopAnimation()}
+              className={iconButtonClass}
+            >
+              <GithubIcon
+                ref={githubRef}
+                size={18}
+                className="inline-flex items-center justify-center"
+              />
+            </a>
           </TooltipTrigger>
-          <TooltipContent side="bottom">X</TooltipContent>
+          <TooltipContent side="bottom">GitHub</TooltipContent>
         </Tooltip>
       </div>
 

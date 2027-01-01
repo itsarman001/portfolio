@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { Monitor } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import { MoonIcon, type MoonIconHandle } from "@/components/ui/moon";
 import { SunIcon, type SunIconHandle } from "@/components/ui/sun";
+import { SunMoonIcon, type SunMoonIconHandle } from "@/components/ui/sun-moon";
 import { useThemeToggle } from "@/components/ui/skiper-ui/skiper26";
 import {
   Tooltip,
@@ -57,10 +57,11 @@ export function ThemeToggle({
   const reduceMotion = useReducedMotion();
   const moonRef = useRef<MoonIconHandle>(null);
   const sunRef = useRef<SunIconHandle>(null);
+  const sunMoonRef = useRef<SunMoonIconHandle>(null);
   const { setCrazyDarkTheme, setCrazyLightTheme, setCrazySystemTheme } =
     useThemeToggle({
-      variant: "rectangle",
-      start: "top-down",
+      variant: "circle",
+      start: "top-right",
       blur: true,
     });
   const mounted = useSyncExternalStore(
@@ -121,7 +122,9 @@ export function ThemeToggle({
     if (reduceMotion) return;
     if (currentTheme === "dark") {
       moonRef.current?.startAnimation();
-    } else if (currentTheme === "light") {
+    } else if (currentTheme === "system") {
+      sunMoonRef.current?.startAnimation();
+    } else {
       sunRef.current?.startAnimation();
     }
   };
@@ -129,6 +132,7 @@ export function ThemeToggle({
   const stopIconAnimation = () => {
     moonRef.current?.stopAnimation();
     sunRef.current?.stopAnimation();
+    sunMoonRef.current?.stopAnimation();
   };
 
   const tooltipLabel = `Switch to ${THEME_LABEL[nextTheme].toLowerCase()} mode`;
@@ -161,7 +165,12 @@ export function ThemeToggle({
               aria-hidden="true"
             />
           ) : currentTheme === "system" ? (
-            <Monitor size={16} aria-hidden="true" />
+            <SunMoonIcon
+              ref={sunMoonRef}
+              size={16}
+              className="inline-flex items-center justify-center"
+              aria-hidden="true"
+            />
           ) : (
             <SunIcon
               ref={sunRef}
