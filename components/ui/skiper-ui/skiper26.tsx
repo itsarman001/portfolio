@@ -516,72 +516,81 @@ export const useThemeToggle = ({
     setIsDark,
   ]);
 
-  const setCrazyLightTheme = useCallback(() => {
-    setIsDark(false);
+  const applyThemeWithTransition = useCallback(
+    (
+      nextTheme: "light" | "dark" | "system",
+      origin?: { x: number; y: number },
+    ) => {
+      if (typeof window === "undefined") return;
 
-    const animation = createAnimation(variant, start, blur, gifUrl);
+      const resolved =
+        nextTheme === "system"
+          ? window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+          : nextTheme;
 
-    updateStyles(animation.css, animation.name);
+      setIsDark(resolved === "dark");
 
-    if (typeof window === "undefined") return;
+      const resolvedOrigin = origin
+        ? {
+            x: origin.x,
+            y: origin.y,
+            radius: Math.hypot(
+              Math.max(origin.x, window.innerWidth - origin.x),
+              Math.max(origin.y, window.innerHeight - origin.y),
+            ),
+          }
+        : undefined;
 
-    const switchTheme = () => {
-      setTheme("light");
-    };
+      const animation = createAnimation(
+        variant,
+        start,
+        blur,
+        gifUrl,
+        resolvedOrigin,
+      );
 
-    if (!document.startViewTransition) {
-      switchTheme();
-      return;
-    }
+      updateStyles(animation.css, animation.name);
 
-    document.startViewTransition(switchTheme);
-  }, [setTheme, variant, start, blur, gifUrl, updateStyles, setIsDark]);
+      const switchTheme = () => {
+        const root = document.documentElement;
+        root.classList.remove("light", "dark");
+        root.classList.add(resolved);
+        root.style.colorScheme = resolved;
+        setTheme(nextTheme);
+      };
 
-  const setCrazyDarkTheme = useCallback(() => {
-    setIsDark(true);
+      if (!document.startViewTransition) {
+        switchTheme();
+        return;
+      }
 
-    const animation = createAnimation(variant, start, blur, gifUrl);
+      document.startViewTransition(switchTheme);
+    },
+    [setTheme, variant, start, blur, gifUrl, updateStyles, setIsDark],
+  );
 
-    updateStyles(animation.css, animation.name);
+  const setCrazyLightTheme = useCallback(
+    (origin?: { x: number; y: number }) => {
+      applyThemeWithTransition("light", origin);
+    },
+    [applyThemeWithTransition],
+  );
 
-    if (typeof window === "undefined") return;
+  const setCrazyDarkTheme = useCallback(
+    (origin?: { x: number; y: number }) => {
+      applyThemeWithTransition("dark", origin);
+    },
+    [applyThemeWithTransition],
+  );
 
-    const switchTheme = () => {
-      setTheme("dark");
-    };
-
-    if (!document.startViewTransition) {
-      switchTheme();
-      return;
-    }
-
-    document.startViewTransition(switchTheme);
-  }, [setTheme, variant, start, blur, gifUrl, updateStyles, setIsDark]);
-
-  const setCrazySystemTheme = useCallback(() => {
-    if (typeof window === "undefined") return;
-
-    // Check system preference for dark mode
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
-    setIsDark(prefersDark);
-
-    const animation = createAnimation(variant, start, blur, gifUrl);
-
-    updateStyles(animation.css, animation.name);
-
-    const switchTheme = () => {
-      setTheme("system");
-    };
-
-    if (!document.startViewTransition) {
-      switchTheme();
-      return;
-    }
-
-    document.startViewTransition(switchTheme);
-  }, [setTheme, variant, start, blur, gifUrl, updateStyles, setIsDark]);
+  const setCrazySystemTheme = useCallback(
+    (origin?: { x: number; y: number }) => {
+      applyThemeWithTransition("system", origin);
+    },
+    [applyThemeWithTransition],
+  );
 
   return {
     isDark,
@@ -760,9 +769,70 @@ export const createAnimation = (
   start: AnimationStart = "center",
   blur = false,
   url?: string,
+  origin?: { x: number; y: number; radius: number },
 ): Animation => {
   const svg = generateSVG(variant, start);
   const transformOrigin = getTransformOrigin(start);
+
+  if (variant === "circle" && origin) {
+    const clipPosition = `${origin.x}px ${origin.y}px`;
+    const endRadius = `${Math.ceil(origin.radius)}px`;
+
+    return {
+      name: `${variant}-origin${blur ? "-blur" : ""}`,
+      css: `
+       ::view-transition-group(root) {
+        animation-duration: 1s;
+        animation-timing-function: var(--expo-out);
+      }
+            
+      ::view-transition-new(root) {
+        animation-name: reveal-light-origin${blur ? "-blur" : ""};
+        animation-duration: 0.7s;
+        animation-timing-function: var(--expo-out);
+        animation-fill-mode: both;
+        ${blur ? "filter: blur(2px);" : ""}
+      }
+
+      ::view-transition-old(root),
+      .dark::view-transition-old(root) {
+        animation: none;
+        z-index: -1;
+      }
+      .dark::view-transition-new(root) {
+        animation-name: reveal-dark-origin${blur ? "-blur" : ""};
+        animation-duration: 0.7s;
+        animation-timing-function: var(--expo-out);
+        animation-fill-mode: both;
+        ${blur ? "filter: blur(2px);" : ""}
+      }
+
+      @keyframes reveal-dark-origin${blur ? "-blur" : ""} {
+        from {
+          clip-path: circle(0px at ${clipPosition});
+          ${blur ? "filter: blur(8px);" : ""}
+        }
+        ${blur ? "50% { filter: blur(4px); }" : ""}
+        to {
+          clip-path: circle(${endRadius} at ${clipPosition});
+          ${blur ? "filter: blur(0px);" : ""}
+        }
+      }
+
+      @keyframes reveal-light-origin${blur ? "-blur" : ""} {
+        from {
+          clip-path: circle(0px at ${clipPosition});
+          ${blur ? "filter: blur(8px);" : ""}
+        }
+        ${blur ? "50% { filter: blur(4px); }" : ""}
+        to {
+          clip-path: circle(${endRadius} at ${clipPosition});
+          ${blur ? "filter: blur(0px);" : ""}
+        }
+      }
+      `,
+    };
+  }
 
   if (variant === "rectangle") {
     const getClipPath = (direction: AnimationStart) => {

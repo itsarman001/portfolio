@@ -55,6 +55,7 @@ export function ThemeToggle({
 }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const reduceMotion = useReducedMotion();
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const moonRef = useRef<MoonIconHandle>(null);
   const sunRef = useRef<SunIconHandle>(null);
   const sunMoonRef = useRef<SunMoonIconHandle>(null);
@@ -88,12 +89,20 @@ export function ThemeToggle({
       return;
     }
 
+    const rect = buttonRef.current?.getBoundingClientRect();
+    const origin = rect
+      ? {
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2,
+        }
+      : undefined;
+
     if (nextTheme === "dark") {
-      setCrazyDarkTheme();
+      setCrazyDarkTheme(origin);
     } else if (nextTheme === "system") {
-      setCrazySystemTheme();
+      setCrazySystemTheme(origin);
     } else {
-      setCrazyLightTheme();
+      setCrazyLightTheme(origin);
     }
   };
 
@@ -141,6 +150,7 @@ export function ThemeToggle({
     <Tooltip>
       <TooltipTrigger asChild>
         <button
+          ref={buttonRef}
           type="button"
           onClick={handleToggle}
           onMouseEnter={startIconAnimation}
